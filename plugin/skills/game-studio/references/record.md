@@ -63,6 +63,15 @@ What it changed reliably: all 13 makers with the plugin let somebody fresh play 
 
 **Together: 5 of 9 for it, 3 against, 1 undecided.** That is a sign and no proof; two films made in the same way can differ as much. Between two films from one request the idea weighed more than any tool. All six are far above an earlier film of the same two people on an empty floor (level "test", story 3, place 1 of 10): but those makers also had a clear request with a story in it. Three small models of the same day planned a scene with the part alone: ease 5, 6, 6 of 10, use 7, 7, 8; what stopped them was mended after each, the last mending untested.
 
+**One take that should look filmed** (25 to 27 December 2026). Two films, each by three builders on shared numbers, in Blender, from photographed surfaces and code. They are where "When it should look filmed" in [cutscenes.md](cutscenes.md) and `kits/film/shot` come from; the kit was put together afterwards and has only been run with its own example. **No film of the same request without the plugin exists**, so this shows what came out and not what the plugin adds.
+
+| | Pictures | What strangers said |
+|---|---|---|
+| a radio on a desk, the power dies, a red flare in the window: 9 seconds | 216 at 1920 x 804 | an agent with photographs beside eight stills: 5 of 10 for "looks filmed", 7 after one round of repairs |
+| flight past a rock wall in an open biplane: 12 seconds | 288 at 1920 x 1080, about 45 seconds each on a home card with 8 GB | an agent, stills, before the last repairs: 6 of 10. The finished film, asked once of a model of another house that got pictures in order and the sound: level "big production", light 9, place 9, camera, movement and sound 7, story 5, "after small repairs". It could not tell what the hand does to the instruments nor what the red light is |
+
+The same judge had called an earlier film of ours, two people on an empty floor, "test", story 3, place 1.
+
 **Whole people.** Three fresh agents made the same realistic old lighthouse keeper (200,000 triangles, walks, speaks a sentence), three judges saw him live in Godot without knowing how he was made. Marks from 0 to 10, average of the three:
 
 | | face at 60 cm | hair, beard | speech | clothes | file | place |

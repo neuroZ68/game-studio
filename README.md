@@ -7,14 +7,14 @@ For any genre. For Unreal, Unity, Godot, three.js or your own engine. You do not
 
 <p>
   <a href="LICENSE"><img src="docs/media/badge-license.svg" alt="license: Apache 2.0"></a>
-  <img src="docs/media/badge-version.svg" alt="version: 0.8.0">
+  <img src="docs/media/badge-version.svg" alt="version: 0.8.1">
   <img src="docs/media/badge-engines.svg" alt="engines: Unreal · Unity · Godot · three.js">
   <img src="docs/media/badge-claude.svg" alt="Claude: plugin">
 </p>
 
-<img src="docs/media/cockpit.gif" width="100%" alt="First-person view from an open biplane: the pilot taps a dead radio gauge, then the aircraft rushes past a rock wall and the ground falls away">
+<a href="docs/media/cockpit.mp4"><img src="docs/media/cockpit.webp" width="100%" alt="First-person view from an open biplane: out of the shadow into the sun, a hand goes to the instruments, a rock wall rushes past, the ground falls away, and a red light appears in the pass ahead"></a>
 
-<sub>Built entirely from code by agents working with this plugin and rendered in Blender. No image or video generator.<br>Real mountain heights, scanned rock, one low sun. Three builders, one file of shared numbers.</sub>
+<sub>Twelve seconds, one take, made by agents from code and rendered in Blender. No image or video generator.<br>Real mountain heights, scanned rock, one low sun. <a href="docs/media/cockpit.mp4">Watch it with sound</a></sub>
 
 </div>
 
@@ -93,7 +93,7 @@ Each one was made by a single agent from one short request, most of them in abou
 
 <img src="docs/media/radio-desk.gif" width="100%" alt="A radio on a desk under a lamp; lightning strikes, the power dies, a red flare lights up the frosted window">
 
-The mail plane is calling. Lightning takes the mast, the power dies, and then a red flare in the window: somebody is still out there. Nine seconds, one take, sound included.
+The mail plane is calling. Lightning takes the mast, the power dies, and then a red flare in the window: somebody is still out there. Nine seconds, one take. <a href="docs/media/radio-desk.mp4">Watch it with sound</a>
 
 <table>
 <tr>
@@ -102,7 +102,7 @@ The mail plane is calling. Lightning takes the mast, the power dies, and then a 
 </tr>
 </table>
 
-What made the difference was not a better model but a different way of working, and that is what the plugin passes on: real photographs measured against the picture, one place and one light, several builders on shared numbers, a rough version of the whole take before the long render, and a stranger who says what gives it away. The kit for it is [`kits/film/shot`](plugin/kits/film/shot).
+What made the difference was not a better model but a different way of working, and that is what the plugin passes on: real photographs measured against the picture, one place and one light, several builders on shared numbers, a rough version of the whole take before the long render, and a stranger who says what gives it away. The kit that came out of these two films is [`kits/film/shot`](plugin/kits/film/shot).
 
 For scenes with people there are plans as data, a check that draws every shot as blocks, and players for Godot and three.js: [`kits/film`](plugin/kits/film).
 
@@ -171,7 +171,9 @@ Measured in December 2026. Makers and judges were agents, not people, and the nu
 | Cutscenes with people, three requests | **5 of 9**, 3 against, 1 undecided: a good sign, no proof |
 | 3D models, first three rounds | **8 of 15**: no difference; that page was rewritten, then a van won 2 of 2 |
 
-**Never tried:** Unreal (its page comes from the documentation and says so), phones, weak computers, large projects with several agents. **Nobody has listened** to the sounds yet. The two films above were judged by agents as still pictures only, and the flight is still being rendered: you see its first half and test pictures of the rest.
+**Never tried:** Unreal (its page comes from the documentation and says so), phones, weak computers, large projects with several agents. **Nobody has listened** to the sounds yet. Nobody made the two films above without the plugin, so they show what came out and not what it adds.
+
+**What a judge said about the flight** (a model from another house, asked once, with the pictures in order and the sound): "big production", light and place 9 of 10, camera and sound 7, story 5. It could not tell what the hand does at the gauge, or what the red light is. That lesson is in the plugin now.
 
 The complete record, with every fault the judges named: [`record.md`](plugin/skills/game-studio/references/record.md).
 
