@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Last Boat: light kit demo</title>
+<style>html,body{margin:0;height:100%;background:#0a1220;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+#hud{position:fixed;left:16px;bottom:14px;color:#cfe0f0;font:13px/1.55 system-ui,sans-serif;text-shadow:0 1px 3px #000;pointer-events:none}#hud b{color:#ffcf9a;font-weight:600}#hud s{opacity:.45}</style></head>
+<body><canvas id="c"></canvas><div id="hud"></div><script src="light_kit.js"></script><script>
+'use strict';
+const K=LightKit,Q=new URLSearchParams(location.search);
+const kit=K(document.getElementById('c'),{quality:Q.has('q')?+Q.get('q'):2,auto:!Q.has('q')&&!Q.has('clean'),noFloat:Q.has('nofloat'),onQuality:()=>show(),keep:Q.has('clean')});
+if(!kit)document.body.textContent='This page needs WebGL2.';
+let sd=11;const R=(a=1,b)=>{sd=(sd*16807)%2147483647;const x=sd/2147483647;return b===undefined?x*a:a+x*(b-a);};
+const DECK=.62;
+
+// ---- light of the evening ----
+const az=[.20,-.98];
+kit.sun({dir:[az[0],.66,az[1]],color:'#a9c4ff',power:1.15,size:.05,center:[.2,.4,1],range:8.5,disc:[az[0]-.02,.178,az[1]],discSize:.027});
+kit.sky({zenith:'#0f2148',horizon:'#48608c',ground:'#101820',power:.40,stars:1.1});
+kit.rim({color:'#8fb4ff',power:.6});
+kit.fog({color:'#40608c',power:.42,density:.0070,height:.12,base:0,halo:.0036,glow:.10,shafts:.3});
+kit.water({y:0,color:'#0c4a50',clarity:3.4,waves:.026,size:1.1,speed:1});
+Object.assign(kit.look,{exposure:1.3,bloom:.14,threshold:1.2,vignette:.4,ao:1,aoRadius:.55,aoOnLamps:.7});
+
+// ---- jetty ----
+const wood='#8d6644';
+kit.mesh(K.merge([{mesh:K.box(7.4,.09,5.4,.015),pos:[1.1,DECK-.045,.7]},{mesh:K.box(14,.09,1.7,.015),pos:[11.6,DECK-.045,-.8]}]),{color:wood,rough:.78,noise:.75,bump:'planks',dir:'x',size:.17,bumpStrength:1.1,wet:.60});
+kit.mesh(K.merge([{mesh:K.box(7.4,.17,.09,.012),pos:[1.1,DECK-.17,3.36]},{mesh:K.box(.09,.17,5.4,.012),pos:[-2.56,DECK-.17,.7]},{mesh:K.box(7.2,.16,.14,.01),pos:[1.1,DECK-.2,1.6]},{mesh:K.box(7.2,.16,.14,.01),pos:[1.1,DECK-.2,-.4]}]),{color:'#6b4c34',rough:.8,noise:.8,bump:'bark',bumpStrength:.35});
+const posts=[];for(const x of [-2.5,-.1,2.3,4.7])for(const z of [3.3,.7,-1.9])posts.push({pos:[x,-.75,z],scale:[1,1,1]});for(let x=7;x<18;x+=2.6)for(const z of [-1.5,-.1])posts.push({pos:[x,-.75,z]});
+const post=kit.mesh(K.cylinder(.115,.105,2.6,16,.02),{color:'#5e4530',rough:.85,noise:.8,bump:'bark',dir:'y',bumpStrength:.8,wet:.2});post.place(posts);
+const moor=[[-2.5,3.3],[-.1,3.3],[-2.5,.7],[4.7,3.3]];
+kit.mesh(K.merge([{mesh:K.cylinder(.12,.11,.62,18,.03),pos:[0,.31,0]},{mesh:K.cylinder(.128,.128,.07,18,.02),pos:[0,.47,0],color:'#d8d2c4'}]),{color:'#6d5038',rough:.75,noise:.7,bump:'bark',bumpStrength:.6}).place(moor.map(p=>({pos:[p[0],DECK,p[1]]})));
+const sag=(a,b,d,n=18)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return [0,1,2].map(k=>a[k]+(b[k]-a[k])*t-(k===1?d*4*t*(1-t):0));});
+kit.mesh(K.merge([{mesh:K.tube(sag([-2.5,DECK+.45,3.3],[-.1,DECK+.45,3.3],.24),.022,8)},{mesh:K.tube(sag([-2.5,DECK+.45,3.3],[-2.5,DECK+.45,.7],.26),.022,8)}]),{color:'#b9a27c',rough:.95,noise:.5,bump:'bark',bumpStrength:.2});
+
+// ---- kiosk: everything in its own frame, then turned a little to the camera ----
+const KM=K.matrix({pos:[2.15,DECK,-.25],rot:[0,-.30,0]}),inK=o=>({matrix:Array.from(K.mul(KM,K.matrix(o))),color:o.color,seed:o.seed}),kp=p=>[0,1,2].map(i=>KM[i]*p[0]+KM[4+i]*p[1]+KM[8+i]*p[2]+KM[12+i]);
+const teal='#2f6f6b',cream='#d9c7a0';
+kit.mesh(K.merge([{mesh:K.box(3,.95,.08,.008),pos:[0,.475,.96]},{mesh:K.box(3,.5,.08,.008),pos:[0,2.15,.96]},{mesh:K.box(3,2.4,.08,.008),pos:[0,1.2,-.96]}]),{color:teal,rough:.55,noise:.4,bump:'planks',dir:'x',size:.15,wet:.15}).place(inK({}));
+kit.mesh(K.merge([{mesh:K.box(.08,2.4,1.92,.008),pos:[-1.5,1.2,0]},{mesh:K.box(.08,2.4,1.92,.008),pos:[1.5,1.2,0]}]),{color:teal,rough:.55,noise:.4,bump:'planks',dir:'z',size:.15}).place(inK({}));
+kit.mesh(K.merge([...[-1.5,1.5].map(x=>({mesh:K.box(.13,2.42,.13,.015),pos:[x,1.21,.97]})),{mesh:K.box(.13,2.42,.13,.015),pos:[-1.5,1.21,-.97]},{mesh:K.box(3.1,.1,.12,.015),pos:[0,1.93,.99]},{mesh:K.box(3.24,.07,.55,.015),pos:[0,.98,1.12]}]),{color:cream,rough:.45,noise:.35,bump:'none'}).place(inK({}));
+kit.mesh(K.box(3.7,.09,2.75,.02),{color:'#4a4f58',rough:.42,metal:.55,noise:.4,bump:'planks',dir:'z',size:.3,bumpStrength:.8}).place(inK({pos:[0,2.52,.05],rot:[.07,0,0]}));
+const awn=K.plane(3.3,1.05,22,5,(x,z)=>-.035*Math.abs(Math.sin((x+1.65)/3.3*Math.PI*11)));awn.col=[];for(let i=0;i<awn.pos.length;i+=3){const s=Math.floor((awn.pos[i]+1.6501)/.3)%2;awn.col.push(...(s?[.93,.88,.76]:[.80,.25,.17]));}
+kit.mesh(awn,{rough:.85,noise:.25,bump:'cloth',bumpStrength:.4,translucent:.75,twoSided:true}).place(inK({pos:[0,2.02,1.50],rot:[.42,0,0]}));
+// shelves, jars, cups
+kit.mesh(K.merge([{mesh:K.box(2.8,.04,.26),pos:[0,1.32,-.76]},{mesh:K.box(2.8,.04,.26),pos:[0,1.72,-.76]},{mesh:K.box(.5,.42,.3,.03),pos:[.9,1.22,.1],color:'#99a'}]),{color:'#a5784c',rough:.6,noise:.5}).place(inK({}));
+const jar=K.lathe([[0,0],[.05,0],[.055,.02],[.055,.15],[.03,.19],[.03,.23],[0,.23]],14),jars=[],jc=['#d9583b','#e8b23c','#4d9a86','#e9dcc0','#7a4f8c','#c9774a'];
+for(let i=0;i<34;i++)jars.push(inK({pos:[-1.28+(i%17)*.16+R(-.02,.02),i<17?1.34:1.74,-.76+R(-.04,.04)],scale:R(.8,1.15),color:jc[Math.floor(R(6))]}));
+kit.mesh(jar,{rough:.16,noise:.1,rim:.6}).place(jars);
+const cup=K.lathe([[0,0],[.03,0],[.042,.09],[.036,.09],[.028,.012],[0,.012]],16);kit.mesh(cup,{rough:.25,noise:.1}).place([[-.9,'#e9dcc0'],[-.74,'#d9583b'],[.35,'#e9dcc0'],[1.1,'#4d9a86']].map(([x,c])=>inK({pos:[x,1.015,1.2],color:c})));
+// lifebuoy on the side wall
+const ring=[];for(let i=0;i<=40;i++){const a=i/40*Math.PI*2;ring.push([0,Math.sin(a)*.27,Math.cos(a)*.27]);}const buoy=K.tube(ring,.065,14);buoy.col=[];for(let i=0;i<buoy.pos.length;i+=3){const a=Math.atan2(buoy.pos[i+1],buoy.pos[i+2])+Math.PI;buoy.col.push(...((a/(Math.PI/4)+.5)%2<1?[.85,.27,.17]:[.93,.9,.82]));}
+kit.mesh(buoy,{rough:.4,noise:.25}).place(inK({pos:[-1.60,1.5,.05]}));
+// stools
+const stool=K.merge([{mesh:K.cylinder(.19,.19,.06,24,.02),pos:[0,.64,0],color:'#c4553a'},{mesh:K.cylinder(.03,.03,.6,12,.004),pos:[0,.32,0],color:'#9aa0a6'},{mesh:K.cylinder(.17,.03,.03,24,.006),pos:[0,.02,0],color:'#9aa0a6'},{mesh:K.tube(ring.map(p=>[p[1]*.48,0,p[2]*.48]),.011,8),pos:[0,.24,0],color:'#9aa0a6'}]);
+kit.mesh(stool,{rough:.35,metal:.15,noise:.15}).place([-1.05,-.3,.45,1.2].map((x,i)=>inK({pos:[x,0,1.78+(i%2)*.09]})));
+// crates and a pot plant at the corner
+kit.mesh(K.box(.52,.4,.42,.015),{color:'#a47a4c',rough:.8,noise:.7,bump:'planks',dir:'x',size:.10,bumpStrength:1.2}).place([{pos:[-1.05,DECK+.2,-.72],rot:[0,.35,0]},{pos:[-1.0,DECK+.6,-.70],rot:[0,.1,0],scale:.94},{pos:[-1.62,DECK+.2,-.5],rot:[0,-.2,0]}]);
+kit.mesh(K.lathe([[0,0],[.15,0],[.2,.3],[.22,.32],[.22,.36],[.18,.36],[.17,.3],[0,.3]],24),{color:'#b4623e',rough:.7,noise:.5,bump:'stone',size:.1,bumpStrength:.3}).place({pos:[-.42,DECK,1.55]});
+function blade(w,l,bend,tip){const g=K.plane(w,l,2,8);for(let i=0;i<g.pos.length;i+=3){const t=g.pos[i+2]/l+.5,k=tip?1-t*t*.85:Math.sin(Math.PI*Math.min(1,t*.93+.07))**.7;g.pos[i]*=k;const x=g.pos[i];g.pos[i+2]=l*t*Math.cos(bend*t*.8);g.pos[i+1]=l*t*(1-.5*bend*t)+Math.abs(x)*.35;g.pos[i+2]=l*bend*t*t*.75;const s=bend*t*1.4;g.nor.splice(i,3,0,-Math.sin(s),Math.cos(s));}return g;}
+const leaves=[];for(let i=0;i<46;i++){const a=i*2.4,k=i/46;leaves.push({pos:[-.42+Math.cos(a)*.06,DECK+.3+k*.16,1.55+Math.sin(a)*.06],rot:[.15+.65*(1-k),a,0],scale:R(.75,1.2),color:['#6f9a3e','#86a84a','#557f38'][i%3]});}
+kit.mesh(blade(.13,.8,.8),{rough:.4,noise:.35,translucent:.9,twoSided:true,sway:.02,rim:.25}).place(leaves);
+
+// ---- neon ----
+const F={L:[[[0,1],[0,0],[.5,0]]],A:[[[0,0],[.28,1],[.56,0]],[[.11,.36],[.45,.36]]],S:[[[.5,.84],[.4,.97],[.25,1],[.09,.95],[.02,.8],[.08,.62],[.25,.52],[.42,.42],[.5,.25],[.42,.06],[.25,0],[.1,.04],[0,.17]]],T:[[[0,1],[.56,1]],[[.28,1],[.28,0]]],B:[[[0,.54],[0,0],[.32,0],[.5,.1],[.5,.44],[.3,.54],[0,.54]],[[0,.54],[0,1],[.3,1],[.46,.92],[.46,.62],[.3,.54]]],O:[Array.from({length:21},(_,i)=>[.29+.29*Math.sin(i/20*6.2832),.5+.5*Math.cos(i/20*6.2832)])]};
+const soft=p=>{for(let k=0;k<2;k++){const o=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],q=t=>a.map((x,j)=>x+(b[j]-x)*t);if(i)o.push(q(.14));if(i<p.length-2)o.push(q(.86));}o.push(p[p.length-1]);p=o;}return p;};
+let tx=-1.29;const tubes=[],backs=[];for(const c of 'LAST BOAT'){if(c===' '){tx+=.26;continue;}for(const s of F[c]){tubes.push({mesh:K.tube(soft(s.map(p=>[p[0]*.42+tx,p[1]*.42,0])),.0155,8)});}tx+=(c==='L'||c==='S'?.5:.57)*.42+.075;}
+kit.mesh(K.merge(tubes),{color:'#fff',emissive:'#ff5a48',power:7,rough:.3,noise:0,rim:0,castShadow:false}).place(inK({pos:[0,2.80,1.12]}));
+const wave=Array.from({length:61},(_,i)=>[-1.25+i/60*2.5,Math.sin(i/60*Math.PI*8)*.035,0]);
+kit.mesh(K.tube(wave,.013,8),{color:'#fff',emissive:'#38d6e8',power:5,noise:0,rim:0,castShadow:false}).place(inK({pos:[0,2.69,1.12]}));
+kit.mesh(K.merge([{mesh:K.box(2.86,.74,.05,.012),pos:[0,2.96,1.04]},...[-1.2,1.2].map(x=>({mesh:K.box(.05,.7,.05,.005),pos:[x,2.85,.98]}))]),{color:'#1c242e',rough:.4,noise:.3,bump:'metal',bumpStrength:.4}).place(inK({}));
+kit.light({pos:kp([-1.2,3,1.62]),to:kp([1.2,3,1.62]),color:'#ff5a48',power:1.3,radius:9});
+kit.light({pos:kp([-1.2,2.66,1.5]),to:kp([1.2,2.66,1.5]),color:'#38d6e8',power:.3,radius:5,priority:-1});
+
+// ---- paper lanterns: dark paper outside, a bulb inside; the glow is technique 6 ----
+const shell=K.lathe(Array.from({length:29},(_,i)=>{const a=i/28*2.5-1.25;return [.215*Math.cos(a)**.8,.235*Math.sin(a)];}),28),caps=K.merge([{mesh:K.cylinder(.09,.09,.035,16,.008),pos:[0,.232,0]},{mesh:K.cylinder(.09,.09,.035,16,.008),pos:[0,-.232,0]},{mesh:K.cylinder(.006,.006,.2,6,.001),pos:[0,.34,0]},{mesh:K.cylinder(.004,.012,.16,6,.001),pos:[0,-.32,0],color:'#c4553a'}]);
+const poleA=[-2.38,DECK+2.55,2.55],hook=kp([-1.72,2.42,1.25]),wire=sag(poleA,hook,.42,30),at=[4,12,20,27].map(i=>wire[i]);
+const farP=[4.55,DECK+2.5,3.1],hook2=kp([1.75,2.42,1.25]),wire2=sag(farP,hook2,.25,20);at.push(wire2[7]);
+const lan=at.map(p=>[p[0],p[1]-.44,p[2]]);lan.push([1.02,DECK+.25,2.42]);const paper=['#ffb469','#ffd9a0','#ff9d5c','#ffc27a','#ffb469','#ffc27a'],big=[1.05,.95,1.12,.95,1.05,1];
+kit.mesh(shell,{rough:.8,noise:.25,bump:'paper',size:.034,bumpStrength:.8,translucent:.36,castShadow:false}).place(lan.map((p,i)=>({pos:p,color:paper[i],scale:big[i]})));
+kit.mesh(caps,{color:'#2a221c',rough:.6,noise:.2,castShadow:false}).place(lan.map((p,i)=>({pos:p,scale:big[i]})));
+lan.forEach((p,i)=>kit.light({pos:p,color:'#ff9a4a',power:[.62,.5,.62,.5,.6,.42][i],radius:6.5,priority:i===3?0:1}));
+kit.mesh(K.merge([{mesh:K.tube(wire,.009,6)},{mesh:K.tube(wire2,.009,6)}]),{color:'#14161a',noise:0});
+kit.mesh(K.merge([{mesh:K.cylinder(.05,.038,2.65,14,.01),pos:[-2.38,DECK+1.32,2.55]},{mesh:K.cylinder(.05,.038,2.6,14,.01),pos:[4.55,DECK+1.3,3.1]}]),{color:'#6d5038',rough:.7,noise:.6,bump:'bark',bumpStrength:.3});
+kit.light({pos:kp([-.1,1.98,.1]),color:'#ffb565',power:3.2,radius:5,priority:1}); // inside the kiosk
+kit.light({pos:kp([.35,1.78,1.62]),color:'#ffb060',power:.85,radius:5,priority:1}); // under the awning
+kit.mesh(K.sphere(.055,16),{emissive:'#ffc27a',power:9,noise:0,castShadow:false}).place([inK({pos:[-.1,2.0,.1]}),inK({pos:[-.6,1.80,1.62]}),inK({pos:[.35,1.80,1.62]}),inK({pos:[1.3,1.80,1.62]})]);
+
+// ---- under water ----
+const bed=(x,z)=>-.46-.16*Math.max(0,1.2-z)-.10*Math.max(0,x+.5)*.5+.10*Math.sin(x*1.3+z)*Math.cos(z*.9);
+kit.mesh(K.plane(44,34,70,54,(x,z)=>Math.max(-3.4,bed(x,z-4))),{color:'#8a7c60',rough:.95,noise:.35,bump:'stone',size:.45,bumpStrength:.18,castShadow:false}).place({pos:[0,0,-4]});
+function rock(s){const g=K.sphere(1,20);for(let i=0;i<g.pos.length;i+=3){const p=g.pos.slice(i,i+3),k=1+.16*Math.sin(p[0]*2.3+s*3)+.13*Math.sin(p[1]*3.1+s*7+p[2]*1.7)+.08*Math.sin(p[2]*5+s*5+p[0]*4);g.pos[i]*=k;g.pos[i+1]*=k*.62;g.pos[i+2]*=k*.86;const n=[p[0],p[1]/.5,p[2]/.8],l=Math.hypot(...n);g.nor.splice(i,3,n[0]/l,n[1]/l,n[2]/l);}return g;}
+const rc=['#8f8a7c','#a39880','#77766c','#b3a78e','#8a9488'];
+for(let v=0;v<3;v++){const L=[];for(let i=0;i<120;i++){const x=R(-8.5,3.2),z=R(-1.2,6.6),s=R(.06,.23)*(R()<.12?1.7:1);if(x>-1.6&&z<2.6)continue;L.push({pos:[x,bed(x,z)+s*.25,z],rot:[R(-.2,.2),R(6.3),R(-.2,.2)],scale:s,color:rc[Math.floor(R(5))]});}
+  if(v===0)L.push({pos:[-7.0,-.12,4.6],rot:[0,.4,0],scale:.42,color:rc[0]},{pos:[-6.3,-.2,3.9],rot:[0,2.4,0],scale:.30,color:rc[2]},{pos:[-7.6,-.1,3.6],rot:[0,1.4,0],scale:.5,color:rc[4]});
+  kit.mesh(rock(v+1),{rough:.8,noise:.6,bump:'stone',size:.5,bumpStrength:.9}).place(L);}
+kit.light({pos:[-3.15,-.30,3.05],color:'#4ff0d0',power:.75,radius:5}); // lamp under the edge of the jetty
+const reeds=[];for(let i=0;i<64;i++){const a=R(6.3),r=Math.sqrt(R())*.62;reeds.push({pos:[-5.0+Math.cos(a)*r*.9,-.42,3.3+Math.sin(a)*r*1.3],rot:[R(-.05,.2),R(6.3),R(-.1,.1)],scale:[1,R(.8,1.55),1],color:['#7c9a48','#93a656','#5f7f3e'][i%3]});}
+kit.mesh(blade(.05,1.2,.4,true),{rough:.5,noise:.3,translucent:.9,twoSided:true,sway:.035,rim:.3}).place(reeds);
+
+// ---- rowing boat ----
+function hull(){const g={pos:[],nor:[],idx:[]},N=22,M=14;for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){const t=i/N,s=j/M*2-1,w=.58*Math.max(0,Math.sin(Math.PI*t))**.62,sh=.12*Math.abs(2*t-1)**2.5,a=Math.abs(s);g.pos.push((t-.5)*3,-.13+(.52+sh*1.8)*a**2.6,s*w*(1-.25*(1-a)));g.nor.push(0,-1+a*.95,s*1.2);}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const k=i*(M+1)+j;g.idx.push(k,k+M+1,k+1,k+1,k+M+1,k+M+2);}
+  for(let i=0;i<g.idx.length;i+=3){const [a,b,c]=[0,1,2].map(q=>g.idx[i+q]*3),p=g.pos,u=[p[b]-p[a],p[b+1]-p[a+1],p[b+2]-p[a+2]],v=[p[c]-p[a],p[c+1]-p[a+1],p[c+2]-p[a+2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];if(n[1]*g.nor[a+1]+n[2]*g.nor[a+2]<0){const q=g.idx[i+1];g.idx[i+1]=g.idx[i+2];g.idx[i+2]=q;}}return K.normals(g);}
+const BM={pos:[-3.72,.02,-1.5],rot:[0,1.25,0]};
+kit.mesh(hull(),{color:'#b8452f',rough:.4,noise:.4,bump:'planks',dir:'x',size:.12,twoSided:true}).place(BM);
+kit.mesh(K.merge([{mesh:K.box(.24,.035,.92,.01),pos:[-.25,.17,0]},{mesh:K.box(.22,.035,.68,.01),pos:[.72,.2,0]},{mesh:K.box(.2,.035,.56,.01),pos:[-.98,.21,0]}]),{color:'#b08a5a',rough:.6,noise:.6,bump:'planks',dir:'z',size:.24}).place(BM);
+const floor=K.plane(2.5,1,20,1);for(let i=0;i<floor.pos.length;i+=3){const t=floor.pos[i]/3+.5;floor.pos[i+2]*=2*.52*Math.max(0,Math.sin(Math.PI*t))**.62*.74;}
+kit.mesh(floor,{color:'#8d6644',rough:.7,noise:.7,bump:'planks',dir:'x',size:.13}).place(Object.assign({},BM,{pos:[BM.pos[0],.13,BM.pos[2]]})); // above the water, or the lake shows inside the boat
+kit.mesh(K.tube(sag([-3.26,.62,-2.90],[-2.5,DECK+.42,.7],.35),.014,8),{color:'#b9a27c',rough:.95});
+
+// ---- far shore ----
+const ridge=(s,h)=>(x,z)=>{const e=Math.max(0,1-(z/18)**2);return e*h*(.55+.25*Math.sin(x*.021+s)+.16*Math.sin(x*.053+s*2.3)+.06*Math.sin(x*.17+s*5)+.025*Math.sin(x*.6+s))-3.2;};
+[[-62,11,1.0,'#26382f'],[-105,24,2.7,'#223040'],[-170,45,4.4,'#1f2c44']].forEach(([z,h,s,c],i)=>kit.mesh(K.plane(520,36,190,10,ridge(s,h)),{color:c,rough:1,noise:.5,castShadow:false,ao:false,rim:0}).place({pos:[40+i*20,0,z]}));
+const fir=K.lathe([[0,0],[.1,0],[.1,.5],[1.15,.45],[.55,1.5],[.95,1.4],[.4,2.5],[.7,2.4],[.25,3.4],[.42,3.3],[0,4.6]],9),firs=[];for(let i=0;i<150;i++){const x=R(-40,95);firs.push({pos:[x,R(-.2,1.2),-50+R(-7,2)],scale:[R(.7,1.2),R(.7,1.5),R(.7,1.2)],rot:[0,R(6),0],color:R()<.5?'#1c2f28':'#22382c'});}
+kit.mesh(fir,{rough:1,noise:.5,castShadow:false,ao:false,rim:.4}).place(firs);
+const vill=[[-4,.9],[5.6,1.0],[9.6,.7],[13.5,1.2],[25,1.0],[30,1.3]];kit.mesh(K.merge([{mesh:K.box(3.4,2,2.4,.02),pos:[0,1,0]},{mesh:K.box(2.1,2.1,2.7,.02),pos:[0,1.9,0],rot:[0,0,Math.PI/4],scale:[1,1,1]}]),{color:'#1a2230',rough:1,noise:.3,castShadow:false,ao:false}).place(vill.map(p=>({pos:[p[0],p[1]-.9,-47.6]})));
+kit.mesh(K.merge([-.75,.55].map(x=>({mesh:K.box(.42,.55,.1,.01),pos:[x,1.0,1.42]}))),{emissive:'#ffb25e',power:4,noise:0,castShadow:false,ao:false}).place(vill.map(p=>({pos:[p[0],p[1]-.9,-47.6]})));
+
+// ---- camera and keys ----
+const EYE=[-4.9,2.35,8.4],AIM=[.05,1.12,0];let frozen=Q.has('clean')?7.3:null;
+function cam(t){const a=t*.11;kit.camera({eye:[EYE[0]+Math.sin(a)*1.1,EYE[1]+Math.sin(a*.7)*.22,EYE[2]+Math.cos(a)*.35-.35],target:[AIM[0]+Math.sin(a*.8)*.25,AIM[1],0],fov:41});}
+const keys='1234567890-=';const hud=document.getElementById('hud');hud.hidden=Q.has('clean');
+function show(){hud.innerHTML=K.names.map((n,i)=>`${keys[i]} ${kit.get(n)?'<b>'+n+'</b>':'<s>'+n+'</s>'}`).join(' &nbsp; ')+`<br>a: all on or off &nbsp; q: quality ${kit.quality()} &nbsp; h: hide this`;}
+addEventListener('keydown',e=>{const i=keys.indexOf(e.key);if(i>=0)kit.set(K.names[i]);else if(e.key==='a'){const v=!K.names.every(kit.get);K.names.forEach(n=>kit.set(n,v));}else if(e.key==='q')kit.quality((kit.quality()+1)%4);else if(e.key==='h')hud.hidden=!hud.hidden;show();});
+function draw(t){cam(frozen===null?t:0);kit.render(frozen===null?t:frozen);}
+let hold=false;const loop=ms=>{if(!hold)draw(ms/1000);requestAnimationFrame(loop);};show();requestAnimationFrame(loop);
+// a pass of some milliseconds before each measured frame: without it the card waits for JavaScript and the timer counts the waiting
+function heavy(){const g=kit.gl,p=g.createProgram();[[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[g.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;out vec4 o;void main(){vec2 a=gl_FragCoord.xy*.01;for(int i=0;i<900;i++)a=sin(a.yx*1.3+a);o=vec4(a,0,1);}']].forEach(([t,s])=>{const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);g.attachShader(p,h);});g.linkProgram(p);
+  return ()=>{g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,1280,720);g.disable(g.DEPTH_TEST);g.disable(g.CULL_FACE);g.useProgram(p);g.drawArrays(g.TRIANGLES,0,3);};}
+// for pictures and timings: demo.state('ao') = all on except ao; demo.bench(1280,720)
+const demo=window.demo={kit,draw,state(s){K.names.forEach(n=>kit.set(n,s==='all'?true:s==='none'?false:n!==s));},
+  async bench(w,h,rounds=5,N=10,only){hold=true;kit.fixedSize(w,h);kit.profile=true;const load=heavy(),S=only||['all','none',...K.names],out={},med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],wait=()=>new Promise(r=>setTimeout(r,4));
+    for(let r=0;r<rounds;r++)for(const s of S){demo.state(s);kit.passes={};for(let i=0;i<N;i++){load();draw(0);}for(let k=0;k<400&&kit.collect();k++)await wait();const p={};let sum=0;for(const n in kit.passes){p[n]=med(kit.passes[n]);sum+=p[n];}(out[s]=out[s]||[]).push([sum,p]);}
+    kit.profile=false;kit.fixedSize();demo.state('all');hold=false;const res={};for(const s in out){const o=out[s].slice().sort((a,b)=>a[0]-b[0]);res[s]={ms:+o[o.length>>1][0].toFixed(3),min:+o[0][0].toFixed(3),passes:s==='all'||s==='none'?Object.fromEntries(Object.entries(o[o.length>>1][1]).map(([k,v])=>[k,+v.toFixed(3)])):undefined};}return res;}};
+</script></body></html>

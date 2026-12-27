@@ -1,0 +1,198 @@
+{
+ "title": "More freedom: sitting up, lying, riding a car that turns, her own eyes, a word for a transition",
+ "axis": [
+  "ann",
+  "ben"
+ ],
+ "cast": {
+  "ann": {
+   "height": 1.7,
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "turn": 350,
+     "sits": 0.45,
+     "look": "ben.eyes"
+    },
+    {
+     "t": 3,
+     "at": [
+      0.1,
+      0,
+      0.2
+     ],
+     "turn": 10,
+     "sits": 0
+    },
+    {
+     "t": 9,
+     "at": [
+      0.4,
+      0,
+      1
+     ],
+     "turn": 60
+    }
+   ]
+  },
+  "ben": {
+   "eyes": [
+    0.1,
+    0.35,
+    0.2
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      1,
+      0.5,
+      3
+     ],
+     "turn": 180
+    },
+    {
+     "t": 8,
+     "at": [
+      1,
+      0.5,
+      2.4
+     ],
+     "turn": 200,
+     "eyes": [
+      0,
+      1.1,
+      0.1
+     ]
+    }
+   ]
+  }
+ },
+ "things": {
+  "car": {
+   "box": [
+    [
+     -4,
+     0,
+     -6
+    ],
+    [
+     -2,
+     1.4,
+     -2
+    ]
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "t": 10,
+     "at": [
+      5,
+      0,
+      3
+     ],
+     "turn": -80
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "RISE",
+   "seconds": 3,
+   "size": "a face in a doorway",
+   "about": "she gets up",
+   "why": "she has decided",
+   "lens": 40,
+   "focus": "ann.eyes",
+   "camera": [
+    {
+     "t": 0,
+     "at": [
+      2,
+      1.2,
+      2
+     ],
+     "look": "ann.eyes"
+    }
+   ],
+   "see": [
+    "ann"
+   ],
+   "moves": [
+    "ann"
+   ]
+  },
+  {
+   "id": "HERS",
+   "seconds": 2.5,
+   "about": "he lies there",
+   "why": "what she sees",
+   "lens": 45,
+   "eyes_of": "ann",
+   "focus": "ben.eyes",
+   "see": [
+    "ben"
+   ],
+   "moves": [
+    "breath"
+   ],
+   "transition": "fade"
+  },
+  {
+   "id": "RIDE",
+   "seconds": 3,
+   "about": "the car takes them away",
+   "why": "the end of it",
+   "lens": 28,
+   "focus": "car",
+   "camera": [
+    {
+     "t": 0,
+     "on": "car",
+     "turns": true,
+     "at": [
+      0.6,
+      0.9,
+      4
+     ],
+     "look": "car"
+    },
+    {
+     "t": 3,
+     "on": "car",
+     "turns": true,
+     "at": [
+      -0.6,
+      1.1,
+      4.5
+     ],
+     "look": "car"
+    }
+   ],
+   "see": [
+    "car"
+   ],
+   "moves": [
+    "car"
+   ],
+   "transition": {
+    "kind": "iris",
+    "seconds": 0.5
+   }
+  }
+ ]
+}

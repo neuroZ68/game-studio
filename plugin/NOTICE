@@ -1,0 +1,11 @@
+Game Studio, a plugin for Claude
+Copyright 2026 neuroZ68
+
+Licensed under the Apache License, Version 2.0; the full text is in the file LICENSE.
+
+This product contains material from others under their own licences:
+- data/genres.txt is adapted from "Claude Code Game Studios" by Donchitos, MIT License.
+  The licence text is in data/CREDITS.md and must stay with the file.
+- kits/people/mpfb_person.py drives MPFB (GPL 3, not included) and may also be used under GPL 3.
+
+More sources, among them those of scans and surfaces shown in the pictures: data/CREDITS.md

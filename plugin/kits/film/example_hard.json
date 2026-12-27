@@ -1,0 +1,9 @@
+{"title":"Hard cases: her eyes, straight down, a sinking ship, one tear, slow motion","axis":["a","b"],"ground":null,
+ "cast":{"a":{"height":1.7,"keys":[{"t":0,"at":[0,0,0],"turn":90,"look":"b.eyes"}]},"b":{"height":1.8,"keys":[{"t":0,"at":[4,0,0],"turn":270,"do":"walk"},{"t":4,"at":[1.4,0,0],"turn":270,"do":"idle","look":[1,0,0]}]}},
+ "things":{"ship":{"box":[[-3,0,-1],[3,1.5,1]],"keys":[{"t":0,"at":[0,0,-12]},{"t":20,"at":[4,-3,-12],"turn":25}]}},
+ "shots":[
+ {"id":"POV","seconds":4,"about":"he comes nearer","why":"her view","size":"medium","lens":35,"focus":"b.eyes","eyes_of":"a","camera":[{"t":0,"at":[0.1,1.58,0],"look":"b.eyes"}],"see":["b"],"moves":["b walks"]},
+ {"id":"TOP","seconds":3,"about":"two dots","why":"how small they are","size":"wide","lens":30,"focus":"b","camera":[{"t":0,"at":[0.7,9,0],"look":[0.7,0,0]}],"see":["a","b"],"moves":["rain"]},
+ {"id":"DECK","seconds":3,"about":"the ship sinks","why":"what they lose","size":"wide","lens":35,"focus":"ship","camera":[{"t":0,"on":"ship","at":[1,3,6],"look":"ship"}],"see":["ship"],"moves":["ship"]},
+ {"id":"TEAR","seconds":12,"about":"one tear","why":"nothing to say","size":"close","lens":85,"fstop":4,"focus":"a.eyes","camera":[{"t":0,"at":[1.6,1.6,0.9],"look":"a.eyes"}],"see":["a"],"moves":["a tear"],"meant":["standstill"]},
+ {"id":"SLOW","seconds":4,"from":2,"speed":0.25,"about":"the same step again","why":"what she remembers","size":"wide","lens":50,"focus":"b","transition":{"kind":"dissolve","seconds":1},"camera":[{"t":0,"at":[2,1.4,5],"look":"b"}],"see":["b"],"moves":["b walks"],"events":[{"t":0.5,"until":3.5,"who":"b","line":"我一直在等你。"}]}]}

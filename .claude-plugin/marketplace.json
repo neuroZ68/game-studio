@@ -1,0 +1,14 @@
+{
+  "name": "game-studio",
+  "owner": { "name": "Game Studio" },
+  "metadata": { "description": "One plugin that hands Claude the experience, the kits and the tools of an AI game studio." },
+  "plugins": [
+    {
+      "name": "game-studio",
+      "source": "./plugin",
+      "description": "Make a good game together with a person, in any genre and engine: choosing what matters, ready-made kits, tools that play and measure it unseen, blind comparisons.",
+      "category": "development",
+      "keywords": ["gamedev", "unreal", "unity", "godot", "threejs", "blender", "playtest", "cutscenes"]
+    }
+  ]
+}

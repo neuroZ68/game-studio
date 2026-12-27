@@ -1,0 +1,909 @@
+# 69 kinds of game: what to ask, what usually belongs in, how it should feel, who leads when two are mixed.   words.py --ask "real-time strategy"
+# Adapted (shortened, marks and sources removed) from the genre sheets of Claude Code Game Studios, MIT licence, (c) 2026 Donchitos: see CREDITS.md.
+# Its author calls every line a hypothesis from the best games of the kind, not measured. So: starting points. The first answer after "ask" is a common start, not the best one: whoever can do more recommends more.
+# The last entry (vehicle-battle) is our own, from four test games.
+# = name | what it is | also called | then lines:  ask | question | usual | other | other     part | what usually belongs in | not when     feel | ... | not when     mix | who leads what
+= action-adventure | Explore a world, fight by hand and solve its puzzles to open new places | adventure, open world, exploration, Zelda-like, third-person action, riding across a world, a game like Zelda, Okami or Tunic
+ask | The world | a small dungeon of connected rooms | an open field with a landmark and a few things to find | a straight path of set pieces, linear action
+ask | Fights | sword and roll, by hand | rare fights, mostly finding and puzzles | riding a mount across the field
+ask | Stakes | back to the room's door with full hearts | back to the last rest spot, with the enemies back too
+ask | What the player sees | from above | a set 3D angle | behind the hero
+ask | How it feels | Quick and light: fast steps, quick swings, a roll to dodge, enemies down in a few hits | Heavy and grounded: committed swings, a shield to block, enemies that take patience | Calm and curious: rare, easy fights, more to find, puzzles that give the eureka
+part | A locked door or a blocked path is in view early, and the key or new tool that opens it is found later, in a fight or a puzzle; a new tool works elsewhere too | not when: the world is open from the start, a ride across a field with nothing locked
+part | Between fights, a few rooms hold a small puzzle (push a block, light the torches, hit a switch), and leaving a room puts its puzzle back as it was | not when: the adventure is all fighting and riding, a straight run of set pieces
+part | Health is a row of hearts, and losing them all puts you back at the room's door with full hearts, the rooms you cleared still clear | not when: the person asks for hard stakes, a rest spot far behind with the enemies back
+feel | The sword starts at once, sweeps a wide arc in front of you, and a hit knocks the enemy back a step, on top of the starter's hit kit | not when: there is no sword, a puzzle adventure with no fights
+feel | A quick roll or a raised shield answers an attack, and a press a little early or late still counts | not when: the hero is meant to be fragile, a chase where running is the only answer
+feel | An opened chest or a found tool stops play for a beat: the hero holds it up, a short jingle plays and its name shows | not when: finds happen so often that a beat each would drag, a loot game
+feel | Grass cuts, pots break and bushes shake when the sword or the hero touches them, and some drop a heart | not when: the world is stone and still on purpose, a ruin of bare rooms
+mix | The action adventure leads the world, movement and fights. A puzzle half leads the room puzzles' rules and their resets. An RPG leads levels and gear. A metroidvania leads the map and its ability gates. A detective half leads the clues, and knowledge can open a door the way a tool does. A survival half leads hunger and crafting
+= action-roguelite | Real-time runs that end in death; progress carries over | roguelite, run-based action, buildcraft, a game like Hades, Dead Cells or Enter the Gungeon
+ask | Combat | melee with a dash | guns and a dodge roll | a side view that runs and jumps
+ask | Builds | one of a few upgrades after each room | items found in rooms, the strongest with a drawback | a loadout picked before the run
+ask | Between runs | a currency for small permanent upgrades | new weapons and starts unlocked, no stat gains | nothing, pure skill
+ask | What the player sees | from above | from the side
+ask | How it feels | Fast and aggressive: dashes, quick hits, health won back by attacking | Bullets and dodges: a gun always firing, rolls through bullet patterns | Heavy and deliberate: slow weapons that commit, fewer enemies, each fight a duel
+part | Clearing a room offers one of a few upgrades, each saying what it does, and the build grows from them | not when: the build is a loadout chosen before the run
+part | Death keeps a currency spent between runs on small permanent upgrades, and the game saves it | not when: only skill carries over, pure runs the person asked for
+part | Each run lays its floors out from hand-made rooms in a new order, with a safe first room, and the run's seed is shown at its end | not when: one fixed route learned run after run
+feel | A dash on its own key is untouchable from its first moment, and an attack pressed during it comes out as it ends | not when: defence is a block or a parry, a duel the person asked for
+feel | Coins and pickups burst out of a beaten enemy, then fly to the player on their own | not when: nothing drops, a run where rewards come only at the room's end
+feel | The last enemy of a room goes down harder, then a quiet beat, the doors unlock with a clear sound and the reward appears | not when: one open level with no rooms, where fights flow into each other
+mix | The roguelite leads the run: what a death resets and what carries over. The action half leads the immediate feel, combinatorial pieces lead the build, and aim and threats stay readable as the build grows. A deckbuilder leads the build as cards. A platformer leads movement in a side view. A management half leads the hub between runs
+= action-rpg | Real-time fighting by hand; levels, gear and builds set the numbers | ARPG, looter, loot game, Diablo-like, looter shooter, a game like Diablo, Path of Exile or Borderlands
+ask | Combat | clicks or keys from above | behind the hero with a dodge and stamina | guns through the eyes, a looter shooter
+ask | Loot | gear of a few rarities with a quick compare | fewer uniques that change the rules | no gear, skills only
+ask | Death | back to the last checkpoint with everything kept | gold dropped where you fell, to win back | the hero gone for good, a hard mode
+ask | Build | a few skills opened by level | a skill board with keystones | gear that changes how the hero moves and fights
+ask | How it feels | Horde: fast moves, big packs, area skills that clear the screen | Heavy and deliberate: few enemies, stamina, committed swings, a dodge that costs | Guns: weapon families that each handle their own way, shooting from cover
+part | Gear drops with its rarity in its colour and its name, and pointing at it shows what it changes against what you wear, better or worse, in words and arrows | not when: there is no gear, and power comes from levels and skills alone
+part | Kills fill an experience bar; each level gives a point for a skill or a stat, the first choice comes early, and early points can be taken back | not when: power comes only from gear, a pure looter
+part | Healing is a few potion charges on one key, refilled at checkpoints and a little by kills | not when: health comes back on its own between fights, a gentle game
+feel | An attack starts the moment it is pressed and turns toward the nearest enemy in reach, and a dodge can cut the end of a swing, never its start | not when: heavy, committed swings are the challenge, a slow duel the person asked for
+feel | A beaten enemy bursts into gold and gear that scatter and settle; gold flies to you, and a rare drop rises in a beam of its colour with its own sound | not when: rewards come only at the end of a level
+feel | An upgrade is felt as fewer hits: an enemy falls in one swing fewer, and a pack you fled from falls to one blast | not when: numbers never change, a game of skill alone
+feel | Enemies come in packs of weak ones around a tougher one, and an area attack through a pack scatters them, its hits added into one rising number | not when: every fight is one enemy, a duel
+mix | The action RPG leads loot and the build. Action leads timing, targeting and camera, and the chosen stakes lead checkpoints. A roguelite leads the run and what a death resets. Extraction leads what is kept or lost. A survival half leads gathering and crafting, and the action RPG leads the fights
+= arcade-classic | A single-screen arcade game played for a high score | arcade, score attack, snake, maze chase, breakout, block breaker, asteroids, invaders, a growth game, a game like Pac-Man, Snake or Breakout
+ask | What you play | a maze chase, eat every dot while enemies hunt you | a snake that grows | a ball and paddle against bricks | a descending fleet to shoot down | a ship among drifting rocks | eat smaller things to grow
+ask | Stakes | a few lives, then game over | one life, restart at once | no failure, a timed round for score
+ask | Speed | each level faster | speed that rises with the score | the same speed, more enemies
+ask | What the player sees | one screen | a view that follows and zooms out as you grow
+ask | How it feels | Fast and frantic: the speed climbs quickly, big chains, short runs | Steady and readable: a slow start, a pattern to learn, long runs | Snowballing: you grow, and what chased you becomes what you eat
+part | The score sits at the top beside the best score, which is kept between visits, and the game-over screen says when it is beaten | not when: a growth game played for size, or a calm toy with no score
+part | A few lives, shown as icons, an extra life at a score, and a short safe moment after each death | not when: one life a run, a quick game that restarts at once
+part | Each cleared screen or wave comes back faster or busier, and the level number is on screen | not when: a growth game, where getting bigger is the change
+feel | The player moves the moment a key is pressed, and a turn pressed a moment early is remembered, so a quick pair of turns both count | not when: a drifting ship with momentum, where the slide is the skill
+feel | The player's hit area sits a little inside the sprite, and pickups are caught a little outside it | not when: exact edges are the challenge on purpose, squeezing through the tightest gaps
+feel | Every score pops up where it was earned, and quick kills or pickups in a row raise a multiplier shown beside the score | not when: the score is plain counting, as a snake's length
+mix | The arcade game leads the screen, the score and the lives. A roguelite leads upgrades between runs and what carries over. A puzzle half leads the rules of the board. Rhythm leads timing, and moves land on the beat. A management half leads money spent between rounds, and the arcade game keeps each round short
+= arcade-sports | A sport stripped down to fast, exaggerated play | sports, sports sim, football, basketball, tennis, a game like NBA Jam, Mario Tennis or Windjammers
+ask | The sport | a ball over a net, tennis or volleyball | a goal at each end, football or basketball, a few players a side | a made-up sport with one strange rule
+ask | Players | you against the AI | two on one keyboard or two gamepads | two of you against the AI
+ask | What the player sees | the whole court at once | a side view that follows the ball | a 3D court from a set angle
+ask | How it feels | Flowing: passes and moves link into one long play, a combo you keep alive | Tight duel: one against one, reads and counters, every shot answered | Floppy and silly: tackles that send players tumbling, a ball that surprises
+part | A match is short, first to a few points or a short clock, with the score and the time big on screen, then a results screen | not when: a season or a league is the point
+part | Whoever trails gets a small boost they can see, a hotter shot or a quicker player, which ends when the score is level | not when: the person wants a strict, even contest, a duel of pure skill
+feel | A hit or shot timed to the right moment goes stronger and straighter, and the moment shows as the ball meets the hand, foot or racket | not when: the sport has no timed hit, a game of running and tackling
+feel | A pass or shot pressed a moment early fires when the ball arrives, and a block or dive pressed near the right moment counts | not when: exact timing is the whole challenge, a hardcore sim
+feel | Holding the button charges a power shot that glows and hums, and letting go sends the ball fast with a trail and a whoosh | not when: the person wants a grounded sim, every shot realistic
+feel | A press snaps the player straight into the swing, jump or dive, before the rest of the move plays out | not when: slow floppy bodies are the joke, a physics sport
+mix | Sports leads scoring, the field and the match clock. Fighting leads command reads, recovery and defence, and any help for one side is the same for both and shown. Racing leads catch-up, and it ends when the score is level. A party game leads silly rules between matches. An RPG half leads players who grow between matches
+= async-multiplayer | Players change each other's games without playing at the same time | asynchronous multiplayer, play by mail, ghost races, messages left for others, turns taken over days, a game like Words With Friends or Death Stranding
+ask | What is shared | turns in a word or board game | a ghost of an earlier run to race | signs and help left in the world for the next player
+ask | Who stands in | a bot plays the other side | two people pass one device | your own earlier runs
+ask | Signs | picked from a short list of words, so each is useful and none is rude | free text, for a game between friends only
+ask | What the player sees | a board | a side view | a 3D world
+ask | How it feels | Patient turns: a word or board game, one move each, at the pace of a day | Ghost chase: race the ghost of an earlier run, yours or a bot's, and beat its time | Kind strangers: signs and ladders left by others help you through, and you leave your own for the next player
+part | The others are played here: two people pass the device, with a cover screen between turns, or a bot takes the other side and leaves the ghosts and signs, and the game says it is a bot | not when: it is played only against your own earlier runs, with no other side
+part | Every turn, ghost and sign is saved the moment it is made, so the game can close and pick up later exactly where it was | not when: the whole game is one sitting, a pass-the-device game on one evening
+part | Back at the game, the first screen shows what changed while you were away: the other side's move, a new ghost time, thanks for a sign you left | not when: turns follow each other at once on one device, with nothing to catch up on
+feel | A turn takes as long as you like, and being away never costs anything: the game waits and greets you back | not when: a fast game with a short clock on each turn, as the person asked
+feel | One key thanks a sign, a ghost or a good move, and a thank-you for your own greets you next time | not when: the async play is a rivalry, a ghost to beat and nothing to be grateful for
+mix | Async play leads what is left for others, what is saved, and what a return shows. A word, board or card game leads the rules of a turn. A racer or platformer leads the run, and async play leads the ghost. An exploration or survival game leads the world, and async play leads the signs and what others leave in it
+= auto-battler | Buy units, arrange a team on a board and watch it fight on its own | autobattler, auto chess, a game like Super Auto Pets, Teamfight Tactics or Mechabellum
+ask | The team | units bought between rounds | a fixed roster to arrange | items on a board that fight through their effects
+ask | Positions | a board with a front and back | an ordered line | a wide field of squads
+ask | Stakes | a short run against stored teams | an isolated formation puzzle | a contest against live players
+ask | What the player sees | board and shop together | an angled battlefield with pan and zoom
+ask | How it feels | Calm planner: untimed preparation, then watch the formation do its work | Clever combinations: recruit units for how their abilities work together
+part | Recruit a team between rounds, then let its units fight without attack inputs | not when: the player steers a fighter during combat, an action game with automatic allies
+part | Buy units with a limited gold budget, so the opening shop asks what to leave behind | not when: the roster is given and the whole puzzle is where to put it
+part | Arrange the team on the board before deploying it | not when: combat has no positions, only a collection of effects resolving in order
+part | Give units abilities that work with other units in the roster | not when: each unit is self-contained and the challenge is only its position
+feel | Let the player finish shopping and arranging before starting combat, with no planning countdown | not when: a shared round clock is part of the contest
+feel | Give abilities visible effects that can be followed through the fight | not when: combat is deliberately reduced to a text report
+feel | Selecting a unit opens its ability and traits while planning | not when: the roster is so plain that each unit's full rules already fit beside it
+mix | The auto-battler leads recruiting, placement and automatic fights. A roguelike leads the run and its rewards. A creature collector leads who joins the roster and how they grow. A card half leads the offers in the shop. An economy half leads income and prices; combat still tests what the player bought and where they put it
+= battle-royale | Many players drop onto a shrinking map; the last one standing wins | last one standing, a game like Fortnite, PUBG or Tetris 99
+ask | Battle | shooting on one shared map | melee and dodging, seen from above | each player on their own puzzle board, where doing well sends trouble to a rival
+ask | Team | solo | a pair on one screen, reviving each other | friends over the internet
+ask | Map | one hand-made island | a new map each match
+ask | What the player sees | behind the player | from above | first person
+ask | How it feels | Tense and careful: few shots, hiding and listening, one mistake ends the run | Frantic and loud: lots of loot, fights everywhere, a quick next match
+part | How many are left is always on screen, and a fall ends on your place: last one standing wins | not when: the match ends on a clock instead of the last one standing
+part | Bots land, loot, fight each other and react after a human delay, and the last few play harder | not when: two friends play only each other on one screen
+feel | Loot glints in its rarity's colour, bursts out of a crate with a sound, and is picked up by walking over it | not when: there is no loot, and everyone fights with what they started with
+feel | Footsteps, shots and opened crates are heard from their direction and fade with distance, so a rival is heard before seen | not when: the view is from above and shows everything near
+feel | As few players remain, the music builds and the zone tightens, so the last fight is the loudest | not when: a calm survival match where quiet is the point to the end
+mix | Battle royale leads the drop, the zone, the count of who is left and the end of the match. A shooter leads aiming and weapons. Survival leads hunger and crafting when the person wants them. A puzzle or arcade game leads the board, and battle royale leads who is left and where the trouble goes. Extraction leads keeping what you found, when getting out matters more than being last
+= beat-em-up | Brawl with many enemies along a scrolling stage | brawler, side-scrolling brawler, a game like Streets of Rage or Castle Crashers
+ask | Players | one | two on one keyboard or gamepads, the classic couch co-op
+ask | Stakes | a few lives, a lost life restarting on the spot | one life, an arcade score run | no lives, a retry from the last fight
+ask | Growth | the moves you start with | levels and new moves between stages | weapons picked up from the ground, pipes and knives
+ask | What the player sees | side view | a 3D street at a set angle
+ask | How it feels | Arcade: quick and punchy, enemies drop fast, a score at the end of each stage | Heavy and grounded: slower blows that land hard and send people flying | Juggles: launch enemies and keep them in the air, a combo game with levels
+part | The stage scrolls on; the screen stops at each fight until the group is beaten, then an arrow and the word Go point the way on | not when: the fights are all in one arena, a survival mode of endless waves
+part | Barrels and crates break, and some hold food that heals or a bag of points | not when: health never comes back on purpose, a one-life score run
+part | The enemy you hit shows its name and health at the top of the screen | not when: crowds are so big that one bar means nothing, a horde game
+feel | Tapping attack strings a few hits, and the last one knocks the enemy off their feet and away | not when: every hit is one heavy blow, a slow brawler of single punches
+feel | Walking into a dazed enemy grabs them, and a throw sends them into the crowd, knocking down whoever they hit | not when: enemies are too big or too few to throw, a fight with one giant
+feel | Attacks nudge you into line with the enemy you face, so standing a little above or below never makes a swing miss | not when: the stage is flat, one line of fighters with no depth
+feel | A special clears the enemies all around you at a small cost to your health | not when: being surrounded is the danger to avoid, a careful fight with no way out
+mix | The beat-em-up leads crowds, combos and the stage's stop and go. A character-action half leads style, dodges and juggles. An RPG half leads levels and gear, and the brawling stays simple. A platformer half leads the jumps between fights. A fighting half leads move lists, and the stage stays a street full of thugs
+= board-and-abstract | Chess, go and other board games, with an AI opponent | board game, chess, checkers, classic card games like solitaire or poker, a game like Chess, Go or Catan
+ask | The game | a known game played by its rules, chess, draughts or reversi | a new abstract game with a few simple rules | a classic card game, solitaire or poker
+ask | Opponent | an AI at a level the player picks, that makes small human mistakes | no opponent, a solo game | two players taking turns on one device
+ask | Luck | none, a game of pure skill | dice with the odds shown | hidden cards and bets
+ask | What the player sees | the board from above | a 3D board on a table
+ask | How it feels | Classic and deep: a known game at full size, a strong AI, time to think | Luck and nerve: dice or a shuffled deck, the odds shown, a bet or a bluff | Calm and solo: a patience game with no opponent and no clock, each move putting a little more in order
+feel | The AI moves after a short, steady pause, its move stays marked until you have moved, and a key lights your pieces under attack and the places it threatens | not when: an expert game with every aid off
+feel | A held piece lifts with a shadow, a drop a little off still lands in the nearest legal place with a click, and a capture knocks the taken piece aside with a heavier sound | not when: moves are typed or picked from a list
+feel | Where the game scores, the count plays out one item at a time, each a step higher in pitch on top of the starter's pitch variation, and a solitaire's last cards fly home in a rising run | not when: nothing is counted, a game won by one position, as chess is by checkmate
+feel | The end is shown on the board: the winning line lit or the beaten king tipped over, a short fanfare, then a rematch on one key | not when: an endless solo game that never ends
+mix | The board game leads the rules, the turn and the AI's move. A puzzle leads set positions with one answer, and the board leads how they are played. An RPG or adventure half leads the world, and the board game is found in it. A roguelike leads a run of games, with pieces won between them. A card battler leads a duel of built decks, and the board leads the table
+= card-battler | Duel an opponent with a deck of cards built before the match | card game, collectible card game, CCG, TCG, a game like Hearthstone, Marvel Snap or Inscryption
+ask | How a match is won | the other side's life to zero | win more lanes than the AI after a set number of turns | best of three rounds from one hand
+ask | The deck | a ready-made deck to tweak | a draft, one of three cards at a time | a pool that grows with wins
+ask | Stakes | one match | a short ladder of AI opponents, each with its own deck | a raise mid-match with a priced retreat
+ask | What the player sees | a table seen from the player's seat | cards on a 3D table in a room
+ask | How it feels | Brisk and aggressive: cheap cards, low life, an AI that rushes, a match in a few minutes | Combo engine: cards that trigger each other, a slow start and one big turn that wins | Bluff and read: a raise of the stakes or a priced retreat, and an AI that bluffs too
+part | Before the match you build a small deck from a pool of cards, with a limit on copies of any one card, and a ready-made deck is one key away | not when: the deck grows card by card during a run, a roguelike deckbuilder
+part | Each turn gives a little more to spend than the last, so the match opens with small plays and builds to big ones | not when: resources come from cards in the deck on purpose, a game about building your own supply
+part | Whoever goes second gets a small extra, a card or a one-time boost, and a player who falls behind has ways back | not when: both players act at once, with no first turn
+feel | The AI's creatures show what they will hit next turn and for how much, so the threat is on the board before you end your turn | not when: bluffing is the point, hidden plays and raised stakes
+feel | Each card played, by you or the AI, shows large for a moment, and its effects resolve one by one in the order they happen; a key speeds the AI's turn | not when: a speed duel where cards resolve at once and pace is the fun
+feel | When effects chain, each step climbs in pitch and the total counts up, on top of the starter's pitch variation, and crossing the winning blow or a big total lands with a burst | not when: cards never chain, a plain duel of single effects
+feel | A card under the pointer lifts, and holding on any card, yours or the AI's, shows it large with each keyword explained, and most cards say little | not when: a handful of plain cards that need no words
+mix | The card battler leads the turn, the deck and how effects resolve. A roguelike leads the run, and the deck grows card by card. Tactics leads a board of positions and pushes. An RPG or adventure half leads the world, and cards come from exploring. A creature collector leads the collection, and its creatures become the cards
+= character-action | Stylish melee in 3D, with combos, dodges and a rank for style | hack and slash, character action, superhero, cinematic action, martial arts, a game like Devil May Cry, Bayonetta or Sifu
+ask | Defence | dodges | blocks at the last moment that break an enemy's guard, the martial-arts way | health won back by hitting back after a hit
+ask | Structure | a few arenas in a row, each graded | one boss fight to master | endless waves for a high score
+ask | Hero | a sword fighter | bare hands and martial arts | a superhero with powers
+ask | What the player sees | behind the hero | set angles | side-on
+ask | How it feels | Stylish and flashy: long combos, launches, a slowdown on every perfect dodge | Duelist: fewer, tougher enemies, and a block at the moment of a hit breaks their guard | Mighty: a hero of great power who sends whole crowds flying
+part | A style rank on screen rises with varied hits and falls when you repeat a move or get hit, and each fight ends on a grade | not when: the fight is about surviving, not showing off, a grim duel
+part | Each fight closes you into an arena with a few waves of enemies, the last one the hardest | not when: enemies roam an open world and a fight can start anywhere
+feel | Tapping attack strings a combo, a pause in the middle changes it, and a press made early comes out the moment the last hit ends | not when: there is one attack, a game about a single perfect strike
+feel | A dodge comes out of any attack's follow-through and is safe from its first frame, and a dodge at the last moment slows time for a beat | not when: attacks commit you on purpose, a heavy duel where a swing cannot be stopped
+feel | An uppercut launches an enemy, a jump follows it, and hits in the air keep it there | not when: fights stay on the ground, a martial-arts duel of guard and stance
+feel | Attacks turn you toward the enemy you push toward and close a short gap, and one key locks the camera onto it | not when: aiming each swing by hand is the skill
+mix | Character action leads combos, dodges and the style rank. An RPG half leads levels and gear, and gear never replaces skill. A rhythm half leads timing, and attacks land on the beat. A roguelite half leads the run and what carries over. A platformer half leads the jumps between arenas, and a beat-em-up half leads crowds along a stage
+= city-builder | Grow a city from empty land, balancing housing, jobs and services | city building, town or settlement builder, a game like SimCity, Cities Skylines or Townscaper
+ask | What you build | a city of zones and roads | a small town placed piece by piece that fits itself together | a settlement racing a coming winter
+ask | Stakes | money runs out and the run ends | a population target by a deadline | none, a calm builder
+ask | Progression | new buildings at population milestones | a new district once one is full | set scenarios with a target each
+ask | What the player sees | angled pan and zoom | flat from above | a small island that fits the window
+ask | How it feels | Planner: a tight budget, demand to balance, a new jam to fix every few minutes | Town painter: no money, pieces that fit together on their own, nothing to fail | Under pressure: a hard winter is warned ahead, and the town must be ready in time
+part | A demand meter shows which zone the city wants next, homes, shops or work, and it shifts as you build | not when: there are no zones, a free town painter
+part | Taxes come in from homes and shops, roads and services cost upkeep, and both are on screen; running out of money ends the run | not when: a calm builder with no money
+part | The population is on screen, with the next milestone and the building it unlocks beside it | not when: a sandbox city with everything open
+feel | Roads are drawn and zones painted by dragging; both snap to a grid with a ghost and the total price before you let go, and land with a sound | not when: buildings are placed one by one, a free-form town toy
+feel | Homes and shops rise on their own on zoned land beside a road, a few at a time, each with a short build animation | not when: every building is placed by hand
+feel | A service shows its reach before you place it, and homes inside it look happier at once | not when: the town has no services, a small village of houses
+feel | Cars move along the roads, a jammed road shows itself in colour and an icon, and after a fix the queue visibly drains | not when: a calm picture town with no traffic
+mix | The city builder leads zones, roads and what the city needs. Management leads one business's floor inside the city. Survival leads the threat and the winter. Tower defense leads the waves, and the city pays for the towers. A colony sim leads named people with needs when the pitch wants a few lives, not a crowd
+= co-op | Two or more players work together against the game | cooperative, co-op horror, horde shooter, PvE missions, a game like Overcooked, Deep Rock Galactic or It Takes Two
+ask | Work | a busy job split into handoffs, a kitchen or a moving van | a mission against waves of enemies | rooms where each player holds half of the puzzle
+ask | Players | two on one screen, a bot partner when alone | up to four on gamepads | one player and a bot partner only
+ask | Stakes | revive a down partner, fail only when all are down | a score at the end, no way to fail | a lost friend stays lost until the next round
+ask | What the player sees | from above | one room | side view
+ask | How it feels | Chaotic and funny: a busy job, things dropped and bumped, mistakes the team laughs at | A tight squad: clear jobs, calls and pings, a mission against waves | Dread together: the dark, few tools, the team splitting up and calling out
+part | Played alone, a bot partner follows, helps and never ruins the plan: it cannot get you caught, does not block a door, and revives you | not when: each player holds half of every puzzle, and the game means nothing without two people at the keys
+part | The job is split so players need each other: one chops while one cooks, one holds the light while one shoots, and handing over is quick | not when: a horde shooter where everyone does the same job side by side
+part | A fallen player is down, not out: a partner revives them by holding a button beside them, and a short slip of the button does not reset it. The mission fails only when everyone is down | not when: co-op horror, where a lost friend stays lost until the next round
+feel | Pressure builds in waves to a peak, then lets go for a quiet moment to regroup, refill and laugh about it | not when: a calm puzzle co-op, two players solving rooms with no clock
+feel | A kill or a save counts for everyone who helped, not only the last hit, and the end screen shows each player's part | not when: a friendly rivalry inside the team is the hook, with a score each
+feel | One key cheers and every character cheers with you; another marks a spot or an enemy with a sound and a marker, and a bot partner goes there | not when: a horror game where every sound draws the monster
+mix | Co-op leads the team: roles, revives, the bot partner and shared credit. A shooter leads aiming and the enemies. Horror leads the threat and what the team cannot see, and co-op leads rescue and recovery. Management leads the orders and the clock in a kitchen job. A platformer or puzzle half leads movement or rules, and co-op gives each player half of the tools
+= colony-sim | Colonists' needs and moods drive a small settlement's stories | colony management, a game like RimWorld, Dwarf Fortress or Oxygen Not Included
+ask | The setting | a crash-landed crew on a strange world | dwarves digging into a mountain | a base under the sea or in space, where air is the need
+ask | The pressure | a raid warned ahead, with time to prepare | winter coming and food running short | none, a gentle build
+ask | Stakes | setbacks first, and the run ends when no one is left | a goal to reach, a ship to build and leave on | none
+ask | The map | a small generated patch | a hand-made one
+ask | What the player sees | flat from above with pan and zoom | a small base that fits the window
+ask | How it feels | Gentle: kind colonists, rare events, the slow build of a home | Harsh: raids, hunger and cold, a colony on the edge | Chaotic: many events and odd traits, and the fun is in what goes wrong
+part | A few colonists, each with a name, a face and one or two traits that change how they act | not when: the workers are a faceless swarm, an ant farm
+part | You mark jobs, dig here, build that, carry this, and colonists take them by priority; the clock can be paused or sped up while you plan | not when: one colonist is a hero you steer by hand, a survival game
+part | A bad turn changes the game rather than ending it: the injured rest in bed, a burnt room is rebuilt, a lost fight costs supplies, and the run ends only when no one is left | not when: the person asks for one life that ends the run
+feel | Each colonist's mood shows on them and lists its reasons, a good meal, a cold night, a friend hurt, each small and named | not when: the workers are robots with no moods, a logistics colony
+feel | Colonists walk to work, eat at the table, chat on breaks and sleep in their beds where you can watch, and clicking one shows what they are doing and why | not when: the colony is run from reports
+feel | Small events start on their own, a quarrel between two who dislike each other, a breakdown at low mood, a stranger at the gate, and a log line names each one | not when: a calm build with no events
+mix | The colony sim leads needs, moods and jobs. A city builder leads zones and roads when the colony grows into a town. Survival-crafting leads one hero's hunger when the player steers a single colonist. A tactics half leads the fight when a raid arrives. Management leads the money when the colony trades
+= competitive-multiplayer | Players compete head to head, each trying to beat the others | multiplayer, PvP, versus, arena shooter, competitive shooter, a game like Quake, Rocket League or TowerFall
+ask | Opponents | bots at a picked level | friends over the internet | a friend on the same keyboard or a gamepad | two against two, friends and bots mixed
+ask | Format | first to a few points | one life a round, best of a few rounds | a ball and two goals
+ask | Arena | one mirrored arena with loops | a few small arenas in turn | a new arena each round
+ask | What the player sees | one arena | from above | behind a car | first person against bots
+ask | How it feels | Fast and frantic: quick movement, short respawns, a scramble for pickups | Tense and tactical: one life a round, every hit counts, careful footing | A ball and two goals: everyone chases one ball, and physics carries the play
+part | Bots take the other seats at a level picked on the title screen: they react after a human delay, miss sometimes, and never see through walls | not when: the game is made only for two friends at one keyboard
+part | A match is first to a few points, or the most when the clock runs out, with the score always on screen; it ends on the winner and a rematch is one key away | not when: one long match with no score, a hunt that ends when one side is caught
+part | A mirrored arena with loops and cover, everyone starting equal, and a respawn far from whoever got the kill | not when: it is uneven on purpose, one hunter against many
+feel | Every hit says who landed it: the hitter's colour flashes, a kill has its own sound, and a line in the corner names both players | not when: players hide from each other, and not knowing who is near is the game
+feel | One quick dodge or dash beats an attack when timed right and leaves the attacker open for a moment | not when: a car or ball game, where movement itself is the skill
+feel | When someone is one point from winning, the screen says so and the music rises, and the winning point lands with a flourish | not when: the match ends on a clock, where the final seconds count down instead
+mix | Competitive play leads the match: the score, the fair start, the respawns and the bots. Fighting leads the moves and blocking in a duel. A shooter leads aiming and weapons. Racing leads handling, and competitive play leads the match format. Sports leads the field and its rules. A party game leads the rounds and the laughs when the pitch is for a room of friends
+= cozy-cleanup | Clean, tidy, sort or decorate a space until it looks right | cleaning sim, power washing, unpacking, organizing, decorating, cozy, a game like PowerWash Simulator, Unpacking or A Little to the Left
+ask | The job | wash a dirty thing clean | unpack and sort a room | set small arrangements just right | decorate a room however you like
+ask | Stakes | none, no timer and nothing lost | a star rating for a quick or tidy finish | paid jobs that buy better tools
+ask | What the player sees | one room or object | first person with the tool | around one object
+ask | How it feels | Scrub and spray: one tool, one big dirty thing, a lot of surface to clear | Unpack and sort: items from boxes to where they belong, a quiet puzzle of a life | Arrange: small scenes to set just right, each with a neat answer to find
+part | A bar fills as the mess goes, and each object or area is ticked off when it is done | not when: free decorating with no right answer, a room arranged as you like
+part | When an object is nearly clean the last specks clear themselves, and a hint shows where a missed spot is | not when: the last speck is the challenge, a game about precision
+part | No timer and no move that costs: anything placed can be picked up again, and nothing breaks | not when: a timed cleaning rush, a race to tidy before the guests arrive
+feel | Each stroke of the tool clears the mess under it at once, with a sound that changes as the surface comes clean | not when: tidying is about where things go, not scrubbing
+feel | An item dragged near its spot slides into it with a soft click, and things sit neatly on shelves | not when: a little mess is the charm, a cozy clutter arranged by hand
+feel | Finishing an object flashes it, rings a small chime and ticks it off, and the whole job ends on a bigger one | not when: one quiet reveal at the end is the point
+feel | The finished space is shown before and after, or as a short replay of the clean-up | not when: the mess keeps coming back, an endless tidy
+mix | Cleanup leads the mess, the tools and the finish. A farming or life sim leads the day, and tidying is one chore in it. A detective game leads the clues, and cleaning turns them up. Horror leads the dread when the mess is a crime scene. Management leads the money when the jobs are paid
+= creature-collector | Catch creatures, train a team and battle with it | monster tamer, catch-and-train RPG, collect-them-all, a game like Pokémon, Temtem or Cassette Beasts
+ask | Battles | turn-based, one creature each, moves from a menu | real-time battles you steer by hand | a team of three that fights on its own from rules you set
+ask | Stakes | soft, back to the healer with nothing lost | lose some money | a fainted creature is gone for good, a self-imposed hard mode
+ask | Progression | creatures level up and learn moves | creatures change form at a level | the team grows only by catching
+ask | What the player sees | a top-down world and a separate battle screen | one 3D world where battles happen in place
+ask | Goal | beat the first trainer at the end of the route | catch every creature in one area | help the creatures, with no battles (cozy)
+ask | How it feels | Snappy: quick menus, fast animations, the next battle seconds away | Cozy: a slower pace, creatures that react to you between battles, nothing rushed
+part | You choose one of three starter creatures before the first step | not when: the first creature is part of the story, or caught in the opening scene
+part | A wild creature is caught by weakening it and then throwing a capture ball, and a weaker creature is easier to catch | not when: creatures join by being befriended, fed or helped, with no fight
+part | Losing a battle sends you back to the last healing spot with the whole team healed and nothing lost | not when: the person asks for hard stakes, a fainted creature gone for good
+feel | Every creature and move has a type, a few types beat each other in a loop, and the battle says when a hit is strong or weak | not when: nothing fights, a racing or care game where creatures differ in other ways
+feel | Four moves on fixed keys, the enemy's turn played fast, and battles that start and end in seconds | not when: battles are real time, steered by hand
+feel | The capture ball wobbles before it holds or breaks free, and a catch ends on a jingle and the creature's name | not when: creatures join with no catch, befriended or bought
+mix | The collection leads catching and the party. Turn-based battle leads combat rules and shows the enemy's next move where the pitch wants planning. An adventure or RPG half leads the world and progression. A racing half leads the race and the collection gives the racers. A farming or cozy half leads the daily rhythm and creatures help with the work
+= detective | Gather clues and reason out what happened | mystery, investigation, deduction, thriller, a time loop where knowledge carries over, a game like Return of the Obra Dinn, Her Story or Outer Wilds
+ask | The case | one scene frozen at the moment it happened, read for who did what | a time loop where knowledge opens the way | recorded interviews searched by word
+ask | How it is solved | fill in the blanks from found words | accuse one suspect at the end | catch a lie by showing the clue that breaks it
+ask | Stakes | no penalty, try as often as you like, answers confirm in groups | a few wrong accusations, then the case goes cold | a clock
+ask | What the player sees | one drawn scene | walk the room in your own eyes
+ask | How it feels | Cozy and puzzling: no clock, no penalty, a tidy case at your own pace | Tense, a thriller: a clock runs, a suspect may get away, and the sound tightens as time runs out | Time loop: the same few minutes repeat, and only what you learned carries into the next loop
+part | Every clue you find goes into a notebook you can open at any time with the Notes button, in the words you will need for the answer | not when: the whole case fits on one screen, every clue in view at once
+part | The answer is built, not picked from a list: fill blanks such as who did what, to whom and how, from names and words you found | not when: the person wants an accuse-the-suspect finale, one pick from a line-up
+part | A Hint button points to where to look, never to what it means | not when: the person wants it hard, with no help
+feel | Any spot in the scene can be looked at closer; the view eases in, and a real clue chimes and flies into the notebook | not when: the clues are all in testimony, an interrogation with nothing to look at
+feel | The game says correct only when a few linked answers are right together, and that moment plays a clear sting | not when: the case is one question with one answer
+feel | Solving the case ends on a results screen that retells what really happened, step by step, and ends on who did it | not when: the mystery is meant to stay open, a story that never explains
+mix | The detective leads the evidence, the notebook and what counts as solved. A metroidvania or an action adventure leads movement and the map, and knowledge can open a door the way a tool does. A visual novel leads the talks with suspects. A cozy half leads gentle handling, and hints never give the answer away. A walking sim leads the place and the order it is explored in
+= dungeon-crawler | A party explores a grid dungeon in first person, step by step | blobber, grid crawler, first-person dungeon, a game like Legend of Grimrock or Etrian Odyssey
+ask | Fights | turn by turn, the monster's next move shown | real time on the grid, stepping aside from a blow as it lands
+ask | Dungeon | generated floors | one hand-made floor of keys, levers and locked doors | a single tower to climb
+ask | Party | a ready-made party | pick each hero's class at the start | one hero alone
+ask | What the player sees | through the party's eyes | from above
+ask | How it feels | Brisk: quick steps, quick fights, small floors and the stairs never far | Tactical: fewer, harder fights where the front and back rows matter and the monster's next move is shown | Tense and dark: a torch that burns down, scarce healing, sounds behind every wall
+part | A small map draws itself square by square as you walk, with an arrow for the way you face | not when: mapping by hand is the challenge, an old-school crawl with no map
+part | Each floor has stairs down to a harder one, and the floor you are on is on screen | not when: the dungeon is one hand-made floor and the way out is the goal
+part | Resting in a safe room heals the party and saves the game, but ordinary monsters come back | not when: the crawl is one short dive with no way to rest
+feel | The corridor fades to dark a few squares ahead, and monsters are heard before they are seen, from the side they are on | not when: the dungeon is bright and friendly, a cozy crawl for young players
+mix | The crawler leads grid movement, the party and the map. A roguelike half leads generated floors and what a death costs. A card battler half leads fights as cards the party plays, and the grid stays. A horror half leads dread and sound. A puzzle half leads lever and pressure-plate rooms with one answer each
+= endless-runner | The character runs forever; the player jumps, slides or turns | runner, infinite runner, auto-runner, a game like Subway Surfers, Temple Run or Canabalt
+ask | Movement | a side view where one key jumps | three lanes from behind, with left, right, jump and slide | a jetpack or a gravity flip held to rise
+ask | Stakes | one hit ends the run | a first hit slows you and a chaser closes in, a second ends it | a few hearts
+ask | Pickups | coins along risky lines, for the score | none, distance only
+ask | What the player sees | from the side | from behind
+ask | How it feels | Tight and quick: snappy jumps, fast falls, short runs | Flowing: speed carries through slides and drops in long, smooth lines
+part | The distance counts up at the top, the best distance is kept between visits, and one key runs again at once | not when: a runner with set levels and an end, scored by stars
+part | The path is built from hand-made chunks joined in a new order, each one passable at the current speed, and the first stretch is always safe | not when: one hand-made course learned by heart
+feel | The run starts slow and gets faster step by step until the player fails, and the view widens a little as it does, less with reduced motion | not when: a calm runner at one speed, where harder chunks bring the challenge
+feel | Late jumps off an edge and early presses before landing still count, and holding the key jumps higher | not when: each press must land on the beat, a rhythm runner
+feel | Each kind of obstacle asks for one move, a jump over the low ones and a slide under the high ones; its shape says which, and it comes into view in time to react | not when: one move only, where every obstacle is jumped
+feel | Footsteps keep time with the speed, and every jump, slide and landing has its own sound and a quick squash of the body | not when: the runner is a still shape on purpose, an abstract line that never bends
+mix | The runner leads the generated path, the speed and the score. A platformer leads the jump and its forgiveness. Rhythm leads timing, and obstacles land on the beat. A roguelite leads upgrades between runs and what carries over. A racing half leads the rivals, and the runner leads the path
+= extraction | Go in, grab loot and get out alive; die and lose what you carried | extraction shooter, full-loot PvP, raid, a game like Escape from Tarkov, Hunt Showdown or Dark and Darker
+ask | Stakes | lose the bag, keep one safe item | lose half the bag | lose the gear you brought in too
+ask | Threat | bot raiders and monsters | monsters only, a co-op raid with a friend on one screen | bot raiders only
+ask | Between raids | a stash and a trader | no stash, a score for each raid
+ask | What the player sees | first person | from above | behind the player
+ask | How it feels | Tense and grim: slow steps, hard hits, every fight a risk to the whole bag | A quick heist: a small map, loud loot, a dash for the exit | A dungeon raid: swords and spells, monsters as well as raiders, a portal out
+part | Before each raid the screen says what you could lose: everything in the bag goes on death, and one small safe pocket keeps a single item | not when: a gentle version where death keeps half the bag, as the person asked
+part | Between raids a stash shows what came home; selling finds buys better gear for the next raid, and the stash is saved | not when: one raid is the whole game, scored and done
+part | Bot raiders search the same map, react after a human delay, and fight each other as well as you | not when: a co-op raid against monsters only, with no rival raiders
+feel | The bag's worth is on screen and climbs with every pickup, so each extra room is a choice to stay or go | not when: loot has no price, and the raid is for one named item
+feel | Heading for an exit, or with the raid clock low, the music turns and the pace rises | not when: the raid is quiet to the end on purpose, a slow horror crawl
+feel | Footsteps, doors and shots carry by direction and fade through walls, so a rival is heard before seen | not when: the view is from above and shows every rival near
+mix | Extraction leads what is secured or lost, the exits and the stash. A shooter leads combat. An RPG and an economy lead what gear is worth and how it is replaced. A survival half leads hunger and healing in the raid. A dungeon crawler leads monsters and the map, and extraction leads getting out alive
+= factory-automation | Build machines and belts that make things on their own, then scale them up | automation, factory builder, logistics, transport network, trains, a game like Factorio, shapez or Mini Metro
+ask | What you build | belts and machines making goods | lines between stations carrying passengers | trains on tracks between towns
+ask | Stakes | goals met at your own pace, no way to fail | a run that ends when one station overflows, with a warning first | money from each delivery and costs to build
+ask | What the player sees | flat from above | the whole map at once | an angled view
+ask | How it feels | Busy and growing: more ore patches, more products, a factory that spreads across the map | Calm and tidy: a small set board, each level one product to make with the fewest machines | Under pressure: stations appear over time, lines carry passengers, and one station overflowing ends the run
+part | One product to deliver, with the count delivered and the target on screen; meeting it opens the next goal and a new machine | not when: a sandbox with no goals the person asked for
+part | Machines work at different speeds, so one kind feeds a few of the next, and each machine's rate shows when you point at it | not when: a transport game where the routes are the puzzle, not the machines
+feel | The first ore is mined by hand with a click, and the first drill placed takes the job over and keeps going while you build | not when: there is no hand work, a puzzle of belts and shapes from the start
+feel | Belts lay by dragging a line, machines snap to the grid with a ghost that shows their in and out sides, and picking one up refunds it whole | not when: rebuilding has a price on purpose, a tight budget the person asked for
+feel | Every item rides the belt where you can see it; a machine short of input or blocked on output shows a sign, and a backed-up belt bunches up | not when: the factory is run from menus and reports
+feel | Fixing a bottleneck shows at once: the jam drains, the idle machine starts and the rate at the output climbs | not when: a level puzzle judged only by its final product, with no running rate
+mix | The factory leads production, belts and the signs that show a jam. A survival half leads needs and threats, and the factory takes over the chores. A tower-defense half leads the waves, and the factory feeds the towers. A management half leads prices and customers. A puzzle half leads set levels with a best answer
+= falling-block-puzzle | Falling pieces placed so rows or groups clear before the stack tops out | tile matching, match-three, falling blocks, casual puzzle, a game like Tetris, Puyo Puyo or Bejeweled
+ask | The pieces | shapes of four squares that clear full rows | coloured blobs that pop in groups of a colour | gems swapped to make rows of three, on a board that refills
+ask | Stakes | an endless run until the stack tops out, for a best score | a sprint to clear a set number of lines fast | a set number of moves to reach a score
+ask | Opponent | none | a bot whose clears push rows of rubbish up into your well | two players on one keyboard, each clear sending rubbish to the other
+ask | How it feels | Tight and arcade: falling shapes, quick hard drops, a speed that climbs to a frantic end | Chain builder: coloured blobs that pop in groups of one colour, and setting up a cascade of pops is the skill | Calm and endless: nothing falls and no clock runs, two gems swap on a board that refills, and matches cascade on their own
+part | The next piece shows beside the well, and pieces are dealt so the same shape seldom comes twice running and none stays missing for long | not when: the board refills from above, a swap game with nothing to preview
+feel | A tap moves a piece one column, a held key slides it fast after a short pause, a turn is instant, and a turn pressed just before a piece appears is kept | not when: one tap places a piece, a slow casual game played with the mouse
+feel | Cleared rows flash and hold for a beat before the stack drops with a thud; in a chain each step plays in its real order, louder than the last, on top of the starter's rising pitch | not when: speed is everything, a mode where clears vanish at once
+mix | The falling-block puzzle leads the well, the input, the deal and the clear. A battle or RPG half leads damage and enemies, and each clear sends an attack. A story half leads what happens between rounds. A versus half leads the match, and rubbish rows are the attack. A rhythm half leads the beat, and pieces fall on it
+= farming-life-sim | Farm through the seasons and build a life in a small town | farming, life sim, social sim, cozy village life, a game like Stardew Valley, Animal Crossing or The Sims
+ask | The life | a farm you grow and sell from | a house to furnish and neighbours to visit | a family whose needs you guide, as in The Sims
+ask | The day's limit | the clock | an energy bar as well | none, at your own pace
+ask | Stakes | none, a missed day only waits | a target by a festival at the end of the season | bills each night that a full day's work just covers
+ask | What the player sees | from above | an angled room you build in
+ask | How it feels | Cozy and slow: a long day, no energy to run out, nothing urgent | Busy and planned: a short day, energy that runs out, every hour a choice | Village life: a small garden, more neighbours, gifts that change what they say
+part | The clock runs through the day, which starts and ends at home; going to bed ends it with a summary of what was earned and what is ready tomorrow, the game saves there, and staying up too late costs little | not when: time runs without days, a house watched around the clock
+part | Seeds are planted and watered, grow over a few days into a crop to pick and sell, and a season of set length changes what will grow; some crops keep giving after the first harvest | not when: the farm is a garden for its own sake, with no seasons
+part | A neighbour or two walk the town; talking or giving a gift fills a friendship meter, and they remember the last gift and talk about their own lives | not when: a farm alone on purpose, a quiet homestead
+feel | Watered soil turns dark at once, each crop shows a new stage every morning, and a ripe crop looks ripe | not when: the farm is a ledger of fields run from menus
+feel | The tile a tool will hit is marked before the swing, and holding the button works along a row | not when: free scattering is the charm, a wild garden sown by hand
+feel | A picked crop pops up into the bag with a soft sound, and the night's sale counts up line by line in the summary | not when: harvests are sold in bulk from a menu, a farm run as a business
+feel | A missed watering means a crop waits a day and never dies, and the clock stops in menus and while talking | not when: the harvest must feed you through a winter, a survival farm
+mix | Farming leads the daily rhythm, the calendar and the save at night. Management leads the money when the farm is a business. Fishing leads the cast and the catch, and the fish sell in the same bin. A dungeon or action half leads its fights, and the day clock still runs. A creature collector leads catching, and the creatures help on the farm. A visual novel leads the conversations
+= fighting | Head to head with a move set, life bars and rounds | versus fighter, platform fighter, a game like Street Fighter, Tekken or Smash Bros
+ask | Format | one on one on a flat stage, bars and rounds | a platform fighter where hits build knockback and a fall off the stage loses a life | a weapon duel where a few clean hits win
+ask | Opponent | the computer | a friend on the same keyboard or a gamepad | a friend over the internet | a ladder of computer rivals fought in turn
+ask | Fighters | two who play differently, picked on a select screen | the same fighter on both sides
+ask | What the player sees | side view in 2D | 3D from the side, with a sidestep
+ask | How it feels | Fast and combo-heavy: quick walks, short moves, light into heavy into special | Heavy and deliberate: slow, big blows that commit, a few clean hits win a round | A duel of counters: a well-timed block turns into a counter and breaks the other's guard
+part | Mirrored health bars in the top corners with a round timer between them, best of three rounds, then a winner screen | not when: a platform fighter, where damage builds up and a fall off the stage decides
+part | The computer fights at a level picked on the title screen: it reacts after a short, human delay, blocks some of the time and never reads a press before it happens | not when: the game is for two players only, on one keyboard or two gamepads
+part | The pause screen lists each fighter's moves and keys, and every special also has a one-key shortcut | not when: every move is already one key, a party brawler with nothing to look up
+feel | A light attack comes out at once; a heavy winds up, commits you and hits hard; every press shows its pose straight away | not when: everyone shares one simple attack, a party game for people who never played a fighter
+feel | A special is a short direction-then-button motion that forgives small slips, and a press made just before a move ends comes out the moment it ends | not when: specials are one direction and one key, as in Smash Bros, with no motions to learn
+feel | Fighters always turn to face each other; holding away blocks with a solid guard sound and a small slide back, and a blocked heavy leaves its user open for a moment | not when: fighters roam an open arena and dodge instead of facing off
+mix | Fighting leads the duel: moves, blocking, inputs and rounds. Sports leads scoring and the field, and fighting leads command input, recovery and defence, kept the same for both sides. A beat 'em up leads the crowd and the stage, and fighting leads a boss duel. An RPG leads progression between fights. Rhythm leads timing, and inputs are never delayed to land on the beat
+= first-person-shooter | Shooting through the character's eyes in 3D | FPS, third-person shooter, boomer shooter, mech or warfare shooter, a game like DOOM, Halo or Gears of War
+ask | What the player sees | through the eyes | over the shoulder, with cover to duck behind
+ask | Health | picked up in the level | comes back after a moment out of fire | armour on top of health
+ask | Structure | one level of rooms and arenas to an exit | waves in one arena, for score | a mech walking through a city of props it knocks over
+ask | How it feels | Fast and fearless: quick strafing, no cover, health and ammo picked up by pushing in | Steady and tactical: slower moves, cover, health that comes back out of fire | Heavy and mechanical: a slow, armoured walker that turns with weight, big guns
+part | Each gun holds a magazine and a reserve, shown in a bottom corner beside the health; a key reloads, and an empty gun clicks | not when: one gun with endless shots, an arcade shooter for score
+part | A few enemy kinds that each ask a different answer: fodder that rushes, a shooter that keeps its distance, a tough one that pushes you out of cover | not when: a duel against one boss, or waves of one enemy for score
+feel | The mouse turns the view with no smoothing, and the pause screen has a sensitivity setting | not when: a rail shooter, where the view moves on its own and only the crosshair is aimed
+feel | A hit marker flashes on the crosshair with a crisp tick, and a kill has its own sound | not when: horror or a tactical sim, where you are meant to doubt the shot
+feel | Each gun has its own kick, flash and sound, sways as you walk and drops away to reload, and a low-ammo sound warns before it runs dry | not when: one plain gun on purpose, a puzzle shooter about where to fire
+feel | A hit from off to the side marks the screen edge it came from | not when: the threat is meant to stay unseen, a horror shooter where not knowing is the fear
+mix | The shooter leads aiming, the guns and hit feedback. Horror leads what the player can know and the pace of threats, and survival leads scarce ammo and the inventory. A roguelite leads the run and its builds. An RPG leads loot and levels, a looter shooter. Parkour leads movement in a movement shooter. Stealth leads detection
+= fishing | Cast, wait, hook and reel in fish, and fill a log of catches | fishing, hunting, a game like Dredge, Ridiculous Fishing or Stardew Valley's fishing
+ask | What you catch | fish | animals tracked by trails and dens, hunting | junk and treasure among the fish
+ask | Stakes | none, a lost fish just swims off | a quota to fill before dark | the night is dangerous and a long trip risks the catch
+ask | Progression | a better rod and bait from selling fish | a boat that reaches new waters | the log alone
+ask | What the player sees | water from the shore | from above, walking or sailing | a line dropping deep
+ask | How it feels | Calm: long quiet waits, a forgiving reel, nothing lost | Arcade: quick bites, a reel that tests reflexes, a score against the clock | Eerie: fishing at night pays more and risks more, and strange things bite
+part | A few spots, shallows, deep water and the rocks, each with its own fish, and some fish bite only at dusk or in rain | not when: one spot is the whole game, a quick reflex test
+feel | After the cast the float rests on calm water with soft sound, and the wait is never long | not when: frantic arcade fishing, fish leaping at the line
+feel | Nibbles tug the float first; the real bite pulls it under with a splash, a sound and a shake that cannot be missed, and a missed strike is quick to retry | not when: every bite is real, a gentle one-button fishing
+feel | Reeling is a short contest: hold to pull, ease off when the line strains, and the fish fights back in bursts, harder for a big one | not when: the person wants the catch to be one timed press
+feel | A landed fish is held up with its name, size and a jingle, bigger for a new kind or a record | not when: nets haul fish by the dozen and the haul is the reward
+mix | Fishing leads the cast, the bite and the reel. A farming or life sim leads the day clock, and fish sell where crops sell. Survival-crafting leads hunger, and fish are food. Horror leads the dark and what lurks in it, and fishing leads the catch. An adventure leads the world, and fishing sits in it as a calm side activity
+= flight | Fly a plane, glider or ship through the air or space | flight sim, gliding, dogfight, spaceflight, space exploration, space trading, a game like Star Fox, Pilotwings or Elite
+ask | What you fly | a plane over land and sea | a glider with no engine, riding rising air | a ship in space that drifts until you slow it
+ask | Stakes | rings against the clock | a dogfight with rival craft flying simple patterns | reach a far landmark and land there
+ask | What the player sees | behind the craft | the cockpit | a side view of a glider
+ask | How it feels | Tight and arcade: fast, a quick roll to dodge, a stream of targets to shoot | Calm glider: no engine, rising air and long dives keep you up, a quiet sky to drift through | Floaty space: the ship keeps drifting where it was going, thrusters turn and slow it, and arriving is a skill
+part | A short course with a goal from the first second: rings to fly through, a pad to land on or a far landmark always in view, with the goal and the time on screen, then a results screen | not when: free flight to explore, a sky with nothing to do but fly
+part | Grazing the ground or a wall bounces and slows the craft, never an instant wreck; a real crash puts you back in the air a moment later near where it happened | not when: the landing is the challenge, and a crash ends the run
+feel | The craft always moves forward, banks into turns and levels out when you let go, so it never tumbles; up and down can be swapped in the options | not when: the person wants a sim with full rolls, stalls and spins
+feel | Diving builds speed and climbing spends it, so height is a store the player trades | not when: speed is fixed, a rail shooter that flies itself forward
+feel | The view pulls back and widens and the wind rises with speed, and clouds and ground streak past; reduced motion turns it down | not when: a slow balloon or glider ride where calm is the point
+feel | The craft casts a shadow on the ground, the horizon stays in view, and near the ground the camera tips to show what is coming | not when: deep space, where a speed marker and a few far stars do the job
+mix | Flight leads handling, the camera and how speed is shown. A shooter half leads weapons and enemy patterns, and flight keeps the craft readable. A racing half leads the course, the rivals and the laps. A trading half leads prices between ports or stations, and flight is the trip. An exploration half leads landmarks and what is found
+= grid-puzzle | Push blocks onto targets (Sokoban); a wrong push can make it unsolvable | puzzle, block pushing, Sokoban, a game like Baba Is You or Stephen's Sausage Roll
+ask | The pieces | boxes pushed onto targets | rules as word tiles you push | pieces longer than one square that roll and turn as you push | ice, where whatever moves slides until it hits something
+ask | Failure | undo and restart, no death | a move limit per level, with stars for fewer moves | hazards that end the level, taken back with one undo
+ask | What the player sees | the whole level at once | a bigger level that scrolls | a 3D grid from a set angle
+ask | How it feels | Clever and sparse: small boards, few pieces, one surprising move a level | Rule-bending: the rules are word tiles on the board, and pushing them into new sentences changes what things do | Calm and cozy: gentle levels about putting things where they belong, each push tidying a little more
+part | A handful of hand-made levels in order: the first teaches the push where nothing can go wrong, each next one adds or twists one thing, the last combines them, and solved levels are kept | not when: one big level to work through, or a fresh generated puzzle each day
+part | Walls, pieces that can be pushed and targets each look like what they are, and a target lights up when it is covered | not when: finding out what things do is the discovery, hidden rules learned by trying
+feel | Each press moves one square in a quick slide that lands with a soft thud, a held key repeats steadily, and a press made during a move is kept for the next | not when: slowness is the theme, a heavy stone that takes effort to shove
+feel | Undo is one key with no limit and takes back one move with all it pushed; restart is another key, and undo brings a restart back. Both are taught on the title | not when: the person wants a strict move limit with no take-backs
+feel | A push that makes the level unsolvable, a box shoved into a corner, is noticed: the box dims and a quiet prompt offers undo | not when: spotting your own dead end is the challenge, a strict mode the person asked for
+feel | Each level turns on one fair surprise about a rule the player thought they knew, and once it is seen the solution is a few moves, not a chore; the last box landing rings and the next level opens at once | not when: the levels are calm tidying with no trick, pushing for its own sake
+mix | The grid puzzle leads the rules, undo, the order of levels and the solver's proof that each level can be won. A platformer half makes it a puzzle-platformer, where movement serves the grid and never skips it. A dungeon or roguelike half leads the run, and each room's lock is a small push puzzle. A story half leads what the levels mean. A cozy half leads theme and pace, and the puzzles turn to tidying
+= hidden-object | Find listed items or characters in a cluttered scene | seek and find, picture search, a game like Hidden Folks, Mystery Case Files or Where's Waldo
+ask | What to find | pictured targets | names in a list | short riddles describing the targets
+ask | The search | clutter with interactive hiding places | a still picture | a diorama whose viewpoint reveals differences
+ask | Stakes | no search clock or penalty | a timed score challenge
+ask | What the player sees | a scene that fits the window | a larger scene explored by panning | a rotatable diorama
+ask | How it feels | Gentle discovery: unhurried looking, harmless exploration and clues on request | Playful discovery: poke at the scenery and enjoy how it changes
+part | Keep a strip of targets beside the cluttered scene so the player can see what to seek | not when: the scene is open exploration with no required finds
+part | Let the player take their time and explore objects without a penalty for an empty click | not when: a timed contest is the stated challenge
+feel | Selecting a target gives a clue to help find it | not when: the target's written clue is already the main instruction
+feel | Let flaps open and bushes part when the player explores them | not when: every target is visible from the start, a pure observation puzzle
+feel | Give different parts of the scene sparse or busy ambient sound | not when: the scene is silent by design
+mix | The hidden-object half leads the target list and the search. A detective half leads what the found evidence proves. A point-and-click half leads inventory and locks. A word half turns target descriptions into riddles. A cozy half leads the pace and atmosphere while the search gives the player a reason to look closely
+= idle-incremental | Numbers grow exponentially, then reset for permanent bonuses | idle, clicker, incremental, a game like Cookie Clicker, AdVenture Capitalist or Universal Paperclips
+ask | What grows | a business of helpers earning coins | a chain of machines where one feeds the next | a story told through the numbers, each stage a new kind of thing
+ask | Clicking | matters early, then helpers take over | matters all game | none, only buying
+ask | Reset | a prestige reset for a lasting multiplier | no reset, one long climb | resets stacked on resets
+ask | How it feels | Active and clicky: clicks stay worth it all game, with short bonuses to catch | Calm and idle: it plays itself; you check in, buy and plan the next reset | Tiny to vast: each stage changes what you make, a stall, then a city, then a planet
+part | Each helper costs more every time you buy one, every button shows its price and what it adds, and the total and the rate per second sit at the top | not when: prices are fixed on purpose, a cozy shop with no growth
+part | When growth slows, a reset trades the run for a lasting bonus that multiplies all output, and the button shows what you would gain now | not when: the game is one long climb the person asked for, with no reset
+part | The game keeps earning while it is closed, from the time saved at the last visit, and coming back shows how long you were away and what you earned | not when: the game is about being there, and nothing should happen while you are gone
+feel | The first clicks pay at once, with a number popping from the button, and the first helper costs a handful of clicks and then earns on its own | not when: clicking is the whole game, a tapping race
+feel | A buy lands with a click, the helper appears on screen, and the rate jumps where you can see it | not when: the game is only numbers on purpose, a spreadsheet of growth
+feel | Totals count up smoothly, never in jumps, big numbers keep short names, thousand, million, billion, a setting switches to letters or scientific notation, and the digits do not jitter | not when: numbers stay small and exact, a game of a few precise counts. Hypothesis only
+feel | A bar fills toward the next milestone of one helper, and crossing it multiplies that helper's output with a burst and a chime | not when: there is one kind of helper and nothing to collect
+mix | Incremental leads the numbers, the costs and the reset. A management half leads the floor and what customers do, and the numbers set the prices. An RPG half leads a hero whose upgrades the numbers buy, and its fights must change as the numbers grow. A roguelite leads the run, and prestige is what carries over. A story half leads the stages the numbers unlock
+= level-maker | Build levels with an editor and play them; the editor is the toy | level editor, game creation, UGC, maker, modding, a game like Super Mario Maker, LittleBigPlanet or Dreams
+ask | What you make | side-view jump-and-run levels | grid puzzles, each saved only once solved | top-down mazes and dungeons | a small 3D build
+ask | Who plays | you, then a friend at the same screen | one builds and the other must clear it, then swap | levels shared online
+ask | Start | a short sample level to change | a blank grid
+ask | How it feels | Playful and quick: big chunky parts, silly hazards, a level made and played in a minute | Tinkerer: parts wire together, a switch opens a door and a timer moves a platform, so a level becomes a machine
+part | A small palette of ready parts, ground, a hazard, a coin, an enemy and the goal, that snap to a grid and work the moment they are placed | not when: the person wants to make the parts too, their art and their rules
+part | A level is saved, with a name, only after its maker plays it through to the goal | not when: a toy with no goal, a scene to play about in
+part | The editor opens on a short level already made, to play first and then change | not when: the person asks for a blank canvas
+feel | One key plays the level from the cursor or the start, and a death or a second press drops you back into the editor at that spot | not when: the editor makes a picture, not a level to play
+feel | Every placement and erase can be undone with no limit, and erasing is a quick drag | not when: placing parts is itself the puzzle, a short set where each placement counts
+feel | Each part pops in with its own sound and a small bounce, and ground joins its neighbours so a rough shape looks finished | not when: the look is drawn by hand, tile by tile, on purpose
+mix | The maker leads the editor, the palette, saving and the proof that each level can be cleared. The game it makes leads play: a platformer half leads movement and the jump, a grid-puzzle half leads the rules and undo, a racing half leads the track and the laps. A sandbox half leads free building with no goal, and the clear-to-save check is dropped
+= logic-puzzle | Pure deduction on a grid of clues, from picture logic to mines | logic game, nonogram, picross, minesweeper, sudoku, a game like Picross or Minesweeper
+ask | The puzzle | picture logic, number clues on rows and columns | mines, where a number counts the hidden mines next to it | number place, each number once per row, column and box | a logic grid of who-owns-what clues
+ask | Boards | generated each game and proven by the solver | a hand-made set, each teaching one technique | a daily board, the same for everyone
+ask | How it feels | Calm and gentle: no timer, broken rules shown in red, a hint on request | Sharp and strict: a timer and best times, nothing confirmed until the whole board is done
+part | One board solved in minutes, picked from a few difficulties graded by the kind of reasoning each needs, not only by its size | not when: a hand-made run of boards, each teaching one technique
+part | The solver proves every board can be solved by reasoning alone from the first move: a mine board's first click is safe, and no guess is ever needed | not when: a clearly labelled lucky mode
+feel | One button fills a cell and another marks it surely empty, a drag marks a whole run at once, and cells are big enough to hit easily | not when: cells take numbers, not marks, and notes are small pencil numbers instead
+feel | A clue greys out once its row or region meets it, and a rule broken by your own marks, two of one number in a row, shows in red; whether a mark is right stays hidden until the board is done | not when: the person wants a strict mode where nothing answers until the end
+feel | Undo takes marks back one at a time with no limit, restart clears the board, and a fatal click on a mine board can be undone once | not when: a strict mode where a mine ends the board
+feel | The last right cell finishes the board at once: the picture colours in, or the safe cells flip over in a wave, with a chime and the time taken | not when: boards come back to back in a timed race, and the next one starts at once
+mix | Logic leads the board, the clues and the proof that no guess is needed. A mystery or detective half leads the story, and a logic grid is its deduction, confirmed in batches. An adventure half leads the world, and boards are its locks. A cozy half leads theme and pace. A roguelike half leads the run, and what a solved board earns carries over
+= management-tycoon | Run a business or a place (tycoon), balancing money, staff and customers | tycoon, management, business sim, shop or restaurant sim, theme park, trading, economy sim, a game like RollerCoaster Tycoon or Two Point Hospital
+ask | What you run | one place you lay out, a shop, park or hospital | a production chain of machines whose ratios are the puzzle | a town of services and roads
+ask | Stakes | money runs out and the run ends, winnable at full pace | a score at the end of a few days, no way to fail | a sandbox with no money worries
+ask | Progression | new buildings unlocked by goals | expand to a new site and start again stronger (prestige) | set scenarios with a target each
+ask | What the player sees | angled pan and zoom | one room | from above
+ask | How it feels | Busy and bustling: a crowd that keeps coming, quick fixes, a rush at peak hours | Calm and tidy: a slow trickle, time to arrange things just right, nothing urgent
+part | Income and costs are both on screen, each with where it comes from | not when: the money is hidden on purpose, a cozy shop with no money worries
+part | A goal for now, one for the day and one for the run are always on screen | not when: it is a sandbox with no goals the person asked for
+part | Each day ends with a summary of what was earned and spent, and the game saves there | not when: time runs without days, a factory that never stops
+feel | Building snaps to a grid with a ghost preview and its price; placing it lands with a snap and a sound, and it starts working at once | not when: nothing is placed, or the layout is fixed and the game is the prices
+feel | Money counts up as customers pay, each payment rising from the spot where it was made | not when: money moves only between days, a spreadsheet game the person asked for
+feel | Customers and staff walk the floor where you can watch them, and queues and idle spots show | not when: the business is run from menus and reports, a trading desk or a stock market
+feel | A goal close to done shows how close it is, and finishing it rings with a small celebration | not when: there are no goals, a sandbox the person asked for
+mix | Management leads resource flow and the diagnostics that show it. A life sim leads the daily rhythm and relationships, and saves stay safe to stop after a day. A roguelite leads how a run ends and what carries over. Cozy building leads placement tolerance and decoration. An action half, a platformer between shop days, leads its own levels
+= metroidvania | A connected 2D map opened up by new abilities | a game like Hollow Knight, Metroid or Castlevania
+ask | Failure | back to the last bench with nothing lost | back to the bench, with your money left where you fell to win back once | a restart at every door
+ask | Growth | new moves that open new places | levels and gear as well, the Castlevania way | knowledge alone, every tool from the start
+ask | What the player sees | side view | 3D behind the hero
+ask | How it feels | Nimble: quick runs, an early dash, light fights you flow through | Heavy and deliberate: a slower hero, enemies that hit hard, fights you read | Calm wanderer: few enemies, more secrets, the map itself the reward
+part | The first minutes show a ledge too high or a wall too strong, then give you the move that beats it, a double jump or a dash, close enough to go back | not when: progress is by knowledge alone, with every tool there from the start
+part | A map fills in room by room as you explore, shows where you are and marks the blocked ways you have seen | not when: the world is a few screens that fit in the head, with no need for a map
+part | A bench heals you and saves the game, and ordinary enemies come back; a door that opens only from the far side later loops a hard route back to it | not when: the hero respawns at every door with nothing lost, a short action game with no map to learn
+feel | Late jumps off a ledge, early presses before landing and clipped corners still count; hold to jump higher, and fall faster than you rise | not when: the hero is heavy and every jump is one fixed arc, the old Castlevania way
+feel | The attack comes out at once, reaches a little past the blade, and a hit pushes the enemy back and you back a step | not when: there are no fights, a calm explorer of ruins
+feel | A new move stops play for a beat with a pose, a jingle and its name, and then it works everywhere, in fights too | not when: moves come thick and fast, a short run with a new power every minute
+feel | The camera leads where you are heading, holds still through ordinary jumps and stops at the edges of each room, so the room's shape reads | not when: each room is one screen that fits the window
+mix | The metroidvania leads the map, its gates and the benches. A platformer half leads jumps and movement forgiveness. A soulslike half leads fights and what a death drops. A roguelite half leads the run, and the map is new each run while the ability gates stay. An RPG half leads levels and gear
+= mining | Dig down, collect ore, sell it and upgrade to dig deeper | digging, dig-down, a game like Motherload, SteamWorld Dig or Dome Keeper
+ask | The trip | dig down and ride back up to sell | dig between waves, then race up to defend the base on the surface | one long dive to the bottom, no way back
+ask | Stakes | running dry costs part of the haul | falls and lava hurt the hull, and a wreck ends the run | no limit, dig at your own pace
+ask | The ground | generated from a seed each game | one hand-made mine with secrets
+ask | What the player sees | a side view | from above
+ask | How it feels | Calm and steady: plenty of fuel, dig and sell at your own pace, every tunnel stays as you left it | Push your luck: fuel goes fast, the best ore lies deep, and every trip is a gamble on how far to go
+part | Dig down, fill the bag, ride back up to sell, then buy a better drill, a bigger bag or a bigger tank; the shop shows what each upgrade does, and each costs more than the last | not when: there is no way back up, one long dive to the bottom
+part | Fuel runs down as you dig and shows on screen beside how full the bag is; running dry hauls you to the surface with part of the haul lost | not when: a calm dig with no limit
+part | Each layer down looks different and holds better ore and harder rock, and a rock the drill cannot break yet says what it needs | not when: a short arcade dig with one kind of rock, where the route is the game
+feel | Each block cracks in steps under the drill, with its own sound and a spray of flakes: dirt goes fast, stone takes a moment, and each drill upgrade cuts visibly faster | not when: digging is one click per block, a puzzle of where to dig
+feel | Ore glints in the rock a little before you reach it, and picked-up ore flies into the bag with its own chime | not when: finding ore is the mystery, and a scanner upgrade shows it
+feel | Back at the surface, the bag empties one ore at a time with the money counting up | not when: ore sells the moment it is dug, with no trip back
+mix | Mining leads the dig, the trip and the haul, and the economy prices the upgrades. A tower-defense half leads the waves, and mining pays for the defences. A survival half leads needs and the base. A platformer half leads movement and jumps in the tunnels. A roguelite half leads the run and what carries over after a wreck
+= mmo | A persistent world shared by many players at once | MMORPG, online world, live service, a game like World of Warcraft or RuneScape
+ask | World | a town and the fields around it | a town and one short dungeon with a bot party | a small island of gathering and crafting
+ask | Progression | levels and gear from quests | skills that level by doing them | standing with a faction
+ask | Others | bot players in town and in the fields | a bot party for a dungeon, one who tanks, one who heals, and you | a market where bots buy and sell
+ask | What the player sees | behind the character | angled from above with click to move
+ask | How it feels | Steady questing: quests, levels and gear, with the next zone opening as you grow | Calm skills: chop, mine, fish and craft, each skill levelling on its own at an easy pace
+part | A town hub where named bot players walk about, fight in the nearby fields, stand at the forge and post in a chat box, each marked as a bot | not when: the person wants a lonely world, the last player left
+part | A few short quests from a board or a quest giver, each with a marker on the map and a tracker on screen: defeat, gather, deliver | not when: a sandbox world where players set their own goals
+part | Your character, level and bag are saved in this browser after every quest and on leaving, and the next visit starts where you left | not when: it is a demo of one evening, and nothing should carry over
+feel | Experience fills from every fight and quest, any extra carries into the next level, and a level-up rings out with a glow over the character | not when: there are no levels, and gear or skill alone makes the character stronger
+feel | Drops glint in a colour by rarity, a rare one has its own sound, and worn gear changes how the character looks | not when: the character's look is fixed, a story hero with one outfit
+feel | Abilities sit on a bar of keys, each with a cooldown that sweeps round as it recharges | not when: combat is one attack key, an action game in a shared world
+mix | The MMO leads the shared world: the town, the bot players, the quests and the save. An RPG leads combat rules and builds. A crafting or management half leads gathering and the market. Survival leads hunger and shelter. Extraction leads what is lost on death, when the world has dangerous zones
+= moba | Two teams of heroes push lanes to destroy the other base | MOBA, lane pusher, hero brawler, a game like League of Legends or Dota
+ask | Map | one lane | three short lanes and woods between them | an arena with a point to hold, a hero brawler
+ask | Team | you and bot teammates against bots | two players on one screen on the same side | two players on opposite sides
+ask | Heroes | a few heroes who play differently, picked before the match | one hero, the same for everyone
+ask | Items | gold buys items at the base | no items, levels only
+ask | What the player sees | angled from above | straight down
+ask | How it feels | Patient and strategic: farm the lane, grow stronger, pick the moment to push | Fast and brawly: a short lane, fights from the first seconds, quick respawns
+part | Bots play every other hero at a level picked on the title screen: they push, back off when hurt and come to help when called | not when: two people play one hero each on one screen and want no one else in the match
+part | Towers and bases fall fast enough that a match fits one short sitting, and it ends on each hero's kills, assists and gold | not when: the person wants the long game, a big map and a slow build
+feel | A few abilities on fixed keys, each showing its range or shape on the ground while aimed and its cooldown on the bar | not when: a one-button hero brawler, made for people who have never played one
+feel | Every hero starts weak and levels up during the match with a chime, and each level makes one ability stronger, the player's pick | not when: heroes are fixed and the match is about play alone
+feel | One key marks a spot or an enemy with a sound for the team, and bot teammates come, attack or fall back | not when: there are no teammates, a one against one duel
+mix | The MOBA leads the lane, the bots, the match and the gold. An action or fighting half leads how each hero moves and hits. Tower defense leads the waves and the towers, and the MOBA leads the hero who walks among them. An RPG leads progression between matches. A shooter leads aiming when the heroes carry guns, and the MOBA keeps the lane
+= parkour | Move fluidly through 3D spaces with vaults, wall runs, climbs and slides | traversal, climbing, movement shooter, speedrun, a game like Mirror's Edge, Titanfall or Jusant
+ask | What you do | a run from start to finish against the clock | a climb to the top with grip that runs out | deliveries across the rooftops, racing the weather
+ask | Stakes | a quick restart at checkpoints | a chase, with a pursuer close behind | none, roam and explore
+ask | What the player sees | through the runner's eyes | from behind
+ask | How it feels | Flowing: speed builds and carries, wall runs chain into slides, one long line | Tight and precise: short exact jumps, quick stops, a time trial of clean inputs | Slow and grounded: a climb where grip runs out and each hold is chosen with care
+part | A route from a start to a finish you can see from the start, with a run timer on screen and your best time on the finish screen | not when: the city is free to roam, with no route and no clock
+part | Everything you can climb, vault or run along shares one bright colour, and the rest of the world stays plain | not when: finding the way is the puzzle, a climb where each hold is searched for
+part | A fall puts you back at the last checkpoint at once, with the clock still running | not when: each run is one attempt, a single try at a dangerous climb
+feel | Speed builds while you run clean; a vault, a wall run, a slide or a roll pressed on a hard landing keeps it, and running into a wall loses it | not when: the game is a slow, careful climb where speed never matters
+feel | A ledge just out of reach is still caught, a jump pressed a moment after the edge still counts, and a gap almost wide enough is slipped through | not when: exact reach is the challenge, a climb where every hold is measured
+feel | The view widens and the wind rises as you go faster, and reduced motion turns it down | not when: the camera is far behind, where the world moving past shows the speed
+feel | In first person your hands reach out on vaults and climbs, and the view dips a little on a landing, with a setting to calm it | not when: the camera is behind the runner, where the whole body shows
+mix | Parkour leads movement, the camera and the route. A shooter half leads weapons and aim, and movement keeps its momentum through the fight. A stealth half leads guards and sight, and parkour gives it rooftop routes. A racing half leads rivals and the race, and the course stays a line to run. A survival or delivery half leads what is carried and the weather
+= party-game | Short rounds several people play on one screen, for laughs | party game, local multiplayer, couch multiplayer, minigames, microgames, physics comedy, a game like Mario Party, WarioWare or Gang Beasts
+ask | Format | one arena, a new short round each time | a string of tiny microgames, faster and faster | a board you move around, with a minigame after each turn
+ask | Sides | each for themselves | two teams | everyone against one player
+ask | Who plays | friends on one keyboard or gamepads, bots in the empty seats | friends over the internet, bots in the empty seats | one person against bots only
+ask | What the player sees | one arena | a wider stage that zooms to fit everyone | a 3D arena seen from one angle
+ask | How it feels | Floppy and physical: wobbly bodies, shoves and falls that get a laugh | Quick-fire: tiny games of a few seconds each, one after another, getting faster | Sly and cutthroat: points can be stolen from the leader, and a late round is worth more
+part | On the title screen each player joins by pressing a key or a gamepad button, and bots fill the empty seats | not when: the game is made for exactly two people on one keyboard, with no seats to fill
+part | Each round opens with its goal in a word or two, big in the middle, and ends on a scoreboard; the first to a few round wins takes the match | not when: it is one long free-for-all to play around in, with no score
+part | Whoever is last gets a small boost or a better pickup in the next round | not when: the person wants a pure contest, the best player always wins
+feel | Bodies are a little floppy: shoves, bumps and falls knock players about, and getting back up is quick | not when: the game is a quiz or a reaction test with no bodies on screen
+feel | Every player has a bright colour and a marker over their head, kept through a pile-up and on the scoreboard | not when: all the players steer one shared thing together
+feel | The round's winner gets a beat: a short freeze, a cheer in their colour, and their points ticking up | not when: rounds flow straight into each other with no pause, a non-stop brawl
+mix | The party game leads joining, the rounds, the scoreboard and the bots. A platformer leads movement inside each round. Racing leads handling, and the party game leads the help for whoever trails and the score across races. Sports leads the field and its scoring. Fighting leads the moves when the party brawls. A co-op half leads the shared goal when everyone plays against the game, and the party game keeps the rounds short and the mistakes funny
+= pet-raising | Raise and care for a creature that grows from how you treat it | virtual pet, creature raising, creature simulation, a game like Tamagotchi, Neko Atsume or Viva Piñata
+ask | The creature | one pet raised from an egg | visitors drawn by what you leave out, as in Neko Atsume | a garden of creatures that move in, as in Viva Pinata
+ask | Stakes | a sad pet, never a lost one | a pet that falls sick and needs a cure | a pet that runs off if neglected long enough
+ask | Time | only while the game is open | on the real clock while you are away, capped
+ask | What the player sees | one room | a garden to walk
+ask | How it feels | Doting: one pet, lots of petting and play, a reaction to everything | Visitors: put out food and toys, and creatures drop by while you are away | Garden: plant the right things, and the creatures that like them move in
+part | A pet has a few needs, food, play and rest, each a bar that falls slowly, and one care action fills each | not when: the creature has no needs, one to watch and pose
+part | A neglected pet turns sad and grows slower, but never falls sick or leaves | not when: the person wants the old pocket-pet stakes, a pet that can be lost
+feel | Petting, feeding or playing gets an instant answer, a hop, a purr, a burst of hearts, different for each action and each mood | not when: the aloof pet is the joke, a cat that ignores you
+feel | Left alone, the pet wanders, naps, plays with a toy and watches the cursor | not when: a tiny pocket-pet screen of a few pixels is the look
+mix | Pet raising leads care, needs and growth. A creature collector leads catching and battles, and care fills the time between them. A farming half leads the day, and the creatures help with the work. An idle game leads the real clock and time away. A racing or fighting half leads its contest, and care sets the pet's strengths
+= physics-puzzle | Aim, launch or place things and let physics solve the level | physics game, launch-and-topple, mini-golf, golf, a game like Angry Birds, Cut the Rope or World of Goo
+ask | What you do | launch at a tower to knock it down | cut, drop and swing things so they land in a goal | hit a ball into a hole in few strokes, golf or mini-golf | build a bridge from pieces that hold each other up
+ask | Stakes | a few shots per level, stars for fewer | unlimited tries, a score for the best | par per hole over a round of holes
+ask | What the player sees | the whole level on one screen | a view that follows the shot | 3D behind the ball
+ask | How it feels | Big and destructive: towers that crash down, chain reactions, a score for the wreck | Clever and calm: one exact answer found by a trick, a rope cut at the right moment | Golf: a ball, a course of holes, strokes against par, slopes and walls to bank off
+part | The physics runs on a fixed step, never tied to the frame rate, so the same shot always does the same thing, and each level keeps a recorded clear | not when: chaos is the fun, a sandbox of things to topple
+part | A shot is judged only once everything has come to rest, so a tower still wobbling can still fall, and a retry puts the level back at once | not when: a clock judges the level, a race against time
+part | Any clear wins the level, and a better one, fewer shots or more knocked down, earns a higher rating shown on the level select | not when: a calm puzzle where any answer is enough
+feel | Dragging back aims and sets power, with a dotted line showing the first part of the flight | not when: reading the arc is the challenge, golf with only a power bar
+feel | The launch stretches and snaps with a whoosh, and the view follows the shot, then pans back to the level | not when: the level fits one screen and the shot never leaves it
+feel | Wood, glass, stone and rubber each sound and break their own way, and a tower falls in a way you can read from what held it up | not when: there is one kind of material, a clean abstract puzzle
+mix | The physics puzzle leads the shot, the physics and how a level is judged. Puzzle leads the level's one idea and its teaching, and a recorded clear proves each level. A platformer half leads movement, and the physics serves the level. A sandbox leads free building, and the goal becomes optional. A sports half leads the ball and the score, mini-golf or a trick-shot contest
+= platformer | Run and jump past hazards; the jump is the core verb | 2D or 3D platformer, jump-and-run, a game like Celeste or Mario
+ask | Failure | instant retry at checkpoints | lives and a game over, arcade stakes | none, exploring at your own pace
+ask | Progression | hand-made screens in order | one connected map opened by new moves, a metroidvania | an endless run
+ask | What the player sees | side view | 3D behind the avatar
+ask | How it feels | Tight and arcade: quick to start and stop, short committed hops, fast falls | Flowing: speed builds on slopes and carries through slides and wall runs | Heavy and grounded: slow to turn, jumps with weight that land with a thud
+part | A fall or a hit puts you back at the last checkpoint at once: no lives, no game-over screen | not when: arcade stakes are the point, lives and a game over
+feel | Late jumps off a ledge, early presses just before landing and clipped corners still count | not when: the person wants exact, unforgiving jumps as the challenge
+feel | Hold the button to jump higher, tap it for a hop, and fall faster than you rise | not when: every jump is meant to be the same arc, as in a one-button game
+feel | Every jump and landing has its own sound and a quick squash of the body, with a puff of dust on a hard landing | not when: the look is still and abstract on purpose, shapes that never bend
+feel | The camera shows more of where you are heading and holds still through ordinary jumps | not when: each level is one room that fits the window
+feel | Only your body takes hits, never your hair or cape: the hit box sits inside the sprite | not when: the part that can be hit is the hook, a flame or a shadow
+mix | The platformer leads movement and camera. Puzzle leads rules, undo and level teaching, and movement forgiveness never lets a jump bypass the puzzle. A metroidvania leads the map and its ability gates. A roguelite leads the run and what carries over. A management half leads money and building between levels
+= point-and-click | Explore drawn scenes, click items, solve puzzles to move the story on | graphic adventure, adventure game, escape room, exploration puzzle adventure, a game like Monkey Island, Myst or Machinarium
+ask | Puzzles | items used on the scene and on each other | machines and codes in the scene, a Myst-like exploration puzzle adventure | one locked room to escape against a clock, an escape room
+ask | Talk | a few characters who help when asked about things | no one to talk to, a lone explorer | talk is the puzzle, the right line to the right person
+ask | Failure | none, you cannot die or get stuck | deaths that restart the screen at once, the old style
+ask | What the player sees | drawn screens | a wide scene that scrolls | a 3D place seen from your own eyes
+ask | How it feels | Talky and comic: characters to chat with, odd item combinations, a joke for every wrong try | Quiet and strange: alone in an odd place, machines and codes built into the scene, few words, clues in the walls
+part | Items you pick up wait in a bar along the bottom, to use on the scene or on each other, and every lock (a door, a guard, a machine) is seen before the thing that opens it | not when: the puzzles are all in the scene, levers and codes, as in a Myst-like or an escape room
+part | A Hint button gives a small nudge first, then a bigger one, never the answer at once | not when: the person wants it hard and pure, with no help
+feel | The cursor changes over anything you can use, hotspots are generous, and one key briefly lights up everything you can click | not when: finding the hidden thing is the puzzle, a hidden-object game
+feel | Click a thing to use it, right click or a Look key to hear what the hero thinks of it, and a wrong try gets its own line, often a joke | not when: the hero never speaks, a wordless game that shows thoughts in pictures
+feel | When the right thing meets the right lock, it plays out at once with a sound and a short animation, and the solved step never has to be done again | not when: carrying out the plan is the challenge, a timed escape
+feel | No death and no dead end: an item the story needs cannot be lost or used up, and a double click on an exit goes straight to the next screen | not when: the person wants old-school deaths; then a death restarts the screen at once
+mix | Point-and-click leads the scenes, the items and the hints. A puzzle half leads the rules and proves each puzzle can be solved. A visual novel leads the conversations. A detective half leads the evidence and what counts as solved. An action half leads its fights, and a lost fight sends you back to the screen, never to a dead end
+= puzzle-platformer | Platforming where each level is a puzzle to solve | perspective puzzle, two characters solving it together, a game like Braid, Limbo, Fez or Monument Valley
+ask | The twist | pushing blocks and switches in a side view | turning the world to change what connects | two characters with different moves, swapped with one key | rewinding time as a move
+ask | Failure | undo and restart, no death | traps that kill and an instant retry | a few lives per level, arcade stakes
+ask | What the player sees | a side view | the whole level at once | a 3D level from a set angle you can turn
+ask | How it feels | Calm and thoughtful: no hazards and no clock, time to think, undo on every move | Dark and tense: traps that kill at once, instant retry, a world that teaches by danger | Flowing: momentum and bounces are part of the answer, puzzles solved on the move
+part | Each level is built around one idea: shown first where it is safe, then used, then twisted with something already learned | not when: one big open level of mixed ideas, a world of puzzles to roam
+part | Jumps forgive a late or early press, but a gap the puzzle blocks is always out of reach, and every surface you can stand on looks the same | not when: the exact jump is the puzzle, a precision platformer
+feel | Undo is one key with no limit and takes back a move and all it caused; restart is another key, and undo brings a restart back. Both are taught on the title | not when: each try is a whole run through traps, which use instant retry instead
+feel | A level never becomes unsolvable in silence: a stuck position shows a quiet restart prompt, and a death puts you back at the puzzle's start at once | not when: the person wants a lost level replayed from the menu, a strict challenge
+feel | Every object that matters looks like what it does: a switch and the door it opens share a colour or a line, and cause and effect animate | not when: finding out what things do is the discovery, hidden rules learned from clues
+feel | The solving move lands with a clear sound and the exit lighting at once, and the walk from the idea to the door is short | not when: the escape after the idea is the point, a timed run out of the level
+mix | The puzzle leads rules, undo, level teaching and the solution check; the platformer leads movement and camera, and its forgiveness never lets a jump bypass the puzzle. A story half leads what the levels mean. A metroidvania leads the map, and puzzles guard its gates. A physics half leads objects that move on their own, and each level is checked by a recorded clear
+= racing | Drive a vehicle to finish first, or to wreck the others | driving, kart racer, drift game, time trial, car combat, a delivery against the clock, a game like Mario Kart, Burnout or Crazy Taxi
+ask | Stakes | a race for place against rivals | a time trial against your own best run, the same every time | wreck the others, with a crash replay
+ask | Pickups | none, pure driving | pickups that help whoever trails | boost earned by sliding and near misses
+ask | Progression | one track now | a cup of tracks in a row | cars and parts unlocked by results
+ask | What the player sees | behind the car | from above | the cockpit
+ask | How it feels | Tight and arcade: grippy until you drift, light cars, quick to recover | Heavy and grounded: weight, body roll and braking that has to start early | Kart: tiny turns, hops into drifts, and bumps that cost little
+part | One closed track and a few laps, with your lap and place on screen, then a finish screen with your place and times | not when: the race is point to point, or a delivery against the clock
+part | A few rival cars race clean lines and stay close, with a slight catch-up for whoever trails | not when: it is a time trial, the same every run, with no rivals and no catch-up
+feel | Steering is quick but smoothed, and a held drift starts a slide that is easy to hold and to leave | not when: the person wants a sim, where grip and weight are the challenge
+feel | A brake key slows the car hard, and a slower car turns tighter, so every bend can be taken by braking before it and steering through | not when: there is no brake on purpose, a toy or an endless road whose bends can all be steered at full speed
+feel | At racing speed the car turns sharply enough for the tightest bend on the track, and the track is laid out for the car's turning circle | not when: the person wants a sim, where the line and the braking point are the challenge
+feel | The view widens and the wind rises as you go faster, and reduced motion turns it down | not when: the view is fixed from above, where the track moving past shows the speed
+feel | The engine's note climbs with speed and drops when you brake or slide | not when: the cars are silent on purpose, toys pushed by hand or a quiet glider
+feel | Off the track or stuck, one key puts you back on the road facing the right way, and a landing from a jump comes down straight | not when: wrecking is the game, and a crash ends the run on purpose
+mix | Racing leads handling, and a time trial keeps its rules the same every run while a race may help whoever trails. An RPG leads progression. A sandbox leads what the world offers. A creature collector leads the collection and the party, and racing leads the race itself
+= real-time-strategy | Gather, build a base and command an army in real time | RTS, real-time tactics, a game like StarCraft, Age of Empires or Command & Conquer
+ask | Economy | workers gather and the base trains | income from points held on the map | none, a set army
+ask | The enemy | a rival that builds, scouts and attacks by itself | a base that sends bigger waves on a timer | survive until a timer runs out
+ask | Army size | a small army the player can follow | a handful of named units with skills | crowds of tiny units
+ask | What the player sees | angled pan and zoom | flat from above
+ask | How it feels | Build-up: a calm start, a growing economy, one big army for a final push | Hold out: no base to destroy, a base to keep through bigger and bigger waves until the timer ends | Squad: no base, a handful of units with their own skills, a map to cross
+part | A rival that wants something: it sees only what its units see, comes when you are weak, breaks off a lost fight, and the match ends soon after it is decided | not when: waves on a timer are the game, a last stand
+part | A few kinds of unit, each told apart by its shape, beat each other in a loop, and each counter wins clearly | not when: one kind of unit, where numbers win
+part | A unit does what it was told and never overrides an order on its own, and workers walking to and from a resource pass through each other instead of jamming | not when: units with minds of their own are the point, a game of unruly troops
+feel | Every order answers at once: a marker where you clicked, a ring under the selected units and a short reply, a voice or a chirp | not when: orders are given only while paused, a slow command game
+feel | A fight off screen sounds an alert and pings the small map in the corner where it is, and one key jumps the view there | not when: the whole map fits the window
+feel | A few units handled well beat a bigger crowd left alone: a fast unit can hit and step back, and a hurt one pulled out of the fight lives | not when: armies fight on their own once sent, a game of planning only
+mix | The RTS leads the economy loop, the orders and the camera. Tower defense leads a base held by placed defences, and the RTS leads the army that goes out. A city builder leads the base's layout and services. A tactics half leads slow, careful moves, and the game pauses for orders. A MOBA leads one hero in the middle of the army
+= rhythm | Press inputs in time with a song | music game, rhythm action, a game like Guitar Hero, Beat Saber, Crypt of the NecroDancer or osu!
+ask | What you press | notes down lanes on a few keys | circles to click where they appear | moves on a grid on the beat, fighting monsters
+ask | Failure | a health bar that misses drain, ending the song early | no failing, only a grade at the end | one miss ends it, a challenge mode
+ask | The song | one song made in the game | a few short songs of rising difficulty | a beat that speeds up until you miss, an endless mode
+ask | What the player sees | lanes on a flat screen | a 3D note highway | a grid seen from above
+ask | How it feels | Sharp and strict: tight windows, dense charts, a miss costs the whole combo | Loose and groovy: wide windows, notes on the strong beats, a miss only dims the music | Fight on the beat: you move and strike on the beat, and enemies move to the music
+part | The first song starts with single notes on the strong beats, then adds off-beats and holds, and ends on a burst | not when: an expert chart for players who know the genre
+part | A short tap test before the first song sets this device's delay, and the delay moves the judging, not only the sound | not when: the windows are so wide that a small delay cannot be felt
+part | A combo count and the score sit beside the notes, and a miss resets the combo | not when: each short scene is graded pass or fail as a whole, with no running count
+part | The song ends on a results screen with a grade, the accuracy and the best combo, and one key plays it again | not when: songs are stages of a story and the next one follows at once
+feel | Notes move toward a hit line by the song's own clock, never the frame count, and each press is judged at the moment it was made | not when: the beat only paces the world and no press is judged in time
+feel | Each press gets a grade by how close it was, perfect, good or miss, flashed at the hit line the instant you press | not when: a relaxed game for anyone, with wide windows and no grades
+feel | A streak adds layers to the song, drums then bass then melody, and a miss drops one, each change on the bar line | not when: the song must play the same for everyone, one fixed track
+mix | Rhythm leads judgement timing and the music clock. Action leads responsive input and what a hit does, and input is never held back to land on a beat. A roguelike leads the run, a dungeon moved through on the beat. A story half leads the scenes between songs. A platformer half leads movement, and the beat shapes only the hazards
+= roguelike-deckbuilder | Build a deck from rewards on a generated map; death ends the run | deckbuilder, dice-builder, a game like Slay the Spire, Balatro or Monster Train
+ask | What a fight is | a few enemies with intents, beaten turn by turn | a hand scored against a target, no enemy | units placed on lanes that fight on their own
+ask | Rewards | a card from a few, or skip | relics that change the rules | upgrading a card already held
+ask | Stakes | death ends the run, and a new run is a new map | a few lives across the run | cards unlocked for later runs
+ask | What the player sees | the fight from the player's side | cards on a 3D table
+ask | How it feels | Fights: enemies with intents, block against damage, a boss at the top | Score chase: hands played for a target that rises each round, jokers that multiply, a shop between rounds | Dice: rolled dice placed into the cards' slots, and luck shaped by what is on the faces
+part | You start with a small deck of plain attacks and blocks and the same energy every turn; each turn draws a fresh hand, and the draw and discard piles show their counts | not when: a scoring run that plays hands from a full standard deck
+part | After each fight, take one of a few cards or skip them all, and a shop or a rest can remove a card | not when: the deck is fixed and the run grows only through relics
+part | A generated map of fights, a few harder fights, events, rests and a shop, with the path picked by the player and a boss at the top | not when: one ladder of fights in a row
+feel | Each enemy shows what it will do next turn, and for how much: an attack, a block or a buff, and the damage shown already counts your block | not when: surprise is the point, a gamble every turn
+feel | A card played flies to its target, and its effects resolve one at a time in the order they happen; the enemy turn and long chains speed up on a key | not when: a speed run where cards resolve at once on purpose
+feel | Damage and score count up one hit or trigger at a time, each step higher in pitch on top of the starter's pitch variation, and a kill or a beaten target lands with a burst | not when: every card does one plain thing and nothing chains
+feel | The hand fans out, a card under the pointer lifts and explains its keywords, it is dragged onto its target along an arrow, and a card that cannot be played says why | not when: cards are picked from a plain list, on purpose
+mix | The deckbuilder leads the run and the deck: rewards, removal and the draw. A card battler leads a duel between two built decks. Tactics leads a board of positions and pushes, and the cards are the moves. An action roguelite leads real-time fights, and cards become the rewards. An RPG half leads the world, and cards are found in it
+= sailing | Sail a ship with the wind, explore the sea and fight other ships | naval combat, pirate ships, boats, a game like Sea of Thieves or Sid Meier's Pirates!
+ask | What you do | sail between islands to find treasure | fight other ships with broadsides | trade cargo between ports for profit | race round buoys
+ask | Stakes | a sunk ship washes up at port with its cargo lost | one ship, and sinking ends it | no fighting, a calm voyage
+ask | Crew | you sail alone | two players on one screen, one steers and one fires
+ask | What the player sees | behind the ship | from above
+ask | How it feels | Calm voyage: a wide sea, islands to find, rare fights, the wind the only clock | Heavy and tactical: slow ships, broadsides traded at close range, a duel won by position and the wind | Light and nimble: a small fast boat, quick turns through the wind, races round buoys
+part | Hits make leaks that slowly fill the ship and can be patched; a ship that sinks washes up at the last port with its cargo lost, not the game | not when: one ship and one life, a hard run
+feel | One wind blows, shown by a flag, an arrow and the sails filling; across it is fastest, and straight into it the ship slows to a crawl | not when: a motor boat, where the wind is only weather
+feel | The ship rolls and pitches on the swell, spray rises at the bow with speed, and a wake trails behind | not when: a flat sea seen from above, where the wake alone shows speed
+mix | Sailing leads the ship, the wind and the sea. A trading half leads prices and cargo, and sailing is the trip between ports. An action-adventure half leads the islands on foot. A fishing half leads the catch, and sailing reaches the spots. A naval strategy half leads fleets and turns, and sailing gives each ship its handling
+= sandbox | An open space of materials and tools to make, break or play with, and no set goal | creative sandbox, physics sandbox, destruction sandbox, voxel building, crime sandbox, a game like Minecraft creative, Garry's Mod or Teardown
+ask | The toy | blocks to build with | props to fling and stack | a built place to tear down | a town that reacts to trouble, a crime sandbox
+ask | Goals | none, a list of things to try | set challenges, a bridge that must hold a cart | a need to survive
+ask | The space | one small hand-made yard | a generated patch of land
+ask | What the player sees | first person | around a build site | a side view of falling sand
+ask | How it feels | Calm builder: snapping blocks, placed pieces that stay put, a tidy grid | Physics toybox: loose props with weight that roll, stack, tip and fall | Wrecker: everything breaks into pieces, fire spreads, and the mess is the fun
+part | A small set of materials, each with one plain property (wood burns, stone is heavy, glass shatters), that act the same everywhere | not when: a building toy where materials differ only in look
+part | The game opens straight into the space with every tool ready and a short list of things to try, ticked off as they happen and never required | not when: the person wants set challenges, a bridge that must hold
+part | One key undoes the last thing placed or broken, and one puts the whole space back | not when: the mess is meant to stay, a town that remembers the trouble you caused
+feel | What you set going keeps going: fire spreads along wood, a pushed stack topples into the next, a spark sets off a barrel | not when: a calm building toy where nothing moves once placed
+feel | Broken things split into pieces thrown along the hit, each material with its own crack and thud, and the debris stays a while | not when: nothing breaks, a building toy
+feel | Placed pieces snap to a grid with a ghost preview and join their neighbours neatly | not when: loose props are the toy, a pile of objects to fling and stack
+feel | One key switches from building to using what you built, at once: the cart rolls, the tower is climbed, the trap goes off | not when: the build is the art, a model to look at
+mix | The sandbox leads materials and what the tools do to them. Survival-crafting leads needs and threats, and the materials become recipes. A puzzle half leads goals, and checks that each challenge can be solved. Racing leads handling when you drive what you built. A management half leads money when building costs
+= shoot-em-up | One craft dodges and fires across a scrolling screen | shmup, bullet hell, danmaku, scrolling shooter, a game like Ikaruga, Gradius or Touhou
+ask | Direction | scrolls upward, the craft at the bottom | scrolls sideways | one screen where the enemies come to you
+ask | Shot | pickups that power it up | a colour switch that absorbs shots of your colour | weapons picked before the stage
+ask | Dodging | a tiny core | a slow key that also shows the core, for dense bullet hell
+ask | Failure | a few lives, then game over | a health bar and checkpoints | one life, for a score attack
+ask | How it feels | Classic: a few aimed shots at a time, enemies in set formations, power-ups that carry the run | Bullet hell: dense, patterned walls of shots, a tiny core, a slow key to weave through | Score chase: quick chains of kills raise a multiplier, so you fly close and fast
+part | One stage of enemy waves, each new or a little harder, never a sudden spike, then a boss with a named bar whose named attacks change as it weakens | not when: an endless score attack, waves until the last life
+part | Enemy shots come in a few bright colours drawn over every effect, each pattern leaves a way through, and no spot on the screen is safe from all of them | not when: a few slow shots, where there is nothing to read
+part | Passing close to a shot without touching it scores, with a spark and a tick, so flying near danger is worth it | not when: score does not matter, a gentle shooter about surviving
+feel | Only a small core at the centre of the craft can be hit, and enemy shots are bright and drawn on top of everything | not when: few, slow shots, a gentle shooter where the whole craft is fair to hit
+feel | Holding fire shoots a steady stream, and the craft moves the moment a key is pressed and stops when it is let go | not when: shots are few and charged, a game about timing each one
+feel | After a hit the craft comes back where it was, blinks and cannot be hurt for a moment, and the bullets near it vanish | not when: one hit ends the run on purpose, a one-life score attack
+mix | The shoot-em-up leads the craft, the shots and the patterns, and keeps aim and threats readable as anything else grows. A roguelite leads the run and the upgrades between stages, and combinatorial pieces lead the build. Rhythm leads timing, and patterns fire on the beat. A survivors-like leads the build and the horde, and the shoot-em-up keeps the aimed fire. A story leads the scenes between stages
+= skate-and-surf | Ride a board or a wave, chain tricks and keep a line going for score | skateboarding, surfing, snowboarding, BMX, momentum sports, a game like Tony Hawk's Pro Skater, SSX or OlliOlli
+ask | What you ride | a skateboard in a park | a surfboard on a moving wave | a snowboard down a mountain | a bike
+ask | Stakes | a timed run for score and goals | a race downhill, with tricks filling a boost | a free ride with no clock
+ask | What the player sees | behind the rider | a side view
+ask | How it feels | Tight and arcade: big air, quick spins, tricks on a press, combos across the whole park | Flowing and calm: no clock, long carves on a wave or a slope, style over points | Precise timing: each trick lands on a press made just before touchdown, and a perfect press scores more
+part | Tricks chain into a combo whose points and multiplier grow on screen; a clean landing banks it, a bail loses it, and the same trick twice in one combo scores less | not when: a calm ride with no score, surfing for the view
+feel | A balance move on flat ground, a manual or a carve along the wave's face, keeps a combo alive between ramps and rails, with a balance meter that tips if held too long | not when: each trick is scored on its own, a contest of single jumps
+feel | Landing near level counts as clean and snaps the board straight, a sloppy landing is a wobble, not a bail, and a bail rights you in a moment | not when: the person wants a sim where every landing must be exact
+feel | Dropping into a ramp or down a wave's face builds speed, and a pump at the bottom carries it on | not when: speed is set, a side-view run that scrolls on its own
+feel | A rail or ledge close under the board catches a grind on a press, with a scrape that runs while you hold it | not when: surf or snow with no rails, where the wave's lip or a log takes that part
+mix | Skate leads movement, tricks and the combo score. A racing half leads the course and the rivals, and tricks fill the boost. A platformer half leads the level's goals, and the board is how you move. A level-maker half leads the park editor. An arcade-classic half leads one screen and the high score
+= soulslike | Hard, deliberate fights; death drops what you carry near a rest point you return to | souls-like, boss rush, boss fights, monster hunting, a game like Dark Souls, Elden Ring or Monster Hunter
+ask | Fights | a short area of enemies, then a boss | a boss rush, one boss after another with a rest between | one great monster to hunt
+ask | Stakes | souls dropped, won back once | nothing lost, straight back to the boss | everything lost on death, a hard mode
+ask | Growth | levels bought with souls at the bonfire | a weapon made stronger at the bonfire | none, skill alone
+ask | What the player sees | behind the hero | side view
+ask | How it feels | Heavy knight: slow, weighty blows, a shield held up, hits that stagger | Duelist: a block at the moment of a hit builds up and breaks the enemy's guard | Monster hunter: one great beast that limps when hurt, loses parts and runs off to rest
+part | Death sends you back to the last bonfire and leaves your souls where you fell; reach them to take them back, but die first and they are gone | not when: failure should cost nothing, a boss rush where only the retry matters
+part | Resting at the bonfire heals you, refills your flasks, saves, and spends souls on levels, and ordinary enemies come back; the boss waits a short run away | not when: there are no ordinary enemies, a boss rush with a rest between bosses
+feel | Attacks, rolls and blocks spend a stamina bar that refills when you pause, and an attack once started plays out | not when: the hero is meant to be fast and free, a game of long combos
+feel | A roll is safe for a moment from its start, so the right move is to roll into a blow, not away from it | not when: blocking and deflecting are the defence, a duel where a roll is weak
+feel | Enemies, bosses most of all, stop to recover after each run of attacks, the window to hit back, and a few hold a wind-up to catch a panicked roll | not when: enemies are a crowd to cut through, a hack and slash
+feel | Drinking a flask takes a moment that cannot be cancelled, and an enemy can hit you through it | not when: the game is gentle, for players new to hard fights, and healing is instant
+feel | One key locks on: the camera frames you and the target, and you circle and roll around it | not when: many weak enemies come at once and a lock would hide the rest
+mix | The soulslike leads fights, stamina, death and the bonfire. A metroidvania half leads the map and its gates, and the soulslike leads the benches and dropped souls. An RPG half leads builds and gear. A roguelite half leads the run, and a death ends it instead of dropping souls. A character-action half leads combos, and stamina keeps them short
+= stealth | Get past or take out guards unseen by reading their routines | stealth action, heist, infiltration, social stealth, immersive sim, a game like Thief, Hitman or Dishonored
+ask | Approach | slip past unseen | knock guards out from behind and hide them | walk in disguised, past guards who may see through it
+ask | Preparation | straight in | scout first, then plant tools and open routes | plan a crew's moves and run them together
+ask | Caught | back to the room's start | a chase you can still end by hiding | captured, with a cell to escape
+ask | What the player sees | from above | from behind | through the thief's eyes
+ask | How it feels | Ghost: avoid everyone, no knockouts, a puzzle of timing and routes | Predator: take guards down one by one from shadows and ledges, and hide the bodies before they are found | Hidden in plain sight: blend into a crowd or wear a disguise, and only a few guards see through it
+part | Guards walk set routes and stop at set spots, the same on every try | not when: the threat should feel unpredictable, a horror hunter that follows the noise
+part | One thing to steal or reach and an exit to leave by; once you have it, the music changes and the way out is shown | not when: there is nothing to take, a sneak through to freedom
+part | Being caught puts you back at the start of the room at once, with the guards back on their routes | not when: being caught opens a new situation, a cell to escape from
+feel | Each guard's sight is drawn on the floor as a cone, and every noise you make shows as a ring | not when: not knowing is the fear, a horror sneak with no cones
+feel | A guard who glimpses you does not raise the alarm at once: a mark over their head fills, faster up close and in light, and drains if you slip out of sight | not when: one look is the end, a strict ghost challenge
+feel | A guard who loses you walks to where they last saw you, looks around, then goes back to the route | not when: the watchers are cameras and lasers that never move
+feel | Shadows hide you and light shows you; walking is quiet, running is loud, and the floor changes how loud | not when: the hiding is social, in a crowd or a disguise, not in the dark
+mix | Stealth leads guards, sight, noise and the alarm. An action half leads the fight once you are seen, and stealth still decides when the alarm spreads and how it ends. A parkour or platformer half leads movement and gives rooftop routes. A puzzle half leads hand-made rooms with one way through. A horror half leads a hunter who cannot be fought, heard before seen
+= survival-crafting | Gather and craft against hunger and threats, and build a base | survival, crafting, base building, underwater survival, a game like Don't Starve, Valheim, Subnautica or Minecraft survival
+ask | The setting | a wild clearing or island | under water, air the main need | a side view dug downward, mining for better ore
+ask | Stakes | drop what you carried and wake at your bed | one life, and the run is over | none, a creative mode
+ask | The threat | night creatures | cold and storms | hunger alone
+ask | The world | a small generated island | a hand-made clearing
+ask | What the player sees | from above | first person | behind the player | a side view
+ask | How it feels | Gentle: slow hunger, few threats, room to build | Harsh wilds: hunger that bites, a deadly night, every trip a gamble | Into the deep: under water, air is the clock, danger from every side
+part | Health, hunger and one need of the setting, warmth or air under water, sit near the player, fall slowly and are filled by what is gathered and cooked | not when: a peaceful build mode with no needs
+part | The craft list shows what can be made now, and greyed recipes show what is missing and where it is found | not when: recipes are found by trying combinations, and the discovery is the point
+part | Dying drops what was carried where you fell, and you wake at your bed; going back gets it | not when: hard stakes, one life and the run is over
+feel | Dusk comes soon and is felt, the light dimming and the sounds changing, and the first recipes are a fire and a shelter that keep the night out | not when: a creative mode with no danger
+feel | Each hit on a tree or rock takes a bite out of it with a material sound and a spray of bits, the last hit topples it, and the pickups fly to you | not when: gathering is from a menu, a survival planner
+feel | Walls and floors snap to a grid with a ghost that shows what they cost and whether they fit | not when: free placement is the craft, logs laid one by one
+feel | Inside walls by a fire the music softens, needs fall slower and a rested bonus shows | not when: a wanderer with no base, always on the move
+mix | Survival leads needs, recipes and the day-night threat. A sandbox leads materials and free building. A colony sim leads when the player commands others instead of one hero. Horror leads the dread and the hunter, and survival leads supplies. Farming leads crops and the day's rhythm when food is grown. An action RPG leads the fights
+= survival-horror | A weak player, scarce resources; fleeing matters as much as fighting | horror, top-down horror, camera-watching horror, a game like Resident Evil, Silent Hill or Five Nights at Freddy's
+ask | The threat | one hunter that stalks you | many slow monsters to fight or avoid | something watched on cameras that comes closer while you look away, as in Five Nights at Freddy's
+ask | Weapons | a few, with scarce ammo | none, hide and run | one that is loud and draws the hunter
+ask | What the player sees | over the shoulder | through the eyes | from above, seeing only what the character sees | a room and its cameras
+ask | Saving | in the safe room | a save costs an item | checkpoints
+ask | How it feels | Slow dread: long quiet, one hunter, sounds that might be nothing | Tense fights: more monsters, just enough ammo, aim that has to hold steady | Helpless: no weapon at all, only hiding and running
+part | Ammo and healing are few and found by searching, and what turns up leans toward what the player is short of | not when: action horror against hordes, with plenty to shoot
+part | A few slots, shown on one screen, and a box in the safe room for the rest | not when: a short chase with nothing to carry
+part | A safe room that nothing follows into holds the save point and the box, and progress is kept only there | not when: the safe place is what turns unsafe, a house that changes as you loop it
+feel | The hunter is heard before it is seen, from its side and louder as it nears, over a low, uneasy hum that rises with the danger | not when: a silent stalker is the twist, and the quiet is the warning
+feel | Checking the map, the inventory or a detector does not pause the game | not when: a slower puzzle horror, where the inventory is a safe moment to think
+feel | The dark hides the edges of the screen, and the player's light shows only what is ahead | not when: horror in plain daylight, where the threat is in full view
+feel | One threat hunts by sight and sound, searches where it last saw the player, and backs off for a while after a long chase | not when: no hunter at all, the horror is in the place
+mix | Horror leads what the player can know and the pace of threats. A shooter leads aiming and gun feedback, survival leads scarcity and the inventory, and no game stacks every mercy rule or every awareness limit by default. Co-op leads rescue and communication, and horror the local threat. Stealth leads detection, and horror the pace. A walking sim leads the story
+= survivors-like | Auto-attack hordes; the player moves and picks a build | bullet heaven, horde survival, auto-shooter, a game like Vampire Survivors or Brotato
+ask | The run | a timed run on an open field with a boss at the end | short waves in one arena with a shop between them | endless, for a high score
+ask | Builds | one of a few on each level-up | a few characters, each starting with its own weapon | items bought in a shop between waves
+ask | Between runs | gold for small permanent upgrades, saved | new characters and weapons unlocked, no stat gains | nothing, each run alone
+ask | What the player sees | from above, following | one arena
+ask | How it feels | Swarm: a slow walk through huge crowds of weak enemies, a build that clears the screen | Arena waves: short timed waves in one arena, fewer and tougher enemies, a shop between waves | Dodge: fewer enemies that fire patterns, quick movement, weaving between shots
+part | The run is a clock: survive until it runs out, with a boss at the end, and the time left and your level are always on screen | not when: an endless run for a high score
+part | Each level pauses the horde and offers one of a few weapons or upgrades, each saying what it does, and a weapon already held goes up a level; the build has a few slots | not when: the loadout is fixed before the run and nothing is picked in it
+part | A weapon at its top level plus the right passive item evolves into a stronger one with a new effect, and the recipe is shown on both | not when: the run is too short for any weapon to reach its top level
+feel | You only steer: every weapon fires on its own, at the nearest enemy or in its own pattern, and moving starts and stops at once | not when: the person wants to aim by hand, a twin-stick shooter
+feel | Beaten enemies drop gems that fly to you once you are near, and an upgrade can widen the pull | not when: levels come from time alone, with nothing to pick up
+feel | The crowd thickens minute by minute, a new kind of enemy arrives every so often, and each kind differs in one way you can see: fast, tough or shooting | not when: a calm run with a few enemies at a time
+feel | Each weapon level changes what you see: one more blade, a wider ring, a bigger blast, never only a number, and your own effects stay paler than the enemies | not when: upgrades are hidden numbers on purpose, a spreadsheet build the person asked for
+mix | The survivors-like leads the build and the horde: what the player picks, and how the crowd grows to meet it. Movement leads the immediate feel, and aim and threats stay readable as the build grows. A roguelite leads what a death resets and what carries over. A tower defense half leads placement, and the horde walks a path. An RPG half leads the characters and their stats
+= tactical-rpg | Grid battles fought by a party that grows between fights | tactics, turn-based tactics, squad game, a game like XCOM, Fire Emblem, Into the Breach or Advance Wars
+ask | Luck | odds shown, misses softened | no dice, every enemy move shown, a puzzle
+ask | A fallen unit | sits out the next battle | gone for good | the battle is lost if the leader falls
+ask | The party | a few units of different jobs, told apart at a glance | a squad of named recruits | cards as the moves, a deckbuilder on a board
+ask | What the player sees | one grid that fits | angled pan and zoom
+ask | How it feels | Puzzle-tight: a small grid, every enemy move shown, no dice, a few turns to hold out | Odds and nerve: cover, hit chances, a risky shot that might miss, a close call | Army: more units a side, terrain that defends, a leader to protect
+part | Picking a unit lights the tiles it can reach and the enemies it can hit from there, and a move can be taken back until the unit acts | not when: hidden ground is the point, a fog where enemies are unseen
+part | Before an attack, the damage both ways and the chance to hit are shown, the chance shown is the real one, and a run of misses is softened | not when: every attack lands, a puzzle with no dice
+part | The battle's goal and the turn number are always on screen: beat every enemy, hold out a few turns, or reach a tile | not when: a single skirmish where beating everyone is plain
+part | After a battle each surviving unit gains experience, a level-up shows what grew, and a fallen unit sits out the next battle | not when: one battle alone, or permadeath the person asked for
+feel | Every enemy marks the tiles it will hit next turn and for how much, and what is marked is exactly what happens | not when: the person wants fog and surprise, enemies found rather than read
+feel | Some attacks push or pull a unit a tile; an enemy pushed into another, into water or into its ally's attack takes the hit the same way every time, and the preview shows where everyone ends up | not when: units hold their ground, and position matters only for reach
+feel | The enemy turn plays one unit at a time with the view following each, and a key speeds it up with the same result | not when: both sides move at once, a plan-then-play game
+mix | Tactics leads the board: positions, reach, pushes and enemy intent. A deckbuilder leads the draw, and the cards are the moves. An RPG leads the party's growth between battles. A stealth half leads sight and a quiet scouting phase before the fight. A management half leads the base between battles
+= tower-defense | Place towers to stop waves before they reach the goal | TD, lane defence, a game like Bloons TD, Kingdom Rush or Plants vs. Zombies
+ask | Where towers go | open ground beside a set path | a few fixed spots on the path | open ground where the towers make the path, a maze
+ask | The defence | towers only | towers and one hero you move | defenders in lanes, one row each, against a walking horde
+ask | Stakes | lives lost to leaks, game over when they run out | a score for how few got through | endless waves until you fall
+ask | What the player sees | an angled map you pan | the whole map in one view
+ask | How it feels | Calm planner: a breath between waves, a few strong enemies, each placement weighed | Swarm: crowds that fill the path, fast waves, towers popping dozens at once | Hands-on: a hero or a power you aim yourself, between the towers
+part | Enemies come in waves along a path you can see, the wave count and your lives are on screen, and each enemy that gets through costs a life | not when: enemies come from every side, a base defended in the open
+part | Enemies differ in ways towers must answer: fast ones, armoured ones, flyers that skip the path, a few that shield the others | not when: the challenge is only numbers, a calm game about one kind of tower
+part | A placed tower can be upgraded, or sold back for most of what it cost | not when: towers are permanent on purpose, a game where each placement is final
+feel | A tower under the pointer shows its range circle and price, snaps into place with a thud, and starts firing at once | not when: nothing is placed, the defence is a hero you steer
+feel | Each kill pops coins that fly to the money counter, and it ticks up as they land | not when: money comes only between waves, a planning game with a fixed budget
+feel | A wave and each strong enemy announce themselves with their own sound and a marker at the entrance before they come into range | not when: surprise is the point, a game of hidden waves
+feel | The end of a wave lands with a short fanfare and a pause to build, with a button to call the next wave early | not when: the waves never stop, an endless flood
+mix | Tower defense leads the path, the waves and placement. The economy leads money from kills and prices. An action half leads a hero you steer, and the towers stay where you put them. A roguelite leads the run, offering one of a few towers after each wave. A card half leads the towers as cards in a hand
+= traditional-roguelike | Turn-based dungeon crawl, generated levels, permanent death | roguelike, permadeath dungeon, a game like NetHack, Brogue or Shiren the Wanderer
+ask | Stakes | a death ends the run, nothing kept | a few unlocks carry over, a roguelite | one revive item found in the dungeon
+ask | Items | named on sight | unknown potions and scrolls, learned by using them | none, the hero grows only by levels
+ask | Growth | gear found on the way | levels from kills | one of three boons after each floor
+ask | What the player sees | tiles from above | letters on a grid, the classic look | a 3D board from a set angle
+ask | How it feels | Clever: items and terrain combine, fire in tall grass or a potion thrown at a crowd, so a hard fight is solved by a trick | Brisk: small floors, many weak monsters, a whole run in a few minutes | Tense and dark: short sight, scarce healing, monsters heard before they are seen
+part | Each floor is generated with stairs down, you start it with no monster in sight, and deeper floors are harder; the depth is on screen | not when: the run is one big map with no floors, a single cave to clear
+part | Monsters act in their own ways: some sleep until you come near, some keep their distance and shoot, some flee when hurt and come back | not when: there is one kind of enemy and the fight itself is the puzzle
+part | A death ends the run: the screen says what killed you and at what depth, and one key starts a new dungeon | not when: the person wants progress kept, a roguelite where runs unlock things
+feel | One key press is one turn: you step, or bump a monster to attack, and every monster answers at once; nothing moves while you think, and a held key walks on until a monster comes into view | not when: the person wants to dodge in real time, an action roguelite
+feel | You see only what is in your line of sight; rooms already seen stay on the map, dimmed, and monsters out of sight are not drawn | not when: each floor is one small room meant to be read at a glance
+feel | A few lines of log say what just happened, who hit whom and what you picked up, and a number rises over each hit | not when: there are few kinds of event and the pictures say it all
+feel | Low health shows plainly, the bar turns red and the hero dims, and a healing potion is always one key away | not when: health is hidden on purpose, a horror crawl
+mix | The roguelike leads turns, generated floors and death. A deckbuilder half leads cards that replace the hero's moves, and the dungeon stays turn by turn. An action half makes it a roguelite: action leads movement and timing, and the run leads what carries over. An RPG half leads classes and stats. A puzzle half leads hand-made floors with one answer each, and undo replaces death
+= trivia-quiz | Answer factual questions against a clock or other players | trivia, quiz show, buzzer game, a game like Kahoot, Trivia Murder Party or You Don't Know Jack
+ask | Answering | choose from written options | type an answer | buzz in before local opponents
+ask | Who plays | play alone | local players take turns | local teams discuss an answer | remote players
+ask | Stakes | a score at the end | practice without points | wrong answers lead to a separate minigame
+ask | Tone | a plain quiz | a comic host | a themed game show
+ask | How it feels | Quick recall: an answer clock keeps each question moving toward its reveal | Thoughtful recall: remove the timer and give the player time to consider the alternatives
+part | Present a question with answer alternatives to choose from | not when: recalling the answer without prompts is the challenge
+part | Give each question an answer timer suited to its complexity | not when: the pitch is an untimed practice quiz
+feel | Show the correct answer after the question resolves | not when: answers stay hidden until a connected set of questions is finished
+feel | Use distinct sounds for correct and incorrect answers, with a sound toggle | not when: the quiz is deliberately silent
+feel | End the quiz on the player's final score | not when: the quiz is for practice without scoring
+mix | The quiz leads questions, accepted answers and the reveal. A party half leads joining and round scores. A horror half leads the host and consequences. An adventure half supplies places and topics. A word half leads spelling when answers are typed; factual knowledge and spelling need separate rules so the player knows what the question tests
+= turn-based-jrpg | Party battles fought in turns chosen from a menu | RPG, JRPG, turn-based RPG, party RPG, a game like Final Fantasy, Dragon Quest or Chrono Trigger
+ask | Battles | turns picked from a menu in a fixed order | a gauge that fills for each fighter, and the enemy does not wait | timed presses on each hit
+ask | The world | a short dungeon of a few rooms to a boss | a small town and a route | battles only, one after another
+ask | Encounters | enemies seen on the map and touched to fight | random battles on a route | set battles only
+ask | Growth | levels from experience | gear that teaches skills | jobs swapped between battles
+ask | What the player sees | a top-down world and a side-on battle | a 3D battle stage
+ask | How it feels | Classic: each hero picks in turn, a calm menu, battles won by the right matchup | Timed hits: a key pressed as a hit lands does more, and one pressed as the enemy's hit lands blocks it | Rules: the party acts on its own from rules you set, and you step in to override
+part | A lost battle offers to retry it at once, from its first turn, with the party as it came in | not when: the person asks for a real game over
+feel | Attack, skill, item and guard sit on fixed keys, the cursor remembers each hero's last choice, and an action starts the moment it is picked | not when: battles are rare and slow on purpose, each one a set piece
+feel | A strip shows who acts next, heroes and enemies, and a big enemy attack is announced a turn before it lands | not when: a plain fight where planning ahead is not the point
+feel | Damage numbers pop from the target on their own arcs, a weakness or a critical hit lands bigger and louder, and a health bar drains with a trailing ghost | not when: health is hidden on purpose, a story battle
+feel | A won battle ends on a short fanfare, experience and gold count up, and a level-up rings with what grew | not when: battles flow into each other with no break, a boss rush
+mix | The JRPG leads the battle: the menu, the turn order and the party. An adventure half leads the world and the route between battles. A creature collector leads the collection, and the party is caught. A deckbuilder leads the commands, and skills become cards. An action half leads timed presses on each hit, and the menu still leads the turn
+= turn-based-strategy | Armies and cities moved a turn at a time on a map | strategy, 4X, grand strategy, wargame, empire builder, a game like Civilization, Polytopia or Crusader Kings
+ask | How to win | take every rival capital | the best score when the turns run out | the first to a goal, a wonder or a discovery
+ask | Rivals | a few AI rivals, each with a plain leaning, one warlike and one a builder | one rival, a duel | two players taking turns on one device
+ask | The map | a small generated map with a fair start for each side | a hand-made scenario
+ask | What the player sees | angled pan and zoom | flat from above | one map that fits
+ask | How it feels | Empire: cities, research and a slow climb to a big win | Skirmish: a tiny map, a short turn limit, a score, a game in a few minutes | Wargame: no cities to build, armies on terrain, a front line to hold
+part | Each tile shows what it gives, and the income per turn is on screen with where it comes from, a pointer away | not when: one resource only, and the map itself is the economy
+part | Before an attack, the result is shown: the damage both ways and who would fall | not when: dice and luck are the point, a game of chance
+part | The map starts dark except around the first city, and scouts reveal it tile by tile | not when: a known map is the point, a wargame on a set board
+part | The game ends at a turn limit with a score, or sooner by a plain win shown from the start, on a map small enough to finish in one sitting | not when: an endless sandbox empire the person asked for
+part | Each turn opens with a short list of what changed that needs a decision, and each kind of alert can be turned off | not when: a tiny map where everything is in view
+feel | Every city shows what it is making and in how many turns, and something always finishes soon, so ending a turn brings a new choice | not when: a single battle with nothing to build
+feel | Rival turns play quickly and show only what your units can see, and a rival army massing near your border is pointed out before it strikes | not when: hidden armies are the point, a game of bluff and surprise
+feel | The first turns bring in one system at a time, and afterwards every number and icon explains itself under the pointer, with the full detail in a panel the player opens | not when: a map so small there is one system to learn
+mix | Strategy leads the map, the turn and the rivals' turns. Tactics leads a battle when armies meet, on its own grid. Character drama leads rulers, stress and events, and strategy leads land and money. A city builder leads a city's own layout. A card game leads actions as cards
+= twin-stick-shooter | Top-down; one stick moves, the other aims | top-down shooter, arena shooter on one screen, a game like Geometry Wars or Robotron
+ask | Arena | one arena, endless waves | rooms cleared one by one | a run of generated rooms, a roguelite
+ask | Stakes | a few lives and a high score | one life | health, and pickups that heal
+ask | Weapons | one gun that grows with pickups | a few guns with different jobs | ammo earned by kills
+ask | Players | one | two on one keyboard or gamepads
+ask | What the player sees | from above | one arena that fits the window
+ask | How it feels | Neon swarm: one arena, crowds that keep growing, one hit and a life is gone | Bullet dodge: rooms of shooters, a dodge roll through their bullets, health that matters | Heavy guns: slow, strong shots with a big kick, fewer and tougher enemies
+part | One arena, enemies in waves that grow, and a score with a multiplier on screen that a hit resets; the best score is kept | not when: the game is rooms to clear and a door to reach, with no score
+part | A few kinds of enemy, each with its own job: one chases, one wanders, one shoots, one splits when hit | not when: one horde of the same enemy is the point, a survive-the-swarm game
+feel | One hand moves at the same speed every way, the other aims, and the gun fires where you point while you keep moving; a gamepad gets a small aim help, a mouse none | not when: one button fires the way you face, a simpler arcade shooter
+feel | The camera sits between the player and the aim point, so more of the screen lies where you shoot | not when: the whole arena fits the window and the camera never moves
+feel | Every shot flashes at the muzzle and kicks the player back a hair, and bullets are big, fast and easy to follow | not when: the weapon is soft and silent on purpose, a toy or a beam of light
+feel | New enemies flash in place a moment before they are real and never appear right beside the player, adding to the starter's enemy fairness | not when: enemies walk in through set doors at the edges
+mix | The twin-stick leads movement, aim and the arena. A roguelite half leads the run, the rooms and what carries over. An RPG half leads loot and levels. A tower-defense half leads building between waves, and the shooting stays by hand. A stealth half leads guards and sight, and the shooting is the plan that failed
+= visual-novel | A story in text boxes over art, with choices and several endings | VN, dating sim, otome, interactive fiction, text adventure, choose your own adventure, a game like 80 Days, Monster Prom or Zork
+ask | What you choose | what to say, line by line | who to spend time with, a dating sim with a heart for each person | where to go next, a text adventure
+ask | Stakes | every path reaches an ending | some bad ends, a replay to fix them | choices on a timer
+ask | What the player sees | drawn characters over a background | text only, interactive fiction | a phone screen of messages
+ask | How it feels | Warm and slow: gentle text, no timers, choices about how close to get to someone | Tense: some choices run on a timer, and saying nothing is an answer too | Sharp and talky: some lines test a skill, and failing one opens its own scene
+part | Each choice changes what someone says later in the scene, and the scene shows that it remembered | not when: the choices are only flavour on purpose, a set story with a few asides
+part | A wrong answer never ends the game early: the branches fold back together, every path reaches one of a few endings decided by what was chosen, the end screen names it and says how many there are, and play again starts at the first choice | not when: sudden bad ends are the charm, a choose-your-own-adventure with deaths
+part | The game saves at every choice and from the pause screen, and continue picks up at that line | not when: the scene is so short it is always read in one go
+part | Each line appears at a speed the player sets, never on a clock they cannot stop, and a log key shows the lines already read | not when: a timed scene where the clock is the point, and even then the speed setting stays
+feel | Each speaker has a name on the box, a face that changes with the line, and their own soft blip as the letters appear | not when: one narrator tells it all in prose, with no cast on screen
+feel | A picked choice answers at once: the face reacts, a sound marks it, and the next line is about it | not when: the choice is meant to sink in silently and come back much later
+feel | Music and background change with the scene's mood at a natural break, and a hard line can land in silence | not when: the piece is silent on purpose, text alone
+mix | The visual novel leads scenes, choices and what the story remembers. A life sim leads the days and the visual novel leads the talks between them. A detective half leads the evidence and the visual novel leads the questioning. An RPG or action half leads its fights, and a lost fight leads to a scene, not a reload. A puzzle half leads its rules, and the story leads what solving them means
+= walking-sim | Walk through a place and find its story, with little or no challenge | walking simulator, narrative exploration, story-driven, first-person adventure, a game like Firewatch, Gone Home or What Remains of Edith Finch
+ask | Where | one house, room by room | open land walked toward a landmark | a place that loops and changes each time round | the sea floor, open above and below
+ask | How the story comes | objects and notes you find | lines that play as you reach places | a voice on a radio you answer
+ask | What the player sees | your own eyes | a figure you follow from behind
+ask | How it feels | Quiet and wistful: a slow walk through a lived-in home, small objects, soft music | Uneasy: rooms change a little when you turn back, sounds come from places you left, and nothing ever attacks | Wide and awed: a long walk across open land toward a huge landmark, wind and distance
+part | The story is found in order: something wrong is in view from the start, a trail of traces leads on, and the last piece ends the walk on an end screen | not when: the walk is pure mood with no story, a calm stroll
+part | Narration and voices appear as a line of text at the bottom while you keep walking, never in a box that stops you | not when: the story is all in objects and notes, with no voice at all
+feel | Walking is slow and smooth, holding a key goes a little faster, and a gentle sway of the view can be turned off in the settings | not when: the walk is a chase, a thriller where speed matters
+feel | Light, paths and one landmark seen from the start pull the walk on, and the next room shows from this one | not when: getting lost is the point, a maze or a dream
+feel | Things worth a look glow faintly when you look at them; picking one up brings it close to turn over, with its own sound | not when: nothing is touched, a walk told only by voice
+feel | A narrow way in opens onto a wide view, and the music swells at the opening | not when: the whole walk is one small room
+feel | Footsteps sound different on wood, grass and stone, and each room has its own quiet background sound | not when: the look is abstract and silent on purpose
+mix | The walking sim leads the pace, the place and the order the story is found in. A detective half leads the evidence and what the player must work out. A puzzle half leads its rules, and the story leads what solving them means. Horror leads the threat and the dread. A cozy or tidying half leads gentle handling, and the story leads what the objects mean
+= word-game | Make or find words from letters under a set of word rules | word puzzle, anagram, word guessing, a game like Wordle, Scrabble, Letterpress or Spelling Bee
+ask | The puzzle | find words in a letter bank | guess a hidden word | trace connected letters | place words across a shared board
+ask | Word rules | a prepared accepted list | a broader dictionary | a themed list with its restrictions explained
+ask | Goal | find as many different words as you can | uncover the hidden answer | score more than a local opponent
+ask | What the player sees | letters and an entry area | a board of tiles whose positions constrain the words
+ask | How it feels | Word discovery: turn the letter bank around and look for fresh combinations | Curious learning: explain rejected words and offer meanings for accepted ones
+part | Give the player a prepared bank of letters and ask them to find words made from it | not when: the goal is to guess a hidden word from feedback on earlier guesses
+part | Check submissions against the chosen word list, and accept each word only once in the puzzle | not when: the game deliberately allows repeated words on a changing board
+feel | When a word cannot be played, let the player see why | not when: dictionary challenges are a deliberate part of a contest between players
+feel | Let the player shuffle the letter bank to see it in a different order | not when: letter positions are part of the puzzle, such as connected paths or captured territory
+feel | Selecting a played word shows its definition | not when: the puzzle uses an invented language and discovering meanings is the goal
+mix | The word game leads which letters make a legal word. A puzzle half leads paths and placement on the board. An RPG half turns accepted words into actions while keeping word validation consistent. A party half leads turns and scoring. A story half supplies a theme for the word list; it must explain any restrictions that differ from ordinary word play
+= vehicle-battle | Armoured vehicles or ships fight each other, slow turret against quick thought | tank game, tanks, tank battle, armour battle, warship battle, a game like World of Tanks, War Thunder or Steel Fury
+ask | What decides a shot | where it hits: angle and thickness, and the game shows why it failed | a health bar | one hit on the right place ends it
+ask | The battle | a handful of enemies in one place that remembers the damage | waves | a duel
+ask | Who you are | the commander, who sees around and gives the gun its target | the gunner, only the sight | the whole vehicle at once
+ask | What the player sees | from behind, with a gun sight on a key | through the sight and hatches only | from above
+ask | How it feels | Heavy: weight in every start and stop, the turret always a little late | Quick arcade: strafing round each other | Tense: few shells, long looks, one mistake
+part | After every shot one learns what it did: went through, bounced, and why, in one short line or picture | not when: not knowing is the tension
+part | The sight agrees with the flight of the shell: what it promises, happens
+part | Where one was hit stays visible on one's own vehicle to the end
+feel | The gun is felt: flash, recoil of the whole vehicle, dust, and the reload as a time in which one is afraid
+feel | Hull and turret turn apart, and one always knows where the hull points
+mix | The vehicle leads movement, sight and armour. Strategy leads who else is on the field. Survival or a road trip leads repairs, fuel and what one takes along

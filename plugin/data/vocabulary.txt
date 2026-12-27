@@ -1,0 +1,305 @@
+# term | area | for | what the player gets | worth it when | leave it when | cost | how to see that it works
+# for: a action and platform, s shooter, r strategy, v vehicles, t story and role-playing, p puzzle and cards, b builder, h horror, c cozy and exploring, m several players, * any; 2 or 3 = only that dimension
+# cost: S small, M middle, L large, X very large: sizes to compare with each other, as an agent of December 2026 felt them (then about minutes, hours, days, weeks). Measure your own.
+Coyote time|feel|a|a jump pressed just after the edge still counts|there are ledges and a jump button|no jumping, or jumps are planned on a grid|S|late presses of 0.05, 0.1, 0.15 s: which still jump
+Jump buffering|feel|a|a jump pressed just before landing still counts|jumps follow each other|single, slow jumps|S|early presses of 0.05 to 0.15 s
+Input buffering|feel|as|the next move starts when the last one ends|moves have a length: fights, reloads, dialogue|every press acts at once|S|press during the last tenth of a move
+Hitstop|feel|as|a blow has weight because both bodies freeze for 0.03 to 0.15 s|something heavy meets something|many small hits a second, precise rhythm, network play without care|S|strip of ten frames round the hit
+Impact frame|feel|a|one drawn or flashed frame sells the blow|stylised fights|realistic look; flashes above three a second harm people|S|single-frame picture at the hit
+Screen shake (trauma)|feel|asv|force that reaches the player|few, big events; strength falls off as a square and adds up|reading text or aiming at the same moment; offer a slider|S|trauma value over time, picture edges
+Camera look-ahead|feel|av2|one sees where one is going|the character is faster than half a screen a second|small rooms, precise aiming|S|share of the screen in front of the runner
+Camera damping|feel|*|a calm picture|the camera follows anything|a cursor or crosshair is attached to it: lag feels like mud|S|step response: time to 90 percent, no overshoot
+Acceleration curve|feel|av|the start has weight without delay|a body is moved directly|menus, grid steps|S|speed over the first 0.3 s
+Friction and stopping curve|feel|av|one stops where one meant to|precise platforms, driving|never moving bodies|S|distance after letting go
+Air control|feel|a|jumps can be corrected|jumping is the game|realistic soldiers|S|how far a jump can be bent
+Variable jump height|feel|a|a tap hops, a hold leaps|gaps of different size|one fixed jump is the puzzle|S|height for 0.05 s and 0.3 s of press
+Apex hang|feel|a|time to aim at the top of the jump|landing needs aiming|heavy bodies|S|gravity near speed zero
+Fast fall|feel|a|the player ends a jump early|quick games, fights in the air|slow ones|S|time from the top to the ground
+Corner correction|feel|a|a head that just touches a corner slides past|tile levels|physics puzzles|S|bump each corner with 1 to 4 pixels
+Ledge forgiveness|feel|a|almost there counts as there|climbing, jumping|precision is the joke|S|miss by 1 to 4 pixels
+Step-up|feel|as3|kerbs do not stop anybody|walking in 3D|flat floors|S|walk over 5 to 40 cm
+Slope handling|feel|as3|no hopping downhill, no sliding when standing|terrain|flat levels|M|stand and walk on 10 to 50 degrees
+Animation cancelling|feel|as|the hand wins over the animation|quick fights|weight and commitment are the game|M|time from press to first change
+Anticipation, follow-through, overshoot|feel|*|movement looks alive and can be read|anything important moves|the player's own input: anticipation there is delay|M|strip of the movement without the rest
+Squash and stretch|feel|ac|soft, lively bodies|cartoon looks|realistic, rigid, tiny pixel figures without own frames|S|volume stays the same
+Easing curves|feel|*|menus and objects arrive instead of appearing|anything that moves by script|things under the pointer|S|under 0.3 s for menus
+Root motion|feel|t3|feet and speed belong together|long, heavy animations|quick control|M|feet slide per step
+Motion matching|feel|st3|walking looks filmed|a large library of movements is at hand|few clips: blend trees do|X|turn, stop and start without a visible seam
+Foot placement by IK|feel|st3|feet stand on stairs|close camera, uneven ground|top view, fast games, small figures|M|gap between sole and ground
+Procedural animation|feel|*|things react instead of replaying|tails, ears, recoil, spiders, cloth of a flag|nobody looks at it for a second|M|same event twice looks different
+Ragdoll|feel|as3|falls are never the same|bodies fall often and visibly|top view, serious death scene|S in engines, M alone|ten falls: no flying, no shaking
+Juice|feel|*|pleasure in doing nothing important|the main action works and is dull|the main action does not work yet|S|same action with and without, shown blind
+Layered feedback (sound, picture, touch)|feel|*|one is sure that it happened|for the three commonest actions|for everything: then nothing stands out|S|first change of picture and of sound after the press
+Rumble|feel|asv|weight in the hand|gamepad players|keyboard, phone in the browser|S|nothing hidden behind it
+Adaptive triggers|feel|sv|resistance in the finger|console release|elsewhere|M|works without them
+Aim assist|feel|s|a gamepad can hit|gamepad shooters|mouse, contests between mouse and pad without a choice|M|hit rate of a clumsy bot, no pull off the wanted target
+Dead zones and response curves|feel|sv|the stick is calm in the middle and quick at the edge|gamepad|no sticks|S|value over stick position
+Sensitivity|feel|s|everybody's own hand|the view is turned by hand|never leave it out of a shooter|S|degrees per count, same at every frame rate
+Telegraphing|feel|ash|danger can be read and answered|something can hurt the player|the scare is the point|S|time between sign and blow, at least 0.4 s
+Weight|feel|av|heavy things feel heavy|the player lifts, drives, hits|menus|M|start slow, stop slow, low sound, little shake
+Momentum kept|feel|av|skill gives speed|movement is the fun|stealth, puzzles|M|speed before and after a landing
+Core loop|motivation|*|a reason for the next minute|always, before anything else|never|M|say it in one sentence with three verbs
+Meta loop|motivation|tbr|a reason for tomorrow|played over days|one sitting of ten minutes|M|what changed between two evenings
+Flow|motivation|*|time passes unnoticed|skill games|stories live from contrast|M|share of tries that succeed, about 50 to 80 percent
+Emergence|motivation|rbs|stories nobody wrote|few systems that touch each other|a tight story|L|two things meet that were never tested together
+Systemic design|motivation|bstr|fire burns wood everywhere|the player experiments|ten minutes of play|L|rule holds for every object with that mark
+Affordance|motivation|*|things look like what one can do with them|always|never|S|a fresh player's first click
+Signifiers|motivation|*|a mark says: here|affordance is not enough|the search is the game|S|time until the first right action
+Secrets|motivation|act|curiosity pays|there is a world to walk through|menus, short contests|S|one in the first five minutes
+Variable reward|motivation|abt|surprise|loot, cards|real money; people who cannot stop|S|no purchase, no trap
+Inner and outer motivation|motivation|*|one plays for the thing itself|choosing between a better action and a better prize|never confuse them|S|remove the points: is it still played
+Mastery curve|motivation|asrv|one gets better and notices it|played more than an hour|short stories|M|same level by a beginner and after ten rounds
+Difficulty curve|motivation|*|neither bored nor stuck|anything can be lost|pure story|M|tries per level by three bots, then by people
+Catch-up (rubber band)|motivation|vr|the race stays open|parties, children|the player can see it; contests|S|leader's lead over time
+Risk and reward|motivation|*|a pulse before the choice|there is something to lose|calm games|S|both options are taken by somebody
+Meaningful choice|motivation|trbp|a decision one remembers|options differ in result and not in number|decoration|M|each option picked at least one time in five
+Player agency|motivation|trb|it was my doing|always a little|a ride on rails, if it is short and honest|M|what would differ if somebody else had played
+Player expression|motivation|tbc|my own house, my own coat|people show it to others|ten minutes of play|M|two players, two pictures
+Toybox|motivation|bc|fun without a goal|physics, building, water|strict puzzles|M|five minutes without a task
+Environmental storytelling|motivation|thc|the room tells it|one walks through places|text can say it shorter|S per place|a stranger tells what happened here
+Ambient life|motivation|cthr|the place goes on without me|a place one stays in|arena, puzzle board|M|a minute without input is not still
+Density of points of interest|motivation|ct|something every half minute of walking|open world|corridors|M|seconds between two finds on five random walks
+Landmarks|motivation|ctsv|one knows where one is|space larger than a screen|single rooms|S|from any place one is visible
+Golden path|motivation|tas|nobody misses the main thing|there is a story to be met|free building|S|a player who follows only the obvious arrives
+Breadcrumbs|motivation|tasc|the way pulls|large or dark places|open choice is the point|S|light, coins, sound lead on; remove the arrow and see
+First minutes|motivation|*|in the game before one can doubt|always|never|M|fresh player: first own action within 20 s, first success within 2 min
+Teach by doing|motivation|*|one learns by hand|always before a text box|complex tools need a page as well|S|remove the text: who still gets through
+Interface inside the world|motivation|hsv|the watch on the arm shows the time|immersion counts and there is little to show|numbers must be compared quickly|M|readable from the seat, in the dark
+Social presence|motivation|mc|others were here|traces of others are the charm|protection of children cannot be promised|L|works when nobody is online
+Collections|motivation|cbt|one more, then sleep|there is much to find and it is nice to look at|short games|S|each piece is a pleasure alone
+Day and night routine|motivation|cbt|the world has hours|one stays for days|levels of five minutes|M|same place at four hours, four moods
+Photo mode|motivation|cvt3|players make the advertisement|the look is the strength|weak pictures|S|any key hides everything
+Replayability|motivation|rpsv|again, differently|short rounds|a story with one ending|M|second round differs in the first two minutes
+Perceived latency|response|*|it feels immediate|always|never|S|first changed frame after the press, under 0.1 s
+Optimistic interface|response|bm|the button acts before the server says yes|servers, long saves|money, irreversible things|S|what happens when the answer is no
+Graceful degradation|response|*|weak machine, plainer picture, same game|unknown computers|one known machine|M|run it without a graphics card
+Progressive enhancement|response|*|the plain version comes first|web|own console|M|switch every extra off: still a game
+Placeholders while loading|response|*|the place is there, the detail follows|loading over 0.3 s|instant|S|no jump when it arrives
+Debounce and throttle|response|*|a double click does not buy twice|buttons, searches, resizing|continuous control|S|click ten times quickly
+Prefetching|response|*|no waiting at the door|next place is known|memory is short|M|first visit as quick as the second
+Hidden loading|response|t3sc|a lift, a bend, a fade|large places|loading is short|M|nobody asks why the lift is slow
+Progressive disclosure|interface|*|only what is needed now|more than seven things to do|expert tools need all at once|S|count of things on the first screen
+Information scent|interface|*|one guesses rightly where a menu leads|menus with levels|one screen|S|five questions: where would you click
+Visual hierarchy|interface|*|the eye lands on the right thing|always|never|S|blur the picture: what is still seen
+Gestalt (nearness, likeness)|interface|*|things that belong together look so|panels, cards|never harmful|S|cover the lines: are groups still clear
+Fitts's law|interface|rbp|big and near is quick|things clicked often or under time|one press a minute|S|size and distance of the ten commonest targets
+Hick's law|interface|*|fewer choices, quicker choice|choosing under time|browsing|S|options at the busiest moment
+Recognise, not recall|interface|*|nobody learns by heart|keys, recipes, clues|a memory game|S|play after a week's pause
+Consistency|interface|*|same colour, same meaning|always|a joke or a break in the story|S|list of colours and keys with their meanings
+Mental model|interface|*|it works as one thought|rules are unusual|never|M|a fresh player explains the rule back
+Wayfinding|interface|tsc3|one does not get lost|space over two screens|small levels|M|walk from A to B without the map
+Map or compass|interface|tsrvc|overview|several goals far apart|short or guided ways: it draws the eye from the world|M|share of time spent looking at it
+Markers|interface|tsr|where to|goals out of sight|search is the fun|S|switch off: how many are lost
+Prompts in context|interface|*|the key appears where it works|several uses for one key|always visible help is enough|S|only one at a time
+Focus and controller navigation|interface|*|everything without a mouse|gamepad, keyboard only|mouse-only by decision|M|do everything with four arrows and two keys
+Legibility|interface|*|text can be read from the seat|always|never|S|contrast 4.5 to 1 or more, on the brightest and darkest place
+Safe area|interface|*|nothing is cut off|television, phone with a notch|window on a desk|S|picture with a 5 percent border
+Accessibility|interface|*|more people can play|always: remapping, subtitles, no colour alone, less motion|never|S to M|play with one of them switched on
+Localisation|interface|t|own language|others will read it|private game|M|the longest language still fits
+Client-side prediction|network|m|my own steps are immediate in spite of the line|action over the internet|turns, slow strategy|L|play with 150 ms of delay
+Server reconciliation|network|m|wrong guesses are corrected softly|together with prediction|without prediction|L|size and number of corrections
+Rubber-banding (network)|network|m|the fault: one is pulled back|a sign to look for|never wanted|-|corrections above a body's width
+Entity interpolation|network|m|others glide although data comes 20 times a second|moving others|turns|M|others at 10 packets a second
+Dead reckoning|network|mv|vehicles go on when a packet is missing|steady movement|quick turns: it overshoots|M|10 percent loss
+Lag compensation|network|ms|what I aimed at was hit|instant shots|slow projectiles; the one behind cover complains|L|both sides filmed at 100 ms
+Rollback netcode|network|ma|a duel feels local|two to four players, rules can be repeated exactly|large worlds|X|same inputs, same state; frames taken back
+Authoritative server|network|m|cheating is hard, one truth|strangers play against each other|friends on one table; it costs money every month|L|a client that lies
+Tick rate|network|ms|finer truth|quick shooters 30 to 128, slow games 10|more than the game can use|S|bytes and processor time per player
+Delta compression of snapshots|network|m|less data|many objects|two players|M|bytes a second, joining late
+Interest management|network|m|only what is near is sent|large worlds, many players, also against looking through walls|small arena|L|bytes with everybody in one place
+Jitter buffer|network|m|smooth in spite of uneven arrival|voice, movement|turns|S|delay it adds
+Clock synchronisation|network|m|same moment for all|actions with a time|turns|S|difference after ten minutes
+Input to photon latency|network|s|the whole way from finger to light|contests, rhythm, virtual reality|calm games|M|frames between press and change
+Bandwidth budget|network|m|works on a phone line|internet play|same room|S|bytes a second at the worst moment
+Cheat resistance|network|m|fair|ranking lists, strangers, money|friends|L|what can a changed client do
+Races, deadlock, livelock, starvation (liveness)|correctness|mb|nothing hangs or doubles|threads, servers, queues, saves|one thread, one player|M|thousands of runs in random order
+Idempotency, atomicity|correctness|mb|a purchase or a save happens once or not at all|saves, shops, servers|state that is never kept|S|cut the power in the middle
+Eventual consistency, linearizability, serializability|correctness|m|which truth, and when|several servers, trading|one server|L|two people take the last item
+Determinism|correctness|mrp|same input, same match|replays, step-in-step strategy, tests, daily puzzles|physics of an engine that does not promise it|M|two runs, same check sum at the end
+Fixed timestep|correctness|asvr|same game at 30 and 240 frames|anything with physics or fights|cards, text|S|same path at 30, 60, 144
+Floating-point determinism|correctness|mr|same on every machine|step-in-step across machines|one machine|L|check sums from two kinds of computers
+Origin shifting|correctness|v|no trembling far from the centre|worlds over about 5 km, space|smaller|M|stand 20 km out and look at the hands
+Invariants|correctness|*|what must always be true, checked while playing|money, inventories, puzzles|nothing is at stake|S|a check at every step in tests
+Vacuously true|correctness|*|the test that passes because nothing was there|reading any test result|never|S|let the test print how many cases it saw
+Fuzzing|correctness|*|random input finds crashes|menus, saves, parsers, physics|a film|S|an hour of random keys
+Property-based testing|correctness|rpb|a rule holds for thousands of random cases|generators, balance, geometry|unique scenes|S|it prints the smallest failing case
+Golden pictures and values|correctness|*|a change cannot hide|look or numbers are settled|while still searching|S|change one value on purpose: does it shout
+Regression gate|correctness|*|yesterday's repair stays|more than a day of work or more than one maker|one hour|S|break it on purpose
+Frame budget|performance|*|smooth|real time: 16.7 ms, or 8 at 120|menus, cards|S|time per part, at the worst place
+Frame pacing|performance|*|even steps feel smoother than more frames|movement across the screen|still pictures|S|difference between neighbouring frames
+Percentiles (p99, 1 percent low)|performance|*|the bad moments count|always instead of the average|never|S|p99 beside the median
+Hitches|performance|*|no jerk at the first explosion|new things appear while playing|all is loaded|M|worst frame in five minutes
+CPU-bound or GPU-bound|performance|*|the right half gets repaired|before any optimisation|it is fast enough|S|halve the resolution: quicker or not
+Fill rate and overdraw|performance|*|smoke and glass without a slide show|many see-through layers, phones, large screens|solid things|S|the camera inside the smoke
+Draw calls and state changes|performance|r3b|many things at once|over some thousand objects|small scenes|M|count per frame
+Instancing and batching|performance|r3bc|a forest for the price of a tree|the same thing often|all different|S|10,000 copies
+GPU-driven rendering, indirect draws|performance|3|millions of parts|own renderer, and the parts are what limits it|the engine does it already|X|-
+LOD (level of detail)|performance|3|far things cost little|open views|rooms|S in engines, M alone|the switch is not seen
+HLOD, impostors|performance|3|cities and forests far away|kilometres of view|less|L|fly towards them
+Culling|performance|3|unseen things cost nothing|more is behind the wall than before it|one arena|S|count drawn when facing a wall
+Hierarchical Z-buffer|performance|3|hidden things found by the graphics card|own engine with dense scenes|engines have it|L|-
+Streaming|performance|3ct|a world without loading screens|it does not fit into memory|it fits|L|run through at top speed
+Compressed textures and meshes|performance|*|loads quicker, fits|over about 100 MB, phones, web|small games|S|size before and after, look at gradients
+Shader precompiling|performance|3|no jerk at first sight|many materials, PC release|few shaders|M|first explosion in a fresh start
+Shader variants|performance|3|build and loading time stay sane|materials with many switches|few|M|how many are built
+Register pressure, occupancy, async compute|performance|3|the last tenth on the graphics card|the machine is known and everything simpler is done|before that|X|-
+Spreading work over frames|performance|rb|a thousand units think without a jerk|heavy thinking that may wait 0.2 s|answers to the hand|S|worst frame
+Jobs and threads|performance|rb|more units|measured lack of processor time|below 5 ms of it|L|speed with 1, 2, 4 threads
+Data-oriented layout|performance|rb|ten times more simple things|tens of thousands of the same kind|a hundred|M|time per thousand
+Pools, no allocation per frame|performance|*|no regular jerk|bullets, particles, C sharp and JavaScript|few objects|S|memory over five minutes
+Dynamic resolution and upscaling|performance|3|the frame rate holds|graphics card is the limit|pixel art, text in the picture|S in engines|text stays sharp
+Variable rate shading|performance|3|saves where nobody looks|virtual reality, consoles|elsewhere|L|-
+Profiling, GPU timers|performance|*|one repairs what is slow|before every repair|never guess instead|S|named parts add up to the frame
+Thermal throttling|performance|*|the tenth minute is like the first|phones, laptops|desk computers|S|frame time over ten minutes
+PBR (physically based rendering)|light|3|materials hold in every light|many materials, changing light|flat, painted or toon looks|S in engines, M alone|a grey and a chrome ball in three lights
+Linear colour space|light|3|light adds up correctly, no dirty edges|any light calculation|pure pixel art|S|half-bright grey: 188 of 255
+HDR rendering|light|3|lamps are brighter than paper|bloom, sun, night|flat looks|S|values above 1 survive until tone mapping
+Global illumination (one bounce or several)|light|3|the red wall colours the floor|rooms, mood, still light: bake it|top view, unlit, quick games|S baked, L live|shadow sides are coloured and not grey
+Ways to live global illumination (probes, DDGI, surfels, voxels, screen space, ReSTIR, radiance cache)|light|3|light that changes and still bounces|doors, day and night, destruction in a big engine: switch it on there|own engine, web: fake it with two coloured fill lights|X alone, S in Unreal|move the sun in five seconds: lag, flicker, light leaks
+Path tracing and its craft (importance sampling, next-event estimation, Russian roulette)|light|3|a reference picture, a film|to compare your cheap light with the truth|as the game's picture on ordinary machines|L|same scene, both ways, side by side
+Hardware ray tracing (BVH, BLAS, TLAS)|light|3|exact mirrors and shadows|engine offers a switch, strong machine|the game must run anywhere|S as a switch, X alone|cost in ms, and can a stranger see it
+Light probes|light|3|moving figures fit into a baked room|baked light with moving things|no baked light|S in engines|walk from sun to shade
+Reflection probes, image-based lighting|light|3|metal and wet things look like themselves|shiny materials|all is matt|S|chrome ball looks like the place
+Area lights|light|3|soft light from windows and signs|close faces, showrooms|far, quick|M|highlight has the shape of the lamp
+IES profiles|light|3|a lamp on a wall as in life|architecture|games otherwise|S in engines|-
+Clustered light|light|3|hundreds of lamps|a city at night, own engine|under ten lights|L|cost with 10 and 200
+Emissive surfaces|light|*|things that glow|night, screens, magic|daylight without bloom|S|does it light its surroundings, or only itself
+Caustics|light|3c|dancing light under water|shallow water one looks into|water seen from far|S as a moving pattern|only under water, fades with depth
+Real sun and sky values|light|3cv|noon and dusk with one setting|open country, simulation|stylised light set by hand|M|exposure follows
+Cascaded shadow maps|shadow|3|sharp near, present far|sun over a wide view|rooms|S in engines, M alone|walk: do borders crawl
+Virtual shadow maps|shadow|3|fine shadows everywhere|Unreal with fine geometry|other engines|S there|cost when leaves move
+Ray-traced shadows|shadow|3|soft with distance, no tricks|strong machines|wide audience|S as a switch|-
+Soft shadows (PCF, PCSS)|shadow|3|edges like in life|sun, close view|hard toon looks|S|near the foot sharp, far soft
+Contact shadows|shadow|3|small things stand on the table|close camera|far view|S|cup on a table: a gap or not
+Shadow bias|shadow|3|no stripes, no floating feet|always with shadow maps|baked shadows|S|flat light on a plane; a thin box on the ground
+Ambient occlusion|shadow|3|corners have depth, things touch|matt scenes, daylight, grey models|strong toon looks; as thick black lines|S in engines, M alone|on and off: dirt or depth
+Specular occlusion, bent normals|shadow|3|no shine from inside a crack|close, shiny, dark corners|elsewhere|M|the inside of a mouth, a barrel
+Capsule shadows|shadow|3|soft shade under figures in baked light|figures in shade|sunlit|M|figure in the shadow of a house
+Procedural noise|material|3|grain and age without picture files|surfaces look like plastic|flat styles|S|does it swim when the camera moves
+Normal mapping|material|3|grooves without geometry|close surfaces, light from the side|unlit or far|S|turn the light: grooves follow
+Roughness and metalness|material|3|wet, dry, polished, worn|one light and different things|one matt style|S|a value picture in grey: is there contrast in it
+Fresnel|material|3|edges shine a little, water mirrors far off|water, glass, varnish; as rim light for figures|on everything, thickly: soap|S|4 percent looking down, all at the edge
+BRDF, GGX, multi-scatter|material|3|believable shine|own renderer|the engine has it|M alone|rough metal does not get dark
+Clear coat|material|3v|car paint|vehicles, varnish|else|S in engines|two highlights
+Sheen|material|3|velvet, cloth|close clothes|far|S in engines|edge of a sleeve
+Anisotropy|material|3|brushed metal, hair|close metal or hair|far|S in engines|highlight is a line
+Subsurface scattering|material|3|skin, wax, milk are not chalk|close faces, candles|figures under 200 pixels|S in engines, M alone|ear against the light
+Translucency|material|3|leaves and lampshades glow|sun behind plants, paper lamps|night without lamps|S|light behind the leaf
+Thin-film interference|material|3|soap bubbles, oil on water|it is the star of the scene|else|S|colours move with the view
+Parallax occlusion mapping|material|3|deep joints in a wall|flat walls close by|edges against the sky; phones|M|look along the wall
+Displacement, tessellation|material|3|real relief on the outline|ground, close rock|far, web|M|outline against the sky
+Detail maps|material|3|sharp up close|first person|far camera|S|nose at the wall
+Triplanar mapping|material|3|no stretched rock|terrain, models from code|clean unwrapped models|S|steep cliff
+Anti-tiling|material|3|no carpet pattern on the hill|large ground seen from above|small floors|S|picture from the hilltop
+Decals|material|3s|bullet holes, dirt, signs, traces|the player changes the world; rooms too clean|top view far away|S in engines|on edges and moving things
+Weathering and wear|material|3|things have a past|metal, stone, story|new and toy-like|M|edges light, corners dark
+Wetness and puddles|material|3|after the rain|night, streets, mood|dry country|S|darker, smoother, only on flat places
+Snow and dust|material|3|the weather lies on top|seasons|else|S|only on upward faces
+Texel density|material|3|nothing is sharper than its neighbour|many models from several hands|stylised flat colour|S|chequer texture on all
+Virtual texturing|material|3|huge ground|big engine|else|X|-
+Scanned materials|material|3|real stone|realism with licence and budget|own style|M|licence noted; same light in all
+Material layers|material|3|rust over paint over steel|vehicles, armour|small|M|-
+Bevelled edges|geometry|3|edges catch light, nothing is paper|any hard model near the camera|far|S|highlight on every edge
+Silhouette|geometry|*|known by its outline|figures, units, enemies|never harmful|S|fill it black at real size
+Screen-space reflections (sharp and glossy)|reflection|3|floors mirror what is on the screen|wet floors, polished halls|mirrors: what is off the screen is missing|S in engines|look down: does the reflection vanish
+Planar reflections|reflection|3|a true mirror for one flat water|calm lake, one mirror|many heights; costs a second picture|S to M|waterline fits
+Ray-traced and mixed reflections|reflection|3|right everywhere|strong machines|wide audience|S as a switch|-
+Atmospheric scattering|air|3vc|blue noon, red evening by itself|open sky, flight|rooms|M alone, S in engines|sun at 60, 10, 2 degrees
+Aerial perspective|air|3vcr|far hills are blue and pale|any wide view: the cheapest depth there is|rooms|S|three hills, three values
+Volumetric fog, light shafts (god rays, froxels, participating media)|air|3ht|air one can see|mood, night, dust, forest|clear, quick, readable games|S in engines, M alone|flicker when moving; cost
+Height fog|air|3|valleys fill|landscape, morning|rooms|S|stand above and in it
+Volumetric clouds|air|3v|fly through them|flight|everybody who looks up twice|L alone, S in Unreal|cost; edge to the ground
+Rain|air|*|weather and sound|mood, grip on the road|without wet ground and sound it is only lines|M|splash, ring, sound, darker ground
+FFT ocean|water|3v|open sea|ships, flight over water|pool, pond: a few waves do|L alone, S as plugin|pattern from above
+Foam and shore|water|*|water meets land|any beach, river, ship|deep night|M|line moves, is not even
+Absorption and refraction (underwater scattering)|water|3c|shallow is turquoise, deep is dark|clear water one looks into|murky, far|S|a stone at 0.2, 1 and 5 m
+Tone mapping (ACES, AgX)|camera|3|bright things keep colour, dark ones detail|HDR is on|flat colours must stay exact|S|a lamp, a white wall, a black coat together
+Exposure, eye adaptation|camera|3|from cave to sun|both in one game|one light mood: fix it by hand|S|time to adapt, no pumping
+Colour grading|camera|*|one mood, one hand|at the end, or per chapter|instead of repairing the light|S|skin and important colours stay readable
+White balance|camera|3|evening is warm on purpose|mixed light|stylised|S|a grey card
+Physical camera values|camera|3|photographers feel at home|photo mode, film look|else|S|-
+Depth of field|camera|3t|look here|talks, menus, small toy worlds|while playing: the eye wants to choose|S|hair and edges do not smear
+Motion blur|camera|3v|speed|racing, 30 frames|quick aiming; offer a switch|S|objects stay readable
+Bloom|camera|*|light is brighter than the screen|lamps, sun, magic, neon|as fog over everything|S|only values above white glow
+Lens flare, chromatic aberration, distortion, film grain, halation, vignette|camera|3|a camera was here|found footage, one film-like style: one or two, faintly|as a cure for a plain picture|S|a stranger does not notice, but misses it
+Anti-aliasing (MSAA, FXAA, SMAA, TAA; image and temporal stability)|image|3|calm edges|always one of them|pixel art|S|thin wire, moving slowly
+Temporal upscaling|image|3|more frames|heavy scenes|text, pixel art, quick small things|S in engines|trails behind small things
+Ghosting, disocclusion, motion vectors|image|3|the faults of temporal methods|when TAA or upscaling is on|-|M|bird before a bright sky
+Denoising|image|3|few rays look like many|ray tracing|without it|X|-
+Specular aliasing, mip maps, anisotropic filtering|image|3|no glitter, no blur on roads|textures at flat angles|pixel art without mips|S|fly along a street
+Dithering, blue noise|image|*|no bands in the evening sky|dark gradients, fog|bright flat art|S|dark gradient, contrast raised
+Virtual geometry, meshlets, mesh shaders|geometry|3|endless detail|Unreal with scanned models|else|S there, X alone|-
+Alpha test, blend, alpha to coverage|geometry|3|clean leaves and glass|plants, fences, smoke|-|S|tree against the sky, sorted glass
+Order-independent transparency|geometry|3|many glasses right|glass is the subject|else: sort|L|-
+Hair and fur strands|geometry|3|close portrait|film-like faces|far, stylised|L|cost
+Cloth simulation|geometry|3|coats and flags live|one hero piece, flags|crowds: a sine wave does|M|wind, fast turn, no holes
+Skinning and blend shapes|geometry|3|bodies and faces move|figures|stiff toys|M|shoulder up, elbow bent
+Foliage light and wind|nature|3cv|a forest breathes|plants near the camera|bare places|S|trunk slow, leaf quick, not all in step
+Grass blades|nature|3c|a meadow to walk in|it is the stage|far view, weak machines|M|bends round feet, fades far off
+Scattering and biome rules|nature|3bc|nature looks unplanned|large ground|single garden: place by hand|M|slope, water and light decide; no rows
+Tree growth models|nature|3|own trees|trees are the theme|buy or draw five|L|-
+Leaf litter, blending into the ground|nature|3|nothing looks put down|close ground|far|S|foot of each tree and rock
+Erosion, rivers|nature|3|mountains look old|generated land seen from above|flat levels|M|water flows downhill everywhere
+Spatial sound|audio|*|I hear where|3D, horror, shooters|cards|S in engines|eyes shut: left, right, near
+Occlusion of sound|audio|3hs|the wall is between us|enemies behind walls|open places|M|same sound with a door open and shut
+Reverb zones|audio|3ht|the cellar sounds like a cellar|different rooms|one place|S|clap in each room
+Doppler|audio|v|it flies past|fast vehicles|slow|S|no jumps in pitch
+Ambience beds|audio|*|the place breathes|always: the cheapest way to be somewhere|never|S|switch the music off: is it still a place
+Varied sounds|audio|*|the hundredth step is not a machine gun|anything heard over ten times|signals that must be the same|S|pitch by 5 percent, three takes
+Adaptive music|audio|*|the music knows|tension rises and falls|short games: one good piece|M|change falls on the bar
+Priority and voice limit, audio LOD|audio|srb|the warning is heard in the battle|over 20 sounds at once|quiet games|S|fifty shots and one warning
+Kill switches|production|*|a bad part can be turned off without it|live games, shared work, comparisons|one hour alone|S|start with each off
+A and B pictures|production|*|one sees what a change did|every change of look|never|S|same camera, same second
+Blind review|production|*|no kindness|you made it yourself|facts one can count|S|the judge does not know which
+Reference matching|production|*|a target one can hold against it|any look worth copying|pure play tests|S|side by side at the same size
+Look development|production|3|the first corner is finished before the world is|more than one place|one screen|M|one corner good enough for the box
+Telemetry and heat maps|production|*|where people die, stop, leave|many players, with their consent|you can watch the five players|M|ask first which decision it will change
+Playtests|production|*|the truth|always, early, with people|never|S|say nothing, write down
+Crash reports|production|*|faults one never saw|others play it|only you|M|crash it on purpose
+Bisecting|production|*|which change broke it|history in small steps|-|S|works with the test from before
+Visual regression test|production|*|nobody broke the other room|many places, many makers|one scene|M|a threshold that ignores noise
+Live tuning|production|*|a value is found by hand in a minute|feel, balance, light|numbers one can calculate|S|slider, then written back to the file
+Grey box|production|*|the place is tried before it is beautiful|levels, movement|pure picture|S|played through in grey
+Vertical slice, first playable|production|*|the smallest whole|any project over a day|one hour: the game itself|M|title to end, by a stranger
+Particle system|effect|*|sparks, dust, smoke, magic|something hits, burns, lands|as decoration everywhere|S in engines|counts, lifetime, no hard edges in the ground
+Flipbook smoke and fire|effect|3s|thick smoke for little|explosions, fires|clean styles|S|frames blend, light from the side
+Trails and tracers|effect|sv|the way of the shot can be seen|quick things|slow|S|no gaps at low frame rate
+Explosion in layers|effect|srv|flash, fire, smoke, sparks, debris, wave, scorch, sound, each at its own time|shooting, vehicles|calm games|M|strip of 0, 40, 120, 400, 1500 ms
+Destruction|effect|srv3|the wall is gone|it changes the play|only for show in a short game|M prepared or with kits/break, X free|the path-finding knows it
+Load and collapse (support graph)|physics|srv3|supports go, the house groans, sags and falls as one part|a building coming down is what people retell|small crates and walls: prepared pieces|M with kits/break, L alone|untouched it stands for a minute; one pillar gone it stands; a third gone it falls
+Fluid simulation|effect|*|real water, honey, smoke|it is the toy itself|a shader looks like it|L|volume stays, cost
+Swept collision|physics|asv|fast shots do not pass through|speed times step is larger than the thing|slow|S|1,500 m/s against 2 cm
+Penetration and ricochet|physics|sv|armour and walls matter|tanks, tactical shooters|quick arcade: hit points|M|a table of angle and thickness; the player is told why
+Ballistic drop and drag|physics|sv|far shots are a skill|distances over 200 m|rooms: instant hit|S|range tables, a sight that agrees
+Raycast suspension, tyre curve|physics|v|the car sits on the road|driving is the game|a boat trip on rails|M|step of 10 cm, braking way, slide and catch
+Buoyancy|physics|v|ships roll|boats, floating crates|water as a border|S|level after five seconds
+Rigid bodies, joints, sleeping|physics|*|crates, ropes, doors|things are pushed|everything on rails|S in engines, L alone|stack of five stands still
+Verlet rope and cloth|physics|*|ropes, flags, bridges|one or two in view|crowds|S|does not stretch under load
+Flow fields|physics|r|hundreds find the way|many to one goal|a few: A star|M|forty through a gap
+Steering and avoidance|physics|rsc|crowds flow|groups|grid moves|M|two groups through each other
+Blockout in grey|model|3|the shape is right before anything is painted|every model and place|never|S|four sides and game size, one grey: is it recognised
+Baking materials into pictures|model|3|wear, dirt and grain arrive in the game|materials are made of nodes|flat colours, trim sheets|S|open the exported file again
+Texture atlas, trim sheet|model|3|many parts, one material|props; kits of houses|one big surface: repeat a picture instead|M|draw calls before and after
+Seamless surfaces in metres|model|3|walls and ground of any size stay sharp|places|hero props|S|a wall of 10 m: where does the eye find the repeat
+Baked rounded edges (normal map)|model|3|edges catch light without triangles|everything hard|outline is seen from close by: real bevel|S|light from the side
+Kit of parts in fixed steps|model|3 b|a second street costs an hour|towns, dungeons, ships|one unique building|M|build a second house from it
+Melted formulas (signed distance, smooth union)|model|3|soft bodies without a sculptor|animals, stylised figures, fruit|realistic people|M|no seam where leg meets body
+Removing unseen triangles|model|3|the budget goes where it is seen|props with a fixed limit|things that open or break|S|count before and after, same pictures
+Shade in the points (vertex colours)|model|3|things stand on each other, no picture needed|places, simple machines|few points on large faces: cut them first|S|corner of a room in flat light
+Skeleton and weights|model|3|figures bend where they should|living things|machines: separate objects|M|arms up, a step, head turned: look at armpit and hip
+Foot planting|model|3|feet do not slide|walking seen from close by|top view, tiny figures|S|speed of the standing foot is the speed of the figure
+Several levels of detail|model|3|crowds and distance stay quick|hundreds of figures, wide views|few objects|S in engines|switch by hand: does one see it
+Instancing|model|3|a thousand trees for the price of one call|the same mesh many times|each is different|S|draw calls
+Scanned base (head, body)|model|3|a face passes for a photo|people seen from close by, cutscenes|stylised games, crowds from far|M with kits/real, X alone|mix two scans, nobody real; close-up of the eyes
+Light under the skin (subsurface)|material|3|ears and nose glow, skin is not plastic|people, wax, leaves|metal, far away|S in engines|red reaches 1.7 mm: more looks like wax
+Strand hair and hair cards|model|3|single hairs against the light|heads from close by|top view, helmets|M strands for film, L cards live|skin below nearly as dark as the hair
+Photographed surfaces (PBR scans)|material|3|wood, leather, plaster look real at once|realistic scenes|drawn styles|S, ask before the download|laid on by the metre, height included
+Panorama light (HDRI)|light|3|things mirror a real room|realistic pictures, portraits|night with few lamps|S|one strong lamp with shadow added
+Rack focus|camera|3|the eye is led from one thing to the next|cutscenes|while the player steers|S|one thought for each shot
+Animatic (the film as boxes)|camera|t3|the story is told before anything is built|any scene of more than two shots|one shot, no cut|S with kits/film|somebody who does not know the story retells it
+Line of action (180 degrees)|camera|3t|left stays left, one knows who looks at whom|two people talk, chases, two armies|the side is changed on purpose, shown in the move|S|film/plan.py, or lay all cameras on one floor plan
+30-degree rule|camera|3t|cuts without a hiccup|two shots of the same subject follow each other|a jump cut is the style|S|last picture beside the next first one
+Eyeline match|camera|t3|people really look at each other|every dialogue|looking away is the point|S|cover the mouths: does one still see who is meant
+Shot and reaction, voice across the cut (J and L cut)|camera|t3|one feels what the words do to the other|dialogue with something at stake|a single spoken order|S|play it without the sound of one line
+Hand-held camera from noise|camera|3|somebody was there with a camera|close to people, tension|calm grandeur, menus, players who get sick|S|no beat can be counted in the movement
+Establishing shot|camera|t3|the player knows where they are|a new place or time of day|the place has just been played through|S|ask after two seconds: where are we

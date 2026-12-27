@@ -1,0 +1,12 @@
+# blender -b --python old_man.py -- NAME [quick]   : weathered old man in hard sun
+import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); W=os.environ.get('REAL_HOME',HERE).replace('\\','/').rstrip('/')+'/'; sys.path.insert(0,HERE); os.makedirs(W+'out',exist_ok=True)
+from real import *
+bpy.ops.wm.read_factory_settings(use_empty=True); a=sys.argv[sys.argv.index('--')+1:]; tag=a[0]; quick=len(a)>1
+t0=time.time(); p=Real(W+'scan.npz',man=1,seed=11,asym=1.1); p.shape((.050,-.110,-.040),(.022,.04,.024),(-.0045,.004,-.001)); p.shape((.060,-.10,.012),(.018,.04,.02),(-.004,.002,0)); p.shape((0,-.165,-.026),(.013,.03,.022),(0,-.0045,-.003)); p.shape((.012,-.155,-.036),(.009,.02,.010),(.0022,0,0)); p.shape((.040,-.12,-.085),(.018,.04,.016),(.001,-.001,-.0045)); p.shape((.075,-.03,-.03),(.02,.05,.04),(.004,.003,-.002)); p.shape((.032,-.135,.0085),(.016,.02,.004),(0,-.0012,-.0022))
+p.wrinkles(1.1); p.recede=1.; p.skin(under=.35,hair=(.20,.17,.15),tone=(.44,.250,.165),red=1.3,age=1.,freckles=.25,spots=1.,stubble=.5,oily=.7,lips=.35,sss=.0015,pores=1.35); p.eyes(iris=(.060,.085,.10),inner=(.10,.075,.05),look=(-8,1),pupil=.0011); g=p.hairmat('grey',melanin=.80,red=.12,grey=.62,rough=.34); p.lashes(p.hairmat('lash',melanin=.7),up=90,low=40,long=.0055); p.tears(); p.brows(p.hairmat('b',melanin=.8,red=.15,grey=.35),thick=1.4,n=900)
+sc=p.scalp(recede=1.); p.grow('hair',sc*(1+.8*(p.R[:,2]<.05)),62000,lambda R:.016+.030*ease(R[:,2],-.05,.07),lambda R:np.stack([np.sign(R[:,0])*.55,.8+0*R[:,0],-.1-.7*(1-ease(R[:,2],.0,.085))],1),g,rad=.000042,lift=.22,bend=1.1,clump=.7,clumps=900,messy=.20,curl=.0016,pts=9)
+bd=p.beard; p.grow('beard',bd,72000,lambda R:.016+.040*ease(-R[:,2],.055,.115),lambda R:np.stack([R[:,0]*3.5,-.55+0*R[:,0],-1+0*R[:,0]],1),g,rad=.000048,lift=.42,bend=.75,clump=.66,clumps=900,messy=.24,curl=.0032,pts=10,drop=.5)
+wool=photo_mat('wool',W+'dl','knitted_fleece',metres=.15,bump=.0022,tint=(.075,.105,.16),sheen=.25); sweater(p,wool)
+light(W+'dl/st_fagans_interior_2k.hdr',.30,turn=150,sun=(-52,38,5.2,(1,.90,.76)))
+c=camera((0,-.06,-.022),1.12,-18,-.02,lens=100,fstop=6.3,size=(720,860) if quick else (1080,1290),samples=80 if quick else 260); c.data.dof.focus_distance=1.12-.085; print('built',round(time.time()-t0,1)); render(W+f'out/{tag}_studio.png')
+c.location=Vector((-.16,-.45,.0)); c.rotation_euler=(Vector((-.010,-.12,-.010))-c.location).to_track_quat('-Z','Y').to_euler(); c.data.lens=95; c.data.dof.focus_distance=.35; c.data.dof.aperture_fstop=11; render(W+f'out/{tag}_eyes.png')

@@ -1,0 +1,6 @@
+{"body": [], "drop": ["sweater", "pants", "shoes", "fedora"],
+ "jumper": {"hem": 0.93, "color": [0.55, 0.50, 0.40]},
+ "coat": {"hem": 0.62, "fit": 0.018, "color": [0.17, 0.22, 0.19], "cloth": "oilskin", "folds": 1.0},
+ "trousers": {"color": [0.20, 0.20, 0.23], "cloth": "twill"},
+ "boots": {"height": 0.40, "color": [0.20, 0.20, 0.21]},
+ "cap": {"color": [0.16, 0.20, 0.27]}}

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>sound_kit.js: measured</title>
+<style>body{background:#16181b;color:#d9dde2;font:13px/1.45 system-ui,sans-serif;margin:18px}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:2px 9px;text-align:right;border-bottom:1px solid #2a2e33}td:first-child,th:first-child{text-align:left}th{color:#8fa3b5;font-weight:600}.bad{color:#ff8d7a}.ok{color:#8fd19a}h2{font-size:15px;margin:22px 0 6px}pre{white-space:pre-wrap}</style></head>
+<body><h1 style="font-size:18px">sound_kit.js, rendered and measured</h1><div id="say">working ...</div><h2>Tests</h2><pre id="tests"></pre><h2>Table</h2><table id="tab"></table>
+<script src="sound_kit.js"></script><script>
+'use strict';
+/* Renders every recipe without a loudspeaker and measures it. Address: ?part=table or ?part=tests for one half, ?only=boom,shot for some.
+   lufs: loudest 0.4 s, weighted as in ITU-R BS.1770. All times contain the 6 ms by which the limiter looks ahead. "fix" is the number to write into the table of sound_kit.js. */
+const SR=48000,Q=new URLSearchParams(location.search),dB=x=>20*Math.log10(Math.max(x,1e-9)),db10=x=>10*Math.log10(Math.max(x,1e-18));
+// the browser's compressor starts fully closed and needs a moment to open, so everything begins LEAD seconds later and that piece is cut off
+const LEAD=24576/SR;
+// CACHE 3: single sounds come from takes rendered ahead, as in a game; 0: built live. ready() renders the takes, all tests share them
+let CACHE=3;const ready=async()=>{const s=SoundKit({ctx:new OfflineAudioContext(1,1,SR),seed:5,cacheMB:64});await s.prepare();const mb=s.busy()[2];await s.prepare(['shot'],{size:3});await s.prepare(['count'],{pitch:1.5});return mb;};
+async function render(secs,fn,opt){const c=new OfflineAudioContext(2,Math.ceil((secs+LEAD)*SR),SR),snd=SoundKit(Object.assign({ctx:c,seed:7,cache:CACHE,cacheMB:64,room:'none',volume:{all:1}},opt));at(c,0,()=>fn(snd,c));const b=await c.startRendering();return[b.getChannelData(0).subarray(24576),b.getChannelData(1).subarray(24576)];}
+const at=(c,t,f)=>c.suspend(t+LEAD).then(()=>{f();c.resume();});
+function kweight(x){const y=new Float32Array(x.length);let a=0,b=0,c=0,d=0,e=0,f=0,g=0,h=0;for(let i=0;i<x.length;i++){const u=x[i],v=1.53512485958697*u-2.69169618940638*a+1.19839281085285*b+1.69065929318241*c-.73248077421585*d;b=a;a=u;d=c;c=v;const w=v-2*e+f+1.99004745483398*g-.99007225036621*h;f=e;e=v;h=g;g=w;y[i]=w;}return y;}
+function loud(ch,win=.4,from=0){const n=Math.floor(win*SR),hop=Math.floor(n/8),L=ch[0].length,s=new Float64Array(L+1);for(const c of ch){const y=kweight(c);let a=0;for(let i=0;i<L;i++){a+=y[i]*y[i];s[i+1]+=a;}}const out=[];for(let i=Math.floor(from*SR);i+n<=L;i+=hop)out.push(-.691+db10((s[i+n]-s[i])/n));return out;}
+// what a phone's loudspeaker leaves: nothing much below 300 Hz
+const small=ch=>ch.map(x=>{let y=x;for(let k=0;k<2;k++){const z=new Float32Array(y.length),a=Math.exp(-2*Math.PI*300/SR);let p=0,q=0;for(let i=0;i<y.length;i++){q=a*(q+y[i]-p);p=y[i];z[i]=q;}y=z;}return y;});
+const loudest=(ch,win,from)=>Math.max(...loud(ch,win,from)),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,pct=(a,p)=>[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))];
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}
+ for(let l=2;l<=n;l<<=1){const w=-2*Math.PI/l;for(let k=0;k<l/2;k++){const c=Math.cos(w*k),s=Math.sin(w*k);for(let i=k;i<n;i+=l){const j=i+l/2,x=re[j]*c-im[j]*s,y=re[j]*s+im[j]*c;re[j]=re[i]-x;im[j]=im[i]-y;re[i]+=x;im[i]+=y;}}}}
+function frames(ch,N=4096,hop=N/2){const out=[],L=ch[0].length;for(let o=-N/2;o<L;o+=hop){const p=new Float64Array(N/2);for(const c of ch){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=(c[o+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/N));fft(re,im);for(let i=0;i<N/2;i++)p[i]+=(re[i]*re[i]+im[i]*im[i]);}out.push(p);}return out;}
+const total=fr=>{const s=new Float64Array(fr[0].length);for(const f of fr)for(let i=0;i<s.length;i++)s[i]+=f[i];return s;};
+function centroid(ch){const s=total(frames(ch)),hz=SR/2/s.length;let a=0,b=0;for(let i=1;i<s.length;i++){a+=s[i]*i*hz;b+=s[i];}return a/b;}
+const THIRDS=Array.from({length:21},(_,i)=>100*Math.pow(2,i/3)),thirds=s=>{const hz=SR/2/s.length;return THIRDS.map(f=>{let a=0;for(let i=Math.ceil(f/1.122/hz);i<=f*1.122/hz;i++)a+=s[i]||0;return db10(a);});};
+// by how many dB a sound stands out of a bed in the third-octave band where it does so best: its loudest 85 ms against the bed's usual loud moments
+function above(ev,bed,p=.9){const E=frames(ev,4096,1024).map(thirds),B=frames(bed,4096,2048).map(thirds);const m=THIRDS.map((_,k)=>Math.max(...E.map(x=>x[k]))-pct(B.map(x=>x[k]),p)),i=m.indexOf(Math.max(...m));return[m[i],THIRDS[i],m.filter(x=>x>3).length];}
+function shape(ch){let p=0,ip=0;const L=ch[0].length;for(const c of ch)for(let i=0;i<L;i++)if(Math.abs(c[i])>p){p=Math.abs(c[i]);ip=i;}const c=ch[0];let s=0,e=L-1;while(s<L&&Math.abs(c[s])<p*.003)s++;ip=s;while(ip<L&&Math.abs(c[ip])<p*.7)ip++;while(e>0&&Math.abs(c[e])<1e-6)e--;let q=0;while(q<L&&Math.abs(c[q])<1e-7)q++;
+ const w=480,r=[];for(let i=0;i+w<L;i+=w){let a=0;for(let j=0;j<w;j++)a+=c[i+j]*c[i+j];r.push(Math.sqrt(a/w));}const top=Math.max(...r);let l40=r.length-1;while(l40>0&&r[l40]<top*.01)l40--;let clip=0;for(const x of ch)for(const y of x)if(Math.abs(y)>=.999)clip++;
+ return{peak:p,start:s/SR,rise:(ip-s)/SR,len:(l40+1)*w/SR-s/SR,j0:dB(Math.abs(c[q]||0)/p),j1:dB(Math.abs(c[e])/p),clip};}
+const wait=()=>new Promise(r=>setTimeout(r));
+async function one(name){const r=SoundKit.recipes[name],res=[];for(let seed=1;seed<=3;seed++){const secs=r.set?10:Math.min(9,2+Math.max(...r.layers.map(l=>(l.at||0)+(l.over||0)+(l.every||0)*((l.tune||[]).length||l.n||1)+(l.env?l.env[0]+l.env[1]+l.env[2]:l.parts?Math.max(...l.parts.map(p=>p[2])):.1))));
+  const ch=await render(secs,s=>{r.set?s.loop(name):s.play(name);},{seed:seed*991});res.push(Object.assign(shape(ch),{lufs:loudest(ch,.4,r.set?1:0),snap:loudest(ch,.05),phone:loudest(small(ch),.4,r.set?1:0),hz:centroid(ch)}));}
+  const m={name,group:r.group||'effects',endless:!!r.set,want:r.lu};for(const k in res[0])m[k]=k==='clip'?res.reduce((a,x)=>a+x[k],0):mean(res.map(x=>x[k]));m.fix=(r.fix||0)+r.lu-m.lufs;return m;}
+async function table(){CACHE=0;const only=Q.get('only'),names=Object.keys(SoundKit.recipes).filter(n=>!only||only.split(',').includes(n)),rows=[];
+  tab.innerHTML='<tr>'+['name','peak dB','LUFS 0.4 s','wanted','50 ms','on a phone','up after ms (to -3 dB)','length s (-40 dB)','silence ms','centre Hz','jump start dB','jump end dB','clipped','fix'].map(x=>`<th>${x}</th>`).join('')+'</tr>';
+  for(const n of names){const m=await one(n);rows.push(m);const off=Math.abs(m.lufs-m.want)>1.5;tab.insertAdjacentHTML('beforeend',`<tr class="${off||m.clip?'bad':''}">`+[n,dB(m.peak).toFixed(1),m.lufs.toFixed(1),m.want,m.snap.toFixed(1),m.phone.toFixed(1),m.endless?'-':(m.rise*1000).toFixed(1),m.endless?'endless':m.len.toFixed(2),(m.start*1000).toFixed(1),m.hz.toFixed(0),m.j0.toFixed(0),m.endless?'-':m.j1.toFixed(0),m.clip,m.fix.toFixed(1)].map(x=>`<td>${x}</td>`).join('')+'</tr>');await wait();}
+  return rows;}
+</script><script src="measure_tests.js"></script></body></html>

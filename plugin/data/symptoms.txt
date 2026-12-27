@@ -1,0 +1,45 @@
+# what somebody says | words to look at, the likeliest first | what it often really is
+it feels floaty|Apex hang; Fast fall; Friction and stopping curve; Weight|gravity is right for a real body and wrong for a game: fall faster than you rise
+it feels sluggish, laggy|Perceived latency; Acceleration curve; Camera damping; Animation cancelling|a wind-up before the player's own action, or a cursor that is smoothed
+the jump is unfair|Coyote time; Jump buffering; Corner correction; Ledge forgiveness|the player is right and the box is wrong
+hits have no weight|Hitstop; Layered feedback; Impact frame; Screen shake|the sound is late or thin
+I died and do not know why|Telegraphing; Silhouette; Visual hierarchy; Priority and voice limit|the danger came from outside the picture
+I do not know what to do|First minutes; Signifiers; Golden path; Teach by doing|the goal was said once, in a text, before it mattered
+I got lost|Landmarks; Wayfinding; Breadcrumbs; Map or compass|every place looks the same
+it is boring after five minutes|Core loop; Meaningful choice; Risk and reward; Difficulty curve|the same moment in the same surroundings
+it is too hard, too easy|Difficulty curve; Mastery curve; Accessibility|only the maker has played it
+one tactic always wins|Meaningful choice; Property-based testing|nobody let a player who only does that play a hundred matches
+the world feels dead|Ambient life; Ambience beds; Foliage light and wind; Varied sounds|nothing moves that does not wait for the player
+it looks flat|Aerial perspective; Soft shadows; Ambient occlusion; Roughness and metalness; Bevelled edges|one brightness everywhere: look at the picture in grey
+it looks like plastic|Procedural noise; Roughness and metalness; Fresnel; Weathering and wear|one roughness for all things
+things float|Contact shadows; Ambient occlusion; Shadow bias; Leaf litter|the shadow begins beside the foot
+it looks like a toy (and should not)|Texel density; Aerial perspective; Depth of field; Weight|wrong scale: check a door against a person
+it looks cheap|Visual hierarchy; Colour grading; Consistency; Easing curves|parts from different hands, no common light
+it looks dirty, foggy|Bloom; Ambient occlusion; Tone mapping|effects stacked to hide a plain light
+night is just dark|Emissive surfaces; Bloom; Colour grading; Volumetric fog|no light with an intention, black instead of blue
+water looks like floor|Fresnel; Foam and shore; Absorption and refraction; Caustics|no edge between water and land
+it flickers, crawls|Shadow bias; Specular aliasing; Anti-aliasing; Volumetric fog|two surfaces in the same place
+metal looks grey|Reflection probes; Roughness and metalness; HDR rendering|there is nothing around it to mirror
+nothing can be read|Legibility; Visual hierarchy; Silhouette; Dithering|text over a busy picture
+it stutters|Hitches; Shader precompiling; Pools; Frame pacing|something is made for the first time in the middle of play
+it is slow|Profiling; CPU-bound or GPU-bound; Fill rate; Draw calls|measured on nobody's machine yet
+it runs hot, gets slow later|Thermal throttling; Pools; Frame budget|no limit of frames in the menu
+others jump about (network)|Entity interpolation; Jitter buffer; Tick rate|drawn when the packet arrives instead of a moment later
+I hit and nothing happened (network)|Lag compensation; Client-side prediction|the server sees another moment
+bullets go through walls|Swept collision; Fixed timestep; Penetration and ricochet|tested at the points instead of along the way
+crates shake, explode|Rigid bodies; Fixed timestep; Invariants|they begin inside each other; mass ratio over ten
+the car slides like soap|Raycast suspension; Friction and stopping curve|no grip across the direction of the wheel
+the explosion looks like a balloon|Explosion in layers; Flipbook smoke and fire; Screen shake|one thing at one time instead of eight at their own times
+units get stuck|Flow fields; Steering and avoidance|two of them wait for each other
+music gets on my nerves|Adaptive music; Ambience beds; Varied sounds|a loop under a minute and a half
+all sounds are mush|Priority and voice limit; Reverb zones|everything has the same loudness
+it works for me|Playtests; Fuzzing; Graceful degradation|it was tested by somebody who knows the way
+the model is one flat colour in the game|Baking materials into pictures; Shade in the points (vertex colours)|materials made of nodes do not survive the export
+the animal looks like a robot|Melted formulas (signed distance, smooth union); Skeleton and weights|boxes and balls stuck together
+the model looks computed|Blockout in grey; Baked rounded edges (normal map); Weathering and wear|repeats, perfect edges, one roughness, floating parts, wrong size
+dark lines or slits on the model|Removing unseen triangles; Shadow bias|two skins nearly parallel cut each other: tools/model.py check says where
+feet slide|Foot planting|the speed in the game does not fit the loop
+the house falls like sand|Load and collapse (support graph)|every brick falls by itself: let the sagging part go as one body
+eyes look dead|Scanned base (head, body); Light under the skin (subsurface)|white too clean, no wet line, no light mirrored, gaze not aimed at a point
+skin looks like wax|Light under the skin (subsurface)|reaches too deep, no pores, one colour
+he looks bald|Strand hair and hair cards|the skin under the hair is too light, the hairline is a line

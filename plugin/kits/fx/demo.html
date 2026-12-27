@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Proving ground: effects kit demo</title>
+<style>html,body{margin:0;height:100%;background:#1a1714;overflow:hidden;font:13px/1.5 system-ui,sans-serif;color:#f0e4d4}canvas{display:block;width:100vw;height:100vh}
+#hud{position:fixed;left:12px;top:10px;width:250px;background:#14110ecc;border-radius:8px;padding:10px 12px}#hud button{font:inherit;color:#f0e4d4;background:#ffffff14;border:1px solid #ffffff24;border-radius:5px;margin:2px 2px 0 0;padding:1px 7px;cursor:pointer}#hud button.off{opacity:.4;text-decoration:line-through}#hud h1{font-size:13px;margin:8px 0 2px;color:#ffc48a;font-weight:600}#hud h1:first-child{margin-top:0}#st{font-variant-numeric:tabular-nums}</style></head>
+<body><canvas id="c"></canvas><div id="hud"><h1>Effects (key)</h1><div id="fxb"></div><h1>Layers of the explosion (Shift + number)</h1><div id="lab"></div><h1>View</h1><div id="opt"></div><div id="st"></div></div>
+<script src="../light/light_kit.js"></script><script src="fx_kit.js"></script><script>
+'use strict';
+const K=LightKit,Q=new URLSearchParams(location.search),CLEAN=Q.has('clean');
+const kit=K(document.getElementById('c'),{quality:Q.has('q')?+Q.get('q'):2,auto:!Q.has('q')&&!CLEAN,keep:CLEAN,maxDpr:1,noFloat:Q.has('nofloat')});if(!kit)document.body.textContent='This page needs WebGL2.';
+let sd=23;const R=(a=1,b)=>{sd=(sd*16807)%2147483647;const x=sd/2147483647;return b===undefined?x*a:a+x*(b-a);};
+// ---- ground: one height function for the mesh and for everything that bounces ----
+const WL=-.22,pond=(x,z)=>Math.hypot((x+8.2)/4.4,(z-3.4)/3.5),land=(x,z)=>{const p=pond(x,z),d=1-Math.min(1,Math.max(0,(p-.72)/.42)),k=d*d*(3-2*d),far=Math.max(0,-z-14)*.05;return .05*Math.sin(x*.7+z*.3)*Math.cos(z*.6)+.02*Math.sin(x*2.1)*Math.sin(z*1.7)-k*1.25+far+Math.max(0,1-Math.hypot((x-1.2)/3.4,(z+9)/1.6))*1.5;};
+const isWater=(x,z)=>pond(x,z)<1.02&&land(x,z)<WL,ground=(x,z)=>Math.max(land(x,z),pond(x,z)<1.1?WL:-9);
+const weather=w=>{kit.sun({dir:[-.76,.36,.36],color:w?'#aab4c4':'#ffbe8c',power:w?.35:2.3,size:.05,center:[0,.5,0],range:15,disc:[-.93,.16,-.34]});kit.sky({zenith:w?'#3a4656':'#1f3f78',horizon:w?'#6f7884':'#c98f78',ground:'#3f3a36',power:w?.62:.50});kit.fog({color:w?'#6d7885':'#94808a',power:w?.40:.42,density:w?.020:.0075,height:.09,base:0,halo:.0022,glow:w?0:.30,shafts:w?0:.35});};weather(0);kit.rim({color:'#ffc9a0',power:.45});
+kit.water({y:WL,color:'#23413f',clarity:1.6,waves:.018,size:.9});
+Object.assign(kit.look,{exposure:1.02,bloom:.13,threshold:1.15,vignette:.35,ao:1,aoRadius:.6,aoOnLamps:.5});
+const floor=kit.mesh(K.plane(110,90,150,130,(x,z)=>land(x,z-18)),{color:'#827661',rough:.95,noise:.75,bump:'stone',size:.5,bumpStrength:.45,wet:.18,castShadow:false}).place({pos:[0,0,-18]});
+const wood='#9a7048';
+// range: wood, stone, steel, earth
+kit.mesh(K.box(1.5,1.9,.09,.012),{color:wood,rough:.8,noise:.7,bump:'planks',dir:'x',size:.24,bumpStrength:1.1}).place({pos:[-3.1,1.05,-3.6],rot:[0,.12,0]});
+kit.mesh(K.merge([-.6,.6].map(x=>({mesh:K.box(.1,2.1,.1,.01),pos:[x,0,-.1]}))),{color:'#6d5038',noise:.6}).place({pos:[-3.1,1.0,-3.6],rot:[0,.12,0]});
+kit.mesh(K.box(1.7,1.5,.7,.05),{color:'#a39d92',rough:.9,noise:.5,bump:'stone',size:.5,bumpStrength:.3}).place([{pos:[-.9,.72,-3.9],rot:[0,-.05,0]},{pos:[-11,.6,-5],rot:[0,.4,0]},{pos:[9.5,.62,2.2],rot:[0,-.5,0]}]);
+kit.mesh(K.box(1.3,1.7,.07,.01),{color:'#70767c',rough:.42,metal:.7,noise:.35,bump:'metal',bumpStrength:.6}).place({pos:[1.35,.92,-3.7],rot:[-.08,-.1,0]});
+// brick wall with a gap
+const br=[];for(let r=0;r<11;r++)for(let i=0;i<19;i++){const x=-3.8+i*.42+(r%2)*.21,top=9.5-2.2*Math.abs(Math.sin(i*.9))-(i>9&&i<14?6+R()*1.6:0);if(r<top)br.push({pos:[x,.11+r*.205,R(-.012,.012)],rot:[0,R(-.02,.02),0],color:['#a4553f','#b2654b','#8f4a38','#a86048'][Math.floor(R(4))]});}
+kit.mesh(K.box(.405,.19,.2,.014),{rough:.9,noise:.6,bump:'stone',size:.12,bumpStrength:.5}).place(br.map(b=>{const M=K.mul(K.matrix({pos:[-6.4,-.05,-7.2],rot:[0,.22,0]}),K.matrix(b));return {matrix:Array.from(M),color:b.color};}));
+// crates, barrels, sandbags
+const crate=kit.mesh(K.box(.8,.8,.8,.02),{color:'#a47a4c',rough:.8,noise:.7,bump:'planks',dir:'x',size:.16,bumpStrength:1.2});crate.place([{pos:[-4.6,.4,-1.2],rot:[0,.3,0]},{pos:[-3.72,.4,-1.45],rot:[0,-.15,0]},{pos:[-4.2,1.2,-1.32],rot:[0,.1,0]},{pos:[3.4,.4,-7.4],rot:[0,.5,0]}]);
+kit.mesh(K.lathe([[0,0],[.27,0],[.29,.03],[.28,.28],[.30,.30],[.28,.32],[.28,.60],[.30,.62],[.28,.64],[.29,.88],[.26,.9],[0,.88]],24),{color:'#8a4a34',rough:.5,metal:.3,noise:.6}).place([{pos:[-5.6,.0,-1.5]},{pos:[-5.75,.0,-2.2],color:'#8898a0'}]);
+const bags=[];for(let r=0;r<4;r++)for(let i=0;i<8-r;i++)bags.push({pos:[2.6+i*.56+r*.28+R(-.03,.03),.12+r*.2,-5.9+R(-.04,.04)],rot:[R(-.05,.05),R(-.12,.12),R(-.05,.05)],color:['#b09a72','#a08a64','#bba67e'][Math.floor(R(3))]});
+kit.mesh(K.box(.58,.23,.34,.1),{rough:.95,noise:.6,bump:'cloth',bumpStrength:.5}).place(bags);
+// ---- the target: a plain old tank of no particular army ----
+function prism(p,w){const g={pos:[],nor:[],idx:[]},n=p.length;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),k=g.pos.length/3,nx=(b[1]-a[1])/l,ny=-(b[0]-a[0])/l;g.pos.push(a[0],a[1],-w/2,b[0],b[1],-w/2,b[0],b[1],w/2,a[0],a[1],w/2);for(let j=0;j<4;j++)g.nor.push(nx,ny,0);g.idx.push(k,k+1,k+2,k,k+2,k+3);}
+  for(const s of [-1,1]){const k=g.pos.length/3;for(const q of p){g.pos.push(q[0],q[1],s*w/2);g.nor.push(0,0,s);}for(let i=1;i<n-1;i++)g.idx.push(k,s>0?k+i:k+i+1,s>0?k+i+1:k+i);}return g;}
+const TP={pos:[5.6,.02,-1.6],rot:[0,.42,0]},TM=K.matrix(TP),tp=(x,y,z)=>[0,1,2].map(i=>TM[i]*x+TM[4+i]*y+TM[8+i]*z+TM[12+i]),td=(x,y,z)=>[0,1,2].map(i=>TM[i]*x+TM[4+i]*y+TM[8+i]*z);
+const olive={color:'#626848',rough:.62,metal:.12,noise:.65,bump:'metal',bumpStrength:1};
+kit.mesh(K.merge([{mesh:prism([[-2.5,.42],[2.4,.42],[2.75,.8],[2.55,1.28],[-1.7,1.28],[-2.95,.82]],1.75)},{mesh:K.box(5.2,.06,.62,.01),pos:[0,1.13,1.13]},{mesh:K.box(5.2,.06,.62,.01),pos:[0,1.13,-1.13]},{mesh:K.box(.9,.3,.4,.03),pos:[1.9,1.3,1.05]},{mesh:K.box(1.3,.14,1.3,.02),pos:[1.7,1.33,0]},{mesh:K.box(.7,.26,.36,.03),pos:[-.4,1.28,1.12]}]),olive).place(TP);
+const track=[];for(const s of [-1,1]){track.push({mesh:prism([[-2.3,.05],[2.2,.05],[2.72,.42],[2.5,.86],[-2.5,.90],[-2.82,.55]],.50),pos:[0,0,s*1.14],color:'#33322f'});for(let i=0;i<6;i++)track.push({mesh:K.cylinder(.31,.31,.12,20,.03),pos:[-1.95+i*.78,.40,s*1.40],rot:[Math.PI/2,0,0],color:'#5a5f45'},{mesh:K.cylinder(.09,.09,.16,12,.02),pos:[-1.95+i*.78,.40,s*1.42],rot:[Math.PI/2,0,0],color:'#3c3f30'});}
+kit.mesh(K.merge(track),{rough:.75,metal:.2,noise:.6,bump:'metal'}).place(TP);
+const turret=kit.mesh(K.merge([{mesh:K.lathe([[0,-.05],[1.0,-.05],[1.12,.12],[1.02,.45],[.78,.62],[0,.66]],28),scale:[1.18,1,.92]},{mesh:K.cylinder(.27,.25,.16,20,.03),pos:[.35,.70,.30]},{mesh:K.box(.5,.42,.62,.08),pos:[-1.15,.26,0]},{mesh:K.cylinder(.085,.075,2.9,18,.01),pos:[-2.7,.28,0],rot:[0,0,Math.PI/2]},{mesh:K.cylinder(.13,.13,.42,18,.03),pos:[-4.1,.28,0],rot:[0,0,Math.PI/2]},{mesh:K.cylinder(.010,.004,1.5,6,.001),pos:[.8,1.3,-.4]}]),olive);
+const T0=tp(-.25,1.32,0),tur={on:false,p:T0.slice(),v:[0,0,0],r:[0,.42,0],w:[0,0,0]};const setTurret=()=>turret.place({pos:tur.p,rot:tur.r});setTurret();
+// ---- hut with chimney, pole with a torn wire, cart, far land ----
+kit.mesh(K.box(4,2.4,3,.03),{color:'#b0a690',rough:.9,noise:.5,bump:'stone',size:.4,bumpStrength:.4}).place({pos:[11.5,1.1,-11],rot:[0,-.3,0]});
+kit.mesh(K.merge([{mesh:K.box(4.6,.12,2.1,.02),pos:[0,.55,.88],rot:[.62,0,0]},{mesh:K.box(4.6,.12,2.1,.02),pos:[0,.55,-.88],rot:[-.62,0,0]}]),{color:'#6e4436',rough:.8,noise:.6,bump:'planks',dir:'x',size:.3}).place({pos:[11.5,2.35,-11],rot:[0,-.3,0]});
+kit.mesh(K.box(.55,1.5,.55,.03),{color:'#9a5a46',rough:.9,noise:.5,bump:'bricks',size:.12}).place({pos:[10.6,3.4,-11.2],rot:[0,-.3,0]});
+kit.mesh(K.box(.7,.8,.1,.02),{emissive:'#ffb25e',power:3.2,noise:0}).place({pos:[10.6,1.2,-9.2],rot:[0,-.3,0]});
+kit.mesh(K.merge([{mesh:K.cylinder(.11,.085,5.4,14,.01),pos:[0,2.6,0]},{mesh:K.box(1.5,.1,.1,.01),pos:[0,4.9,0]},{mesh:K.cylinder(.04,.05,.14,10,.01),pos:[-.62,5.02,0],color:'#e8e4dc'},{mesh:K.cylinder(.04,.05,.14,10,.01),pos:[.62,5.02,0],color:'#e8e4dc'}]),{color:'#6d5038',rough:.85,noise:.7,bump:'bark',dir:'y',bumpStrength:.4}).place({pos:[-9.6,0,-5.4],rot:[0,.5,0]});
+const wa=[-9.1,5.05,-5.65],WE=[-7.55,2.35,-5.0];kit.mesh(K.merge([{mesh:K.tube(Array.from({length:20},(_,i)=>{const t=i/19;return [wa[0]+(WE[0]-wa[0])*t+.25*Math.sin(t*3),wa[1]+(WE[1]-wa[1])*Math.pow(t,.62),wa[2]+(WE[2]-wa[2])*t];}),.014,6)},{mesh:K.tube(Array.from({length:14},(_,i)=>{const t=i/13;return [-10.1-t*14,5.05-Math.sin(t*3.14)*1.1,-5.1-t*7];}),.013,5)}]),{color:'#1a1816',noise:0});
+const cart=kit.mesh(K.merge([{mesh:K.box(1.7,.5,1,.05),pos:[0,.72,0],color:'#6f7a55'},{mesh:K.box(.6,.55,.95,.06),pos:[-.45,1.15,0],color:'#6f7a55'},{mesh:K.box(.04,.34,.8,.01),pos:[-.76,1.2,0],color:'#2a3238'},...[-.55,.55].flatMap(x=>[-.52,.52].map(z=>({mesh:K.cylinder(.29,.29,.2,20,.05),pos:[x,.29,z],rot:[Math.PI/2,0,0],color:'#2a2826'})))]),{rough:.6,noise:.5});const cs={on:false,x:0,h:null,h2:null};cart.place({pos:[13.5,0,5.6],rot:[0,.5,0]});
+const ridge=(s,h)=>(x,z)=>Math.max(0,1-(z/18)**2)*h*(.55+.25*Math.sin(x*.021+s)+.16*Math.sin(x*.053+s*2.3)+.06*Math.sin(x*.17+s*5))-2;
+[[-75,8,1,'#5a4a3c'],[-115,17,2.7,'#4c4442'],[-170,30,4.4,'#48465a']].forEach(([z,h,s,c])=>kit.mesh(K.plane(480,36,120,8,ridge(s,h)),{color:c,rough:1,noise:.5,castShadow:false,ao:false,rim:0,reflect:false}).place({pos:[0,0,z]}));
+const firs=[];for(let i=0;i<80;i++)firs.push({pos:[R(-70,70),1.6,-44+R(-8,3)],scale:[R(.7,1.2),R(.7,1.5),R(.7,1.2)],color:R()<.5?'#3a3a2c':'#443e2e'});kit.mesh(K.lathe([[0,0],[.1,0],[.1,.5],[1.15,.45],[.55,1.5],[.95,1.4],[.4,2.5],[.7,2.4],[.25,3.4],[0,4.6]],8),{rough:1,noise:.5,castShadow:false,ao:false,reflect:false}).place(firs);
+
+// ---- effects ----
+const fx=FxKit(kit,{ground,isWater,wind:[.9,0,.25],max:5000});
+const nWall=[Math.sin(.12),0,Math.cos(.12)],nSteel=[-.1,.08,.99],side=td(0,0,1),into=(()=>{const a=td(.35,-.03,-1),l=Math.hypot(...a);return a.map(x=>x/l);})(),graze=(()=>{const a=td(.92,-.05,-.38),l=Math.hypot(...a);return a.map(x=>x/l);})();
+const jit=(p,a)=>p.map((x,i)=>x+(i<2?R(-a,a):0));const GUN=[-1.2,1.35,5.2];
+const shot=(to,n,hit)=>{const d=to.map((x,i)=>x-GUN[i]),l=Math.hypot(...d),u=d.map(x=>x/l),m=GUN.map((x,i)=>x+u[i]*.6);fx.play('muzzle',{pos:m,dir:u});fx.play('tracer',{pos:m,to});later(l/240,()=>fx.play(hit,{pos:to,dir:n,along:u}));};
+const timers=[];const later=(s,f)=>timers.push([s,f]);
+const turretOff=()=>{tur.on=true;tur.p=T0.slice();tur.v=[-1.9,9.6,2.0];tur.w=[2.86,.9,.12];tur.r=[0,.42,0];};
+const running={};const toggle=(k,f)=>{if(running[k]){[].concat(running[k]).forEach(h=>h.stop());running[k]=null;}else running[k]=f();};
+let still=false; // still: for pictures, the bare effect at its place, no gun and no scatter
+const E={
+ boom:['1','big explosion',()=>fx.play('boom',{pos:[0,ground(0,0)+.02,0]}),[0,3.2,14.5],[0,2.6,0],48],
+ grenade:['2','grenade',()=>fx.play('grenade',{pos:[-1.2,.05,.6]}),[-1.2,1.9,8],[-1.2,1.0,0],42],
+ muzzle:['3','burst of fire',()=>{if(still)fx.play('muzzle',{pos:[-1.2,1.35,3],dir:[.94,.03,-.34]});else for(let i=0;i<5;i++)later(i*.11,()=>shot(jit([1.35,1.0,-3.62],.35),nSteel,'hitMetal'));},[-.9,1.45,5],[-.75,1.38,3],34],
+ cannon:['g','big gun',()=>{const p=[-4,1.9,3],d=[.97,.12,-.2];fx.play('cannon',{pos:p,dir:d});if(!still)fx.play('tracer',{pos:p,to:[260,18,-52],speed:800,drop:9.8});},[0,2.4,13],[-1.5,1.9,2],46],
+ tracer:['t','tracer',()=>fx.play('tracer',{pos:[-6,1.5,4],to:[7,1.25,-1.5]}),[0,2,11],[0,1.4,0],42],
+ hitWood:['4','bullet on wood',()=>still?fx.play('hitWood',{pos:[-3.0,1.25,-3.55],dir:nWall}):shot(jit([-3.0,1.25,-3.55],.4),nWall,'hitWood'),[-2.1,1.45,-1.3],[-2.85,1.25,-3.3],34],
+ hitStone:['5','bullet on stone',()=>still?fx.play('hitStone',{pos:[-.9,1.0,-3.545],dir:[-.05,0,1]}):shot(jit([-.9,.9,-3.545],.4),[-.05,0,1],'hitStone'),[-.1,1.3,-1.3],[-.8,1.02,-3.3],34],
+ hitMetal:['6','bullet on steel',()=>still?fx.play('hitMetal',{pos:[1.35,1.0,-3.655],dir:nSteel,along:[-.62,-.12,-.77]}):shot(jit([1.35,1.0,-3.65],.35),nSteel,'hitMetal'),[2.0,1.4,-1.2],[1.1,.95,-3.3],38],
+ hitEarth:['7','bullet on earth',()=>still?fx.play('hitEarth',{pos:[1.2,ground(1.2,1),1]}):shot([R(0,2.4),.02,R(-1,1.5)],[0,1,0],'hitEarth'),[1.4,1.1,4],[1.2,.45,1],38],
+ hitWater:['8','bullet on water',()=>still?fx.play('hitWater',{pos:[-6.9,WL,4.4]}):shot([R(-9,-6.2),WL,R(2.6,4.8)],[0,1,0],'hitWater'),[-6.6,1.0,7.6],[-6.9,.15,4.4],36],
+ shellBounce:['9','shell bounces off',()=>fx.play('shellBounce',{pos:tp(-.9,.96,.90),dir:side,along:graze}),[2.6,2.5,6.6],[5.2,1.3,-.8],46],
+ shellThrough:['0','shell goes through',()=>fx.play('shellThrough',{pos:tp(-.6,.96,1.0),dir:side,along:into,thick:2.4}),[-.4,3.3,6.4],[5.2,1.3,-1.7],46],
+ shellBlow:['b','shell blows it up',()=>{turretOff();return fx.play('shellBlow',{pos:tp(-.2,1.35,0),dir:[0,1,0],along:into});},[1.5,3.4,13.5],[5.0,3.2,-1.6],48],
+ fire:['f','fire',()=>toggle('fire',()=>fx.play('fire',{pos:[-1.9,.03,.9],scale:1.15})),[-1.6,1.7,6.4],[-1.8,1.25,.9],38],
+ chimney:['c','chimney',()=>toggle('chimney',()=>fx.play('chimney',{pos:[10.6,4.15,-11.2]})),[7.5,3.6,-2.5],[11,4.4,-11],42],
+ wheelDust:['d','drive the cart',()=>{cs.on=true;cs.x=-3;if(cs.h){cs.h.stop();cs.h2.stop();}cs.h=fx.play('wheelDust',{pos:[-2.5,.05,7],dir:[-.8,.6,0]});cs.h2=fx.play('wheelDust',{pos:[-2.5,.05,8],dir:[-.8,.6,0]});},[1.4,1.9,13.5],[.6,.8,7.6],40],
+ splash:['s','splash',()=>fx.play('splash',{pos:[-8,WL,3.6]}),[-6.5,2.2,10.6],[-7.9,1.0,3.6],42],
+ wireSparks:['w','torn wire',()=>toggle('wire',()=>fx.play('wireSparks',{pos:WE,dir:[.25,-.95,.2]})),[-5.6,2.0,.4],[-7.7,1.5,-5],38],
+ magic:['m','magic',()=>fx.play('magic',{pos:[-1,.03,1]}),[-1,1.8,7.2],[-1,1.1,1],42],
+ rain:['r','rain',()=>{toggle('rain',()=>fx.play('rain',{}));const w=!!running.rain;weather(w);floor.material({wet:w?.78:.18});},[-3,2.2,13],[-2.5,1.5,0],48],
+ beginner:['n','beginner\'s try',()=>fx.play('beginner',{pos:[0,.1,0]}),[0,3.2,14.5],[0,2.6,0],48]};
+const LAY=['light','flash','fireball','blast','sparks','debris','dust','smoke','scorch','falling','shake'];
+// ---- sound from the hook: noise through a falling filter, late by its way through the air ----
+let ac=null,lastSound='';fx.onSound=(name,delay,dist,gain)=>{lastSound=`${name}: ${dist.toFixed(0)} m, ${(delay*1000).toFixed(0)} ms late`;if(!ac||ac.state!=='running')return;const P={boom:[1.9,900,60],cannon:[1.2,1600,60],crack:[.5,3500,200],shot:[.22,5000,300],clang:[.6,4200,700],ping:[.25,6500,1500],knock:[.12,1800,250],thud:[.16,700,90],plop:[.18,1600,300],splash:[.9,2600,400],chime:[.8,5200,900]}[name]||[.3,2000,200],n=Math.floor(ac.sampleRate*P[0]),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*6);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(P[1]/(1+dist*.03),ac.currentTime);f.frequency.exponentialRampToValueAtTime(P[2],ac.currentTime+P[0]);g.gain.value=Math.min(.5,gain*.5);s.connect(f).connect(g).connect(ac.destination);s.start();};
+// ---- loop ----
+const V={eye:[0,3.0,15],aim:[.4,2.0,0],fov:48};let slow=1,hold=false,orbit=0,clock=0;const home=()=>Object.assign(V,{eye:[0,3.0,15],aim:[.4,2.0,0],fov:48});
+function sim(dt){clock+=dt;for(let i=timers.length-1;i>=0;i--){timers[i][0]-=dt;if(timers[i][0]<=0){const f=timers[i][1];timers.splice(i,1);f();}}
+  if(tur.on){for(let i=0;i<3;i++){tur.p[i]+=tur.v[i]*dt;tur.r[i]+=tur.w[i]*dt;}tur.v[1]-=9.81*dt;const tm=K.matrix({rot:tur.r}),g=ground(tur.p[0],tur.p[2])+.12+.95*Math.sqrt(Math.max(0,1-tm[5]*tm[5]))+(tm[5]<0?.5:0);if(tur.p[1]<g&&tur.v[1]<0){tur.p[1]=g;if(tur.v[1]<-3){fx.play('hitEarth',{pos:[tur.p[0],g-.5,tur.p[2]],scale:4});tur.v[1]*=-.22;tur.v[0]*=.4;tur.v[2]*=.4;tur.w=tur.w.map(x=>x*.12);}else{tur.on=false;}}setTurret();}
+  if(cs.on){cs.x+=dt*5.5;const x=cs.x;cart.place({pos:[x,.02+.015*Math.sin(x*9),7.6],rot:[0,Math.PI,.01*Math.sin(x*7)]});cs.h.pos[0]=cs.h2.pos[0]=x-.6;if(x>13){cs.on=false;cs.h.stop();cs.h2.stop();}}
+  fx.update(dt);}
+function draw(shake=true){const s=fx.shake,k=shake?1:0,a=orbit;kit.camera({eye:[V.eye[0]+Math.sin(a)*1.2+s.x*k,V.eye[1]+s.y*k,V.eye[2]+s.z*k],target:[V.aim[0]+s.x*k*.4,V.aim[1]+s.y*k*.4+s.roll*k*4,V.aim[2]],fov:V.fov});kit.render(clock+5);}
+let last=0,avg=16;const st=document.getElementById('st');function loop(ms){requestAnimationFrame(loop);const d=Math.min(.05,(ms-last)/1000);avg+=((ms-last)-avg)*.05;last=ms;if(hold)return;orbit=Math.sin(ms*.00012);sim(d*slow);draw();if((ms/250|0)!==((ms-d*1000)/250|0))st.textContent=`frame ${avg.toFixed(1)} ms, particles ${fx.count}, chips ${fx.bits}, their JavaScript ${fx.js.toFixed(2)} ms, quality ${kit.quality()}${lastSound?', '+lastSound:''}`;}
+const run=k=>{if(ac&&ac.state==='suspended')ac.resume();E[k][2]();ui();};
+function ui(){const b=(t,on,f)=>{const x=document.createElement('button');x.textContent=t;if(!on)x.className='off';x.onclick=()=>{f();x.blur();ui();};return x;};
+  document.getElementById('fxb').replaceChildren(...Object.keys(E).map(k=>b(E[k][0]+' '+E[k][1],true,()=>run(k))));document.getElementById('lab').replaceChildren(...LAY.map((l,i)=>b((i<9?i+1+' ':i===9?'0 ':'')+l,fx.isOn(l),()=>fx.layer(l,!fx.isOn(l)))));
+  document.getElementById('opt').replaceChildren(b('space: slow motion',slow<1,()=>slow=slow<1?1:.15),b('x: reduced effects',fx.reduced,()=>fx.reduced=!fx.reduced),b('q: quality '+kit.quality(),true,()=>kit.quality((kit.quality()+1)%4)),b('Backspace: clear',true,clearAll),b('h: hide',true,()=>document.getElementById('hud').hidden=true));}
+function clearAll(){if(running.rain){weather(0);floor.material({wet:.18});}for(const k in running)running[k]=null;timers.length=0;fx.clear();tur.on=false;tur.p=T0.slice();tur.r=[0,.42,0];setTurret();cs.on=false;cart.place({pos:[13.5,0,5.6],rot:[0,.5,0]});}
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const d=/^Digit(\d)$/.exec(e.code);if(e.shiftKey&&d){const l=LAY[(+d[1]+9)%10];fx.layer(l,!fx.isOn(l));ui();return;}const k=e.key.toLowerCase();if(k===' '){slow=slow<1?1:.15;e.preventDefault();}else if(k==='x')fx.reduced=!fx.reduced;else if(k==='q')kit.quality((kit.quality()+1)%4);else if(k==='h')document.getElementById('hud').hidden=!document.getElementById('hud').hidden;else if(k==='backspace')clearAll();else{const n=Object.keys(E).find(n=>E[n][0]===k);if(n)run(n);}ui();});
+document.getElementById('c').addEventListener('pointerdown',e=>{const c=kit.gl.canvas,x=(e.clientX/c.clientWidth*2-1),y=1-e.clientY/c.clientHeight*2,t=Math.tan(V.fov*Math.PI/360),f=V.aim.map((a,i)=>a-V.eye[i]),l=Math.hypot(...f);for(let i=0;i<3;i++)f[i]/=l;const r=[-f[2],0,f[0]],q=Math.hypot(r[0],r[2]);r[0]/=q;r[2]/=q;const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]],a=c.clientWidth/c.clientHeight,d=[0,1,2].map(i=>f[i]+r[i]*x*t*a+u[i]*y*t);if(d[1]<-.02){const k=-V.eye[1]/d[1],p=[V.eye[0]+d[0]*k,0,V.eye[2]+d[2]*k];p[1]=ground(p[0],p[2])+.02;fx.play(isWater(p[0],p[2])?'splash':'boom',{pos:p});}});
+if(!CLEAN)try{ac=new AudioContext();}catch(e){} // made while loading: it stops the page for 0.2 to 2 s, which at the first explosion looks like a fault of the effect
+document.getElementById('hud').hidden=CLEAN;ui();requestAnimationFrame(loop);
+// ---- for pictures and timings: the same moment again and again ----
+const demo=window.demo={kit,fx,E,V,at(name,ms,o={}){hold=true;still=true;clearAll();fx.reseed(o.seed||3);sd=77;clock=0;orbit=0;if(o.home)home();else Object.assign(V,{eye:E[name][3],aim:E[name][4],fov:E[name][5]});draw(false);E[name][2]();let t=0;const s=1/120,end=ms/1000;sim(.0005);while(t<end-1e-6){const d=Math.min(s,end-t);sim(d);t+=d;}draw(false);still=false;return name+' '+ms+' ms, particles '+fx.count+', chips '+fx.bits;},
+  only(list){LAY.forEach(l=>fx.layer(l,!list||list.includes(l)));},go(){hold=false;clearAll();home();}};
+</script></body></html>

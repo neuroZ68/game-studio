@@ -1,0 +1,19 @@
+{"title": "The letter", "fps": 30, "size": [1920, 1080], "axis": ["mara", "joe"],
+ "cast": {
+  "mara": {"height": 1.68, "keys": [{"t": 0, "at": [-1.6, 0, 0.1], "turn": 90, "do": "idle", "look": "letter"}, {"t": 4.0, "at": [-1.6, 0, 0.1], "turn": 90, "do": "walk"}, {"t": 5.6, "at": [-0.95, 0, 0.1], "turn": 90, "do": "idle", "look": "joe.eyes"}, {"t": 30, "at": [-0.95, 0, 0.1], "turn": 90, "do": "idle"}]},
+  "joe":  {"height": 1.82, "keys": [{"t": 0, "at": [0.95, 0, -0.1], "turn": 180, "do": "idle"}, {"t": 7.4, "at": [0.95, 0, -0.1], "turn": 180, "do": "turn", "look": "letter"}, {"t": 8.6, "at": [0.95, 0, -0.1], "turn": 268, "do": "idle"}, {"t": 10.2, "at": [0.95, 0, -0.1], "turn": 268, "do": "idle", "look": "mara.eyes"}, {"t": 30, "at": [0.95, 0, -0.1], "turn": 268, "do": "idle"}]}},
+ "things": {"table": [[-0.45, 0, -0.5], [0.45, 0.76, 0.4]], "letter": [[-0.05, 0.76, -0.1], [0.17, 0.77, 0.06]], "window": [[-1.2, 0.9, -2.6], [1.2, 2.2, -2.5]]},
+ "shots": [
+  {"id": "S1", "seconds": 5.5, "about": "a room between two people", "why": "where we are, who avoids whom", "size": "wide", "lens": 30, "fstop": 4, "focus": "table", "ease": "through", "hand": "tripod",
+   "camera": [{"t": 0, "at": [-0.9, 1.45, 4.4], "look": [0, 1.0, 0]}, {"t": 5.5, "at": [-0.5, 1.4, 3.8], "look": [0, 1.0, 0]}],
+   "see": ["mara", "joe", "letter"], "moves": ["rain on the window", "mara walks", "lamp flickers"],
+   "events": [{"t": 4.1, "kind": "step", "side": -0.5, "strength": 0.4}, {"t": 4.7, "kind": "step", "side": -0.4, "strength": 0.4}]},
+  {"id": "S2", "seconds": 2.5, "about": "a letter that was opened", "why": "the thing it is all about", "size": "close", "lens": 60, "fstop": 5.6, "focus": "letter", "ease": "settle", "hand": "tripod",
+   "camera": [{"t": 0, "at": [-0.45, 1.25, 0.62], "look": "letter"}, {"t": 2.5, "at": [-0.38, 1.2, 0.55], "look": "letter"}],
+   "see": ["letter"], "moves": ["her hand comes to rest beside it"], "events": [{"t": 1.0, "until": 2.2, "who": "mara", "line": "You kept it.", "over": true}]},
+  {"id": "S3", "seconds": 4.5, "about": "joe has no answer ready", "why": "his reaction, not her words", "size": "close", "lens": 75, "fstop": 2.8, "focus": "joe.eyes", "ease": "through", "hand": "held",
+   "camera": [{"t": 0, "at": [-0.75, 1.62, 0.95], "look": "joe.eyes"}, {"t": 4.5, "at": [-0.66, 1.62, 0.88], "look": "joe.eyes"}],
+   "see": ["joe"], "moves": ["his eyes go to the letter first", "rain behind him"], "events": [{"t": 2.4, "until": 4.4, "who": "joe", "line": "I was going to tell you."}]},
+  {"id": "S4", "seconds": 4.0, "about": "she does not believe him", "why": "the answer without a word", "size": "close", "lens": 75, "fstop": 2.8, "focus": "mara.eyes", "ease": "through", "hand": "held",
+   "camera": [{"t": 0, "at": [0.78, 1.55, 0.95], "look": "mara.eyes"}, {"t": 4.0, "at": [0.7, 1.55, 0.9], "look": "mara.eyes"}],
+   "see": ["mara"], "moves": ["she blinks and looks down", "a breath"], "events": []}]}
