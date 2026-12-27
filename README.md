@@ -124,8 +124,8 @@ For scenes with people there are plans as data, a check that draws every shot as
 <td valign="top"><b>Landscape</b><br>One land in every season, or on another planet: roads, grass that bends, clouds, tracks in the snow, shadows from near to far.<br><br><a href="plugin/kits/light">kits/light</a></td>
 </tr>
 <tr>
-<td><img src="plugin/kits/pictures/real_captain.webp" alt="Portrait of an invented ferry captain with pores, stubble and a wool cap"></td>
-<td valign="top"><b>Realistic people and things</b><br>An invented ferry captain, built on public-domain scans: pores, wet eyes, tens of thousands of single hairs. He does not exist.<br><br><a href="plugin/kits/real">kits/real</a> · <a href="plugin/kits/people">kits/people</a></td>
+<td><img src="plugin/kits/pictures/real_captain.webp" alt="Portrait of an invented ferry captain of sixty, grey hair in the wind, knitted collar; beside it her eyes up close"></td>
+<td valign="top"><b>Realistic people and things</b><br>An invented ferry captain of sixty, built on public-domain scans: pores, wet eyes, single hairs in the wind. She does not exist.<br><br><a href="plugin/kits/real">kits/real</a> · <a href="plugin/kits/people">kits/people</a></td>
 </tr>
 </table>
 
@@ -142,15 +142,12 @@ For scenes with people there are plans as data, a check that draws every shot as
 ## How it works
 
 ```mermaid
-flowchart LR
-    A["Your words<br/>kept as you typed them"] --> B["Choose<br/>what two or three things<br/>carry this game?"]
-    B --> C["One page<br/>before building"]
-    C --> D["Build it finished"]
-    D --> E["That was<br/>the first draft"]
-    E --> F["Play it unseen,<br/>measure, ask a stranger"]
-    F -->|worst fault first| E
-    F --> G["You play it"]
-    G -->|"love this, change that"| B
+flowchart TD
+    A["<b>Choose</b><br/>your words, and the two or three things that carry this game"] --> B["<b>Build it finished</b><br/>and call it the first draft"]
+    B --> C["<b>Play it unseen</b><br/>measure, and ask a stranger"]
+    C -- "worst fault first" --> B
+    C --> D["<b>You play it</b>"]
+    D -- "love this, change that" --> A
 ```
 
 - **It chooses before it adds.** Not a pile of features, but the two or three things that carry *this* game, and an honest list of what it will not have.
