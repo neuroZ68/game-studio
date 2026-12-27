@@ -12,9 +12,9 @@ For any genre. For Unreal, Unity, Godot, three.js or your own engine. You do not
   <img src="docs/media/badge-claude.svg" alt="Claude: plugin">
 </p>
 
-<a href="docs/media/cockpit.mp4"><img src="docs/media/cockpit.webp" width="100%" alt="First-person view from an open biplane: out of the shadow into the sun, a hand goes to the instruments, a rock wall rushes past, the ground falls away, and a red light appears in the pass ahead"></a>
+<a href="#films-that-look-filmed"><img src="docs/media/cockpit.webp" width="100%" alt="First-person view from an open biplane: out of the shadow into the sun, a hand goes to the instruments, a rock wall rushes past, the ground falls away, and a red light appears in the pass ahead"></a>
 
-<sub>Twelve seconds, one take, made by agents from code and rendered in Blender. No image or video generator.<br>Real mountain heights, scanned rock, one low sun. <a href="docs/media/cockpit.mp4">Watch it with sound</a></sub>
+<sub>Twelve seconds, one take, made by agents from code and rendered in Blender. No image or video generator.<br>Real mountain heights, scanned rock, one low sun. <a href="#films-that-look-filmed">Watch it with sound</a></sub>
 
 </div>
 
@@ -93,7 +93,13 @@ Each one was made by a single agent from one short request, most of them in abou
 
 <img src="docs/media/radio-desk.gif" width="100%" alt="A radio on a desk under a lamp; lightning strikes, the power dies, a red flare lights up the frosted window">
 
-The mail plane is calling. Lightning takes the mast, the power dies, and then a red flare in the window: somebody is still out there. Nine seconds, one take. <a href="docs/media/radio-desk.mp4">Watch it with sound</a>
+The mail plane is calling. Lightning takes the mast, the power dies, and then a red flare in the window: somebody is still out there. Nine seconds, one take.
+
+**Both with sound.** The sound is calculated from the same numbers as the picture: the engine speeds up when the hand moves the throttle, the rock throws the noise back while it is near.
+
+https://github.com/user-attachments/assets/85e46cb2-a9ef-496c-b76e-2fa516c99970
+
+https://github.com/user-attachments/assets/10621abc-72ed-4d60-87d7-8a751ef15d56
 
 <table>
 <tr>
