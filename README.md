@@ -5,10 +5,12 @@
 **A plugin that hands Claude the experience, the ready-made kits and the tools of an AI game studio.**<br>
 For any genre. For Unreal, Unity, Godot, three.js or your own engine. You do not have to be a programmer.
 
-[![License](https://img.shields.io/badge/license-Apache_2.0-2f6f8f)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.8.0-c8553d)
-![Engines](https://img.shields.io/badge/engines-Unreal_·_Unity_·_Godot_·_three.js-444)
-![Claude plugin](https://img.shields.io/badge/Claude-plugin-d97757)
+<p>
+  <a href="LICENSE"><img src="docs/media/badge-license.svg" alt="license: Apache 2.0"></a>
+  <img src="docs/media/badge-version.svg" alt="version: 0.8.0">
+  <img src="docs/media/badge-engines.svg" alt="engines: Unreal · Unity · Godot · three.js">
+  <img src="docs/media/badge-claude.svg" alt="Claude: plugin">
+</p>
 
 <img src="docs/media/cockpit.gif" width="100%" alt="First-person view from an open biplane: the pilot taps a dead radio gauge, then the aircraft rushes past a rock wall and the ground falls away">
 
