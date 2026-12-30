@@ -58,7 +58,7 @@ async function connect(port) {
   const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === "page"); const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   let id = 0; const wait = new Map(), on = [];
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const [r, j] = wait.get(m.id); wait.delete(m.id); m.error ? j(new Error(m.error.message)) : r(m.result); } else on.forEach(f => f(m)); };
-  return { send: (method, params = {}) => new Promise((r, j) => { wait.set(++id, [r, j]); ws.send(JSON.stringify({ id, method, params })); }), on: f => on.push(f), close: () => ws.close() };
+  return { send: (method, params = {}) => new Promise((r, j) => { wait.set(++id, [r, j]); ws.send(JSON.stringify({ id, method, params })); }), on: f => on.push(f), close: () => new Promise(r => { if (ws.readyState === 3) return r(); ws.onclose = () => r(); ws.close(); setTimeout(r, 1000).unref(); }) };
 }
 const KEYS = { Delete: ["Delete", 46], Insert: ["Insert", 45], Home: ["Home", 36], End: ["End", 35], PageUp: ["PageUp", 33], PageDown: ["PageDown", 34], NumpadAdd: ["+", 107], NumpadSubtract: ["-", 109], NumpadMultiply: ["*", 106], NumpadDivide: ["/", 111], NumpadDecimal: [".", 110], NumpadEnter: ["Enter", 13], Alt: ["Alt", 18],  Space: [" ", 32], Enter: ["Enter", 13], Escape: ["Escape", 27], Tab: ["Tab", 9], Backspace: ["Backspace", 8], Shift: ["Shift", 16], Control: ["Control", 17], ArrowLeft: ["ArrowLeft", 37], ArrowUp: ["ArrowUp", 38], ArrowRight: ["ArrowRight", 39], ArrowDown: ["ArrowDown", 40] };
 const key = n => { if (KEYS[n]) return { key: KEYS[n][0], code: /^(Shift|Control|Alt)$/.test(n) ? n + "Left" : n, windowsVirtualKeyCode: KEYS[n][1], text: n === "Space" ? " " : n === "Enter" ? "\r" : undefined }; if (/^F\d+$/.test(n)) return { key: n, code: n, windowsVirtualKeyCode: 111 + +n.slice(1) }; if (/^Numpad\d$/.test(n)) return { key: n[6], code: n, windowsVirtualKeyCode: 96 + +n[6], text: n[6], isKeypad: true }; const P = { "-": ["Minus", 189], "=": ["Equal", 187], ",": ["Comma", 188], ".": ["Period", 190], "/": ["Slash", 191], "[": ["BracketLeft", 219], "]": ["BracketRight", 221], "'": ["Quote", 222], "`": ["Backquote", 192] }[n]; if (P) return { key: n, code: P[0], windowsVirtualKeyCode: P[1], text: n }; if (n.length !== 1) throw new Error(`no key called ${n}`); const u = n.toUpperCase(); return { key: n, code: /[A-Z]/.test(u) ? "Key" + u : "Digit" + u, windowsVirtualKeyCode: u.charCodeAt(0), text: n }; };
@@ -74,7 +74,7 @@ if (cmd === "open") {
   await c.send("Page.enable"); await c.send("Page.addScriptToEvaluateOnNewDocument", { source: TAP }); await c.send("Emulation.setFocusEmulationEnabled", { enabled: true }); await view(c, w, h); await c.send("Page.navigate", { url }); await sleep(1500); c.close(); console.log("open:", url, `${w}x${h}`);
 } else if (cmd === "close") {
   if (!fs.existsSync(state)) die("not open"); const s = JSON.parse(fs.readFileSync(state)); const c = await connect(s.port).catch(() => null); if (c) { c.send("Browser.close").catch(() => {}); await sleep(700); c.close(); }
-  for (let i = 0; i < 5; i++) try { fs.rmSync(home, { recursive: true, force: true }); break; } catch { await sleep(500); } console.log("closed"); process.exit(0);
+  for (let i = 0; i < 5; i++) try { fs.rmSync(home, { recursive: true, force: true }); break; } catch { await sleep(500); } console.log("closed"); process.exitCode = 0;
 } else if (cmd === "do") {
   if (!fs.existsSync(state)) die("not open"); const s = JSON.parse(fs.readFileSync(state)), c = await connect(s.port), errors = []; let bad = 0;
   let loaded = 0; const since = t => !t || t >= loaded;
@@ -119,7 +119,7 @@ if (cmd === "open") {
       else throw new Error("unknown step");
     } catch (e) { bad = 1; console.log(`FAILED: ${step}: ${e.message}`); break; }
   }
-  fs.writeFileSync(state, JSON.stringify(s)); c.close(); process.exit(bad);
+  fs.writeFileSync(state, JSON.stringify(s)); await c.close(); process.exitCode = bad;
 } else die(fs.readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].split("/*")[1]);
 
 async function view(c, w, h, ph = phone) { await c.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: !!ph }); if (ph) await c.send("Emulation.setTouchEmulationEnabled", { enabled: true }); }
