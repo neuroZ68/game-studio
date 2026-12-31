@@ -88,6 +88,19 @@ None would have been bought as he was. Then the maker of the best clothes dresse
 
 **Strategy page:** see its last paragraphs, [strategy.md](strategy.md).
 
+## Pages that did not earn their place
+
+Tried on 30 December 2026 with makers and judges of one and the same model, three blind judges each time. A page goes in when 3 of 3 prefer what was made with it and call it clear.
+
+| Page | Trial | Result |
+|---|---|---|
+| twenty design devices, "choose two to four" | one request (a bell tower, 3D, browser), four makers: plugin alone, with this page, with the next one, with both | the game of the plugin alone came first for 3 of 3; of 12 pairs with against without, 2 won, 9 lost, 1 equal |
+| grey boxes first: the whole game playable in grey, a list of sizes, three fixed cameras | the same four makers | 3 of 12 pairs won, 9 lost |
+| every angle, every round: five fixed views, what changed, going back | rebuild a hidden model from four pictures, plugin alone against plugin with the page | a steam snow tractor: better to walk round for 3 of 3 (one "clear", two "tiny"), closer to the original for 1 of 3; an old well house: better to walk round for 0 of 3 (two "clear" against it), closer for 1 of 3. No steady effect |
+| a director who does not build (after Riley Stahura's game-dev-skills, MIT): a second agent looks at the running game two or three times, says how near it is to the target and orders at most three faults mended | two requests (the bell tower; a postwoman on skis), each once with the plugin alone and once with this page | came first for 1 of 3 and 2 of 3, five of the six gaps "tiny"; better looking for 5 of 6, level for the sixth; better to play for 1 of 6, worse for 4. It buys looks and seems to pay with play |
+
+What this cannot say: one game for each handbook and request, so chance plays a part, and the judges of the bell tower played only the openings (those of the ski game played to the ending). The plugin alone rebuilt both models from four pictures in under 40 minutes; on views that nobody had been given, about 2 % of the tractor and 19 % of the well house were clearly off. In both pairs the fault that decided was one that shows only from close by (slits between track links; stone texture smeared into stripes): look from where a player stands before you call a model finished.
+
 ## How to repeat it
 
 One request, two makers of the same model, one with the plugin and one without; three judges who do not know that, each starting with another entry; the running game, not a report. Write down the model and the month. Where the maker without the plugin is as good, the page has done its work: shorten it.
