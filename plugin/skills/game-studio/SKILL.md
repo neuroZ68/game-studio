@@ -1,9 +1,11 @@
 ---
 name: game-studio
-description: Experience, techniques and tools of a game studio for making a video game with or for a person, in any genre and any engine (Unreal, Unity, Godot, three.js, a self-made one). Use when someone asks to make, plan, continue, direct, polish, playtest or finish a game, to improve its look, light, effects, physics, feel, balance or speed, or to set up a studio or a team of agents for one, also when the person is not a programmer. Not needed for a single code question.
+description: Experience, techniques and tools of a game studio for making a video game with or for a person, in any genre and any engine (Unreal, Unity, Godot, three.js, a self-made one). Use when someone asks to make, plan, continue, direct, polish, playtest or finish a game, to improve its look, light, effects, physics, feel, balance or speed, or to set up a studio or a team of agents for one, also when the person is not a programmer. Also use for standalone 3D modeling, historical accuracy, real replicas and matching references. Not needed for a single code question.
 ---
 
 # Game studio
+
+**Historical or real-world accuracy, including a single model or a small correction.** Start [historical-model](../historical-model/SKILL.md) and [the reference workflow](references/history.md) before geometry. Launch parallel reference researchers for the exact variant, different angles and individual parts. Use a locked-camera interactive photo comparison on the first export and every revision. Deliver the working viewer with linked sources and uncertainty notes. For a standalone asset use this workflow together with [models.md](references/models.md). When surviving sources are incomplete, label the coverage as partial.
 
 This is what one studio learned while making games, written for a reader who is probably better at it.
 
@@ -44,7 +46,7 @@ Whoever works for you gets the same order in their own words ("somebody who buil
 
 ## How big should the organisation be?
 
-**As small as it can be.** Everything that is divided has to be joined again. Whatever fits into one head, one agent makes, with short visits by others: ideas at the start, a fresh player at half-time. Departments, document sets and state files paid off only where the work did not fit into one head any more; if yours holds more than ours did, stay alone longer: "A large game in one head" on [studio.md](references/studio.md) is the route. For a small game (minutes to an hour of play) [small-games.md](references/small-games.md), the row for your genre in [genres.md](references/genres.md), what stays firm and the tools at the end of this page are enough.
+**Keep the team focused.** Historical work uses the parallel research team above even if one agent owns the entire mesh. Everything that is divided has to be joined again. Whatever fits into one head, one agent makes, with short visits by others: ideas at the start, a fresh player at half-time. Departments, document sets and state files paid off only where the work did not fit into one head any more; if yours holds more than ours did, stay alone longer: "A large game in one head" on [studio.md](references/studio.md) is the route. For a small game (minutes to an hour of play) [small-games.md](references/small-games.md), the row for your genre in [genres.md](references/genres.md), what stays firm and the tools at the end of this page are enough.
 
 What the crafts of a large studio ask, which tools it builds first, and how many hands which size needs: [studio.md](references/studio.md). Open a second pair of hands when a piece has its own folder, its own proof that it works, and you are the bottleneck, or when somebody must not know how the thing was made. How departments, one-off builders and critics compared, what each cost, and how to brief them: [organisation.md](references/organisation.md).
 
@@ -95,6 +97,7 @@ Open what belongs to your pillars, not everything.
 | [stories-and-puzzles.md](references/stories-and-puzzles.md) | a plot, a mystery, dialogue, generated puzzles |
 | [engines.md](references/engines.md) | Unreal, Unity, Godot, three.js or an own engine: which one, what it gives for nothing, how to run it unseen |
 | [light.md](references/light.md) | it should look good in 3D: twelve techniques, their cost, their faults |
+| [history.md](references/history.md) | historical and real-world accuracy, research assignments, camera matching and interactive evidence |
 | [models.md](references/models.md) | props, vehicles, creatures, places in 3D made with Blender: what buyers saw first, an order that works, what the export loses |
 | [people.md](references/people.md) | whole people for games: which way, clothes, hands, a face that talks, what to look at |
 | [cutscenes.md](references/cutscenes.md) | a scene that tells something: plan it as data, see it as boxes, camera, cuts, people who act, sound, checking the finished film |
@@ -109,11 +112,11 @@ Open what belongs to your pillars, not everything.
 | [dated.md](references/dated.md) | you wonder whether you still need a way round something: what was missing in December 2026, each with a test; also versions, prices, licences |
 | [record.md](references/record.md) | never needed for making a game: what was tried, by whom, with what result. For retesting this plugin |
 
-**Three agents.** `idea-maker` only thinks up what a game will be. Two must know nothing: `first-time-player` meets the game as a stranger; `blind-judge` compares versions without being told which is which. Not in your list of agents? Then start a general helper with the text of `agents/NAME.md` (below the second `---`) as its order. No helpers at all? Do the step yourself, as that file describes it, before you look at your own work again.
+**Four helper roles.** Run multiple `reference-researcher` agents on distinct evidence questions for an accurate replica. `idea-maker` only thinks up what a game will be. Two must know nothing: `first-time-player` meets the game as a stranger; `blind-judge` compares versions without being told which is which. Not in your list of agents? Then start a general helper with the text of `agents/NAME.md` (below the second `---`) as its order. No helpers at all? Do the step yourself, as that file describes it, before you look at your own work again.
 
 **Where things are:** `${CLAUDE_PLUGIN_ROOT}` is the plugin's folder. If that name is not replaced by a path here, it is two folders above the one this file lies in; `agents/`, `kits/`, `tools/`, `data/` are in it.
 
-**Ready-made parts** in `${CLAUDE_PLUGIN_ROOT}/kits/` (one file each, no libraries, to be pasted, changed or ported): `light/light_kit.js` (rooms, streets, whole landscapes in any season), `fx/fx_kit.js` (explosions, impacts, fire, splashes), `sound/sound_kit.js` (54 sounds and a music bed, made in code), `break/break_kit.js` (buildings that carry load and collapse), `real/real.py` (Blender: realistic heads, eyes, skin, hair, cloth, table scenes, short films, and a live version for Godot), `film/` (cutscenes as data: checks for the plan and for the finished film, players for Godot and three.js, a plan that plays in the browser), `model/parts.py` (Blender: worn surfaces baked into pictures, seamless walls, soft bodies, skeletons, loops) with `glb.js` and `viewer.html` (loads and shows a finished model in the browser), `sim/sim_kit.mjs` (armour, blasts, cars, tanks, boats, ropes; if you would rather write such rules yourself, it is a reference with test cases), each with a page to look at.
+**Ready-made parts** in `${CLAUDE_PLUGIN_ROOT}/kits/` (one file each, no libraries, to be pasted, changed or ported): `light/light_kit.js` (rooms, streets, whole landscapes in any season), `fx/fx_kit.js` (explosions, impacts, fire, splashes), `sound/sound_kit.js` (54 sounds and a music bed, made in code), `break/break_kit.js` (buildings that carry load and collapse), `real/real.py` (Blender: realistic heads, eyes, skin, hair, cloth, table scenes, short films, and a live version for Godot), `film/` (cutscenes as data: checks for the plan and for the finished film, players for Godot and three.js, a plan that plays in the browser), `model/parts.py` (Blender: worn surfaces baked into pictures, seamless walls, soft bodies, skeletons, loops) with `match_camera.py` (optional reusable camera fit), `glb.js` and `viewer.html` (loads and shows a finished model in the browser), `sim/sim_kit.mjs` (armour, blasts, cars, tanks, boats, ropes; if you would rather write such rules yourself, it is a reference with test cases), each with a page to look at.
 
 **Tools** in `${CLAUDE_PLUGIN_ROOT}/tools/`. Each explains itself with `--help`; copy the ones you use into the project, so that helpers without this plugin can run them.
 
@@ -125,6 +128,7 @@ Open what belongs to your pillars, not everything.
 | `model.py` | makes and looks at 3D models with Blender unseen: runs a script, photographs the finished file, counts what eyes overlook, compares with a reference picture |
 | `tournament.py` | lets scripted sides play many matches: who wins, and what shape the matches have |
 | `tune.js` | a panel with sliders, so that the user finds the feel by hand |
+| `photo_compare.py` | builds and checks an offline viewer for photographs against aligned export renders, with zoom, revision switching and sources |
 | `compare.py` | what changed between the pictures of two builds; shuffled pairs for a blind judge |
 | `spend.py`, `backup.py`, `pack.py`, `pixels.py` | money ledger, one verified backup file, a private-details check before passing something on, true pixel art |
 

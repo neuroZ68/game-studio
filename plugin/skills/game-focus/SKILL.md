@@ -5,6 +5,8 @@ description: Decides what deserves the effort in one particular game and what to
 
 # What this game needs, and what it does not
 
+When historical accuracy matters, include [reference research and interactive comparisons](../game-studio/references/history.md) in the model budget and acceptance criteria.
+
 Read [focus.md](../game-studio/references/focus.md) and work through its "Five minutes at the start" for the game in front of you. If the game exists already, play or look at it first: the answer is in what a fresh player meets, not in the plan.
 
 Give the user, in plain words and at most half a page:

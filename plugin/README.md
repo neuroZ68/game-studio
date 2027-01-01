@@ -26,7 +26,8 @@ It is not a set of rules, and not a pile of features. It starts with a choice: w
   - sound: 54 sounds and a quiet music bed made in code, levelled by measurement; nobody has listened to them yet
   - rules: shells against armour (angle, thickness, bouncing, splinters inside), walls, blasts, vehicles, ropes, with tests; also in GDScript, C# and C++
 - **Tools**: make, photograph and check 3D models with Blender; play a browser game unseen with real input and take pictures; run an engine unseen in a queue; let two sides play a hundred matches; sliders for finding the feel; compare the pictures of two builds; a money ledger; true pixel art; backup; a privacy check
-- **Three helpers**: one thinks up ideas before anybody builds, one meets your game as a stranger, one compares versions blindly
+- **Historical models** use [independent reference research](skills/historical-model/SKILL.md) before geometry and a [camera-matched interactive photo comparison](skills/game-studio/references/history.md) from first export through delivery. Covers new work and corrections to existing real-world assets. The offline builder uses Python and Pillow.
+- **Four helper roles** cover reference research, idea generation, first-time play and blind comparison.
 - **A list of what agents could not do in December 2026, each with a test** (hearing, seeing movement, shaping a face by hand ...): a model that passes skips the way round it; and a way to add your own lessons and drop old ones
 
 ## Using it

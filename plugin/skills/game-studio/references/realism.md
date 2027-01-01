@@ -1,5 +1,7 @@
 # Hyper-realistic: people, things, cutscenes
 
+For a faithful depiction of a real subject, run [historical research and comparison](history.md) before shaping or texturing. Have independent researchers establish the variant and date. Inspect the exported geometry in the interactive photo viewer at each pass before judging lighting or surface detail.
+
 For games and films that should look photographed. Kit: `kits/real/real.py` (Blender, Cycles). Pictures: `kits/pictures/real_captain.webp`, `real_old_man.webp`, `real_table.webp`, `real_live.webp` (left Blender, middle and right live in Godot). The bar is a photograph and the close-ups of the best games, not these pictures; lay yours beside both. Stylised people: [models.md](models.md).
 
 ## The one idea

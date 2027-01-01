@@ -1,7 +1,7 @@
 {
   "name": "game-studio",
-  "version": "0.8.1",
-  "description": "Experience, techniques and tools from an AI game studio, made to be outgrown by better models, for any genre and engine (Unreal, Unity, Godot, three.js, own engine), with a person who may not be a programmer, alone or with many agents. Helps choose what deserves the effort before it adds anything: questions for the right moments, 280 techniques with cost and use, ready-made light, effects and armour rules, tools for playing and measuring a game unseen. Includes making and checking 3D models with Blender, and cutscenes: planned as data, checked, played in Godot and three.js.",
+  "version": "0.9.0",
+  "description": "Experience, techniques and tools from an AI game studio, made to be outgrown by better models, for any genre and engine (Unreal, Unity, Godot, three.js, own engine), with a person who may not be a programmer, alone or with many agents. Helps choose what deserves the effort before it adds anything: questions for the right moments, 280 techniques with cost and use, ready-made light, effects and armour rules, tools for playing and measuring a game unseen. Includes making and checking 3D models with Blender, and cutscenes: planned as data, checked, played in Godot and three.js. Historical models use parallel reference research and interactive, matched photo comparisons at every pass.",
   "author": {
     "name": "Game Studio",
     "url": "https://github.com/neuroZ68"
@@ -28,6 +28,8 @@
     "simulator",
     "pixel-art",
     "cutscenes",
-    "blender"
+    "blender",
+    "historical-reconstruction",
+    "photo-comparison"
   ]
 }

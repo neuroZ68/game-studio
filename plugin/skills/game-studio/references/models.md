@@ -1,5 +1,7 @@
 # 3D models
 
+**Matching a real subject?** Follow [historical models](history.md) for every build and revision, including a standalone part. Before geometry dispatch several independent reference agents with complementary assignments. Compare actual exports interactively to photographs at matched angles and scale from the grey pass onward. Include the viewer, whole views and detail crops in delivery. The static outline check and blind ranking below answer different questions.
+
 For props, vehicles, creatures and places made with Blender and scripts. Tool: `tools/model.py` (runs Blender unseen, opens the finished file again, takes pictures, counts faults). Ready parts: `kits/model/parts.py`; to look at models in a browser or load them in an engine of your own: `kits/model/viewer.html`, `glb.js`, `pack_viewer.py`.
 
 **Where the list below comes from:** judges who looked, blind and in the engine, at some fifteen models by fresh agents, made with and without this page. You can make models without it; what it offers are the faults that makers overlooked and buyers saw at once. The bar is the best model you know of this kind, not ours. Results: [record.md](record.md). Lines marked [R] are reports by others, not tried here.
@@ -29,7 +31,7 @@ What won: a cab one wants to sit in; a tank with a name, a goose and a pennant, 
 ## An order that worked
 
 1. **Describe the thing, not the technique**, in the words of somebody who knows it: a mechanic, a mason, a botanist, a camera operator. "Limestone piers with chipped joints, moss only on ledges that face up" brings more than "use a normal map" [R, several]. Then six to twelve lines one can answer with yes or no, with numbers in them ("never a solid shell"; "bristles 0.2 of the leg's thickness").
-2. **Numbers before shapes.** A list of the parts: place, size, what each one touches; proportions as shares of the length. A flat side view can be measured, a perspective picture only guessed at. A wrong number costs one line now and a rebuild later.
+2. **Numbers before shapes.** A list of the parts: place, size, what each one touches; proportions as shares of the length. Measure parallel views against known scale. For perspective images fit a camera to multiple landmarks and report uncertainty. A wrong number costs one line now and a rebuild later.
 3. **Grey, from four sides and at game size**, until the shape is right; only then materials. Later compare the same views before and after each round, and keep the last good state: rounds also make things worse.
 4. Large forms, then what sits on them, then what happened to them. Leave quiet areas.
 5. **Judge only the exported file.** Every maker named looking at the finished file, or at the engine, among the things that helped most: a hole in the wall, trim inside out, limbs through the coat were invisible before. One script that takes the same twenty pictures in fifteen seconds pays from the second round on; for moving figures close-ups *in the pose*.

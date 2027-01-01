@@ -7,7 +7,7 @@ For any genre. For Unreal, Unity, Godot, three.js or your own engine. You do not
 
 <p>
   <a href="LICENSE"><img src="docs/media/badge-license.svg" alt="license: Apache 2.0"></a>
-  <img src="docs/media/badge-version.svg" alt="version: 0.8.1">
+  <img src="docs/media/badge-version.svg" alt="version: 0.9.0">
   <img src="docs/media/badge-engines.svg" alt="engines: Unreal · Unity · Godot · three.js">
   <img src="docs/media/badge-claude.svg" alt="Claude: plugin">
 </p>
@@ -158,7 +158,8 @@ flowchart TD
 
 - **It chooses before it adds.** Not a pile of features, but the two or three things that carry *this* game, and an honest list of what it will not have.
 - **It looks at the running game.** The tools play a browser game with real mouse and keyboard, run engines unseen, let two sides fight a hundred matches, and measure a picture against photographs.
-- **It asks strangers.** Three helpers: one thinks up ideas before anybody builds, one meets your game for the first time, one compares versions blindly.
+- **It asks strangers.** Four helper roles cover idea generation, first-time play, independent reference research and blind comparison.
+- **It checks historical models against their sources.** [The historical modeling workflow](plugin/skills/game-studio/references/history.md) starts with parallel research into the exact variant, viewing angles and individual parts. An [interactive comparison](plugin/tools/photo_compare.py) keeps the photo, crop and divider aligned as you switch between exported revisions.
 - **It keeps what you love.** What you praise is written down and protected before anything changes, and every step has a way back.
 
 Inside are also questions for 70 kinds of games, some 280 techniques with their cost and use, and pages on strategy, stories, physics, engines, cutscenes and studio work.

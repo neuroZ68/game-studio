@@ -1,5 +1,7 @@
 # Working with more than one agent
 
+For all [historical models](history.md) use parallel reference researchers with separate questions and one owner for integrating findings and geometry. Use independent inspectors on the matched exports.
+
 Everything here comes from one project and one week in December 2026, without a control group. How long an agent stays clear, how many can work side by side, how fast a message is read, what a brief must spell out: all that belongs to the agents of that month and will have changed. Read this page for the places where work got lost between people who each did their part. The numbers only show the sizes.
 
 What large studios do, and which crafts, tools and gates fit which size: [studio.md](studio.md). This page is what happened here.

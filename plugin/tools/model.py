@@ -12,6 +12,7 @@
   model.py compare FILE.glb PICTURE --view left    puts the model beside a flat reference picture (white or transparent ground)
                                                    and measures outline and proportions, roughly also how much dark detail there is
 
+  Historical models also use photo_compare.py for interactive photo matching from blockout to delivery.
   Options for all: --blender PATH (or BLENDER in the environment)  --timeout 170  --slots 2 (how many Blenders at once)
   Results are pictures and short lines; numbers point at a place, the picture decides.
 """

@@ -104,3 +104,13 @@ What this cannot say: one game for each handbook and request, so chance plays a 
 ## How to repeat it
 
 One request, two makers of the same model, one with the plugin and one without; three judges who do not know that, each starting with another entry; the running game, not a report. Write down the model and the month. Where the maker without the plugin is as good, the page has done its work: shorten it.
+
+## Real-world model review · December 2026
+
+During one vehicle reconstruction, a mesh with a detailed surface and a familiar silhouette had the wrong opening count, blocky stampings and a suspect nose profile. The benchmark represented a related type. Independent searches by area, an inventory for each side and a sliding comparison with fixed photographs exposed the discrepancies. A second angle separated local errors from perspective, load and suspension. Returning to the same crop across revisions made regressions visible.
+
+The assembled model had hundreds of moving controls. Most printed caps were unreadable in the evidence. A separate register for visible placement, legibility, inferred behavior and travel changed what we could honestly claim. The mechanical tests passed even when missing browser dependencies and initialization order prevented the viewer from opening. A clean launch and a real button press caught both failures.
+
+On a shared machine the render had to yield to other work. Saving each completed shot let the remaining sequence resume. The same principle applies to completed parts and reference searches.
+
+For future reviews, can an independent reader reconstruct the same camera, trace a disputed feature to the right variant, switch between exports without a jump and reproduce the control test in the delivered viewer? Retire manual checks when equivalent automated checks catch the same failures. Keep the visible evidence and independent research as the standard for faithful models.

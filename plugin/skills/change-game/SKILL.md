@@ -5,6 +5,8 @@ description: Changes, tunes, grows, cuts or finishes a game that exists and has 
 
 # After somebody has played
 
+For changes to historically accurate or real-world models, use [historical-model](../historical-model/SKILL.md) too. Research the disputed area in parallel before editing. Compare the new and previous exports against the same photos with camera, scale and divider held fixed.
+
 Read [after-play.md](../game-studio/references/after-play.md) and work by it. In short:
 
 1. Find the game's page ([brief.md](../game-studio/references/brief.md)). None there: write it now from what the game shows, read it to the person, let them correct it.

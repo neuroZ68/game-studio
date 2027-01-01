@@ -1,5 +1,7 @@
 # What a good studio is armed with, and what of it you need
 
+The modeling department uses the [historical workflow](history.md) on every request for real-world fidelity, including small jobs. The lead coordinates parallel research, a shared evidence register and an interactive comparison from first export to handoff.
+
 From talks and papers by studios (read in December 2026, linked) and from one studio of agents. Lines marked *(j)* are judgement, not source. Studios that failed with the same habits are not in this picture.
 
 ## The difference between them and you
